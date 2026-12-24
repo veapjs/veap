@@ -7,8 +7,8 @@ At the heart of `@veap/kernel` is an asynchronous Inversion of Control (IoC) con
 Modern Next.js applications frequently outgrow direct module imports when services require asynchronous initialization, test isolation, or swappable infrastructure drivers. The `@veap/kernel` container solves these challenges with three design mechanisms:
 
 - **Hexagonal ports and adapters**: Packages depend on `Symbol.for(...)` tokens (ports) such as `COOKIE_STORE`, `CACHE_PROVIDER`, or `MAIL_DRIVER` rather than concrete classes, allowing you to swap adapters without editing business logic.
-- **Hot Module Replacement (HMR) survival**: Both the global `container` instance (`globalThis.__VEAP_CONTAINER__`) and class tokens (normalized via `Symbol.for("veap:ioc:<ClassName>")` in development) survive Next.js Fast Refresh reloads without duplicating connections or losing singleton state.
-- **Concurrent async resolution**: When multiple React Server Components resolve the same asynchronous singleton simultaneously, the container deduplicates in-flight promises so the factory or constructor runs only once.
+- **Hot Module Replacement (HMR) survival**: The global `container` instance (`globalThis.__VEAP_CONTAINER__`) survives Next.js Fast Refresh reloads without duplicating connections or losing singleton state, while class tokens use constructor references consistently across development and production so distinct classes with the same name never collide.
+- **Concurrent async resolution & cycle detection**: When multiple React Server Components resolve the same asynchronous singleton simultaneously, the container deduplicates in-flight promises so the factory or constructor runs only once. If a circular dependency is encountered (`A -> B -> A`), `resolve()` throws an `AppError.Internal` immediately instead of deadlocking.
 
 ## The `Container` and `app()` helper
 
@@ -207,6 +207,19 @@ export const app = Application.configure()
   .use((c) => new SettingsServiceProvider(c, { cacheTtlSeconds: 120 }))
   .use(OrderServiceProvider)
   .create();
+```
+
+For tests or multi-tenant processes that must not share `globalThis` state, call `.isolated()` (or `.withContainer(customContainer)`) on `Application.configure()`:
+
+```ts
+const testApp = Application.configure()
+  .isolated()
+  .use(DatabaseServiceProvider)
+  .create();
+
+await testApp.bootstrap();
+testApp.isBootstrapped(); // true
+await testApp.container.resolve(DATABASE_SERVICE);
 ```
 
 ### What happens during `app.bootstrap()`

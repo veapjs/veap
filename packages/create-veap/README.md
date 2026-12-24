@@ -64,7 +64,7 @@ All flags are optional.
 For full documentation and guides, visit:
 - [https://veap.pl/docs](https://veap.pl/docs)
 - [Installation Guide](https://veap.pl/docs/getting-started/installation)
-- [Scaffolding Guide](https://veap.pl/docs/guides/create-veap)
+- [Create Veap Guide](https://veap.pl/docs/packages/create-veap)
 - [CLI Reference](https://veap.pl/docs/reference/packages/create-veap)
 
 ## License

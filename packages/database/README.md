@@ -62,7 +62,7 @@ export class Author extends Model {
   declare name: string;
   declare email: string;
 
-  public posts(): HasMany<Post> {
+  public posts(): HasMany<Author, Post> {
     return this.hasMany(Post, "author_id");
   }
 }
@@ -75,7 +75,7 @@ export class Post extends Model {
   declare content: string;
   declare author_id: string;
 
-  public author(): BelongsTo<Author> {
+  public author(): BelongsTo<Post, Author> {
     return this.belongsTo(Author, "author_id");
   }
 }

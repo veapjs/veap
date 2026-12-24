@@ -41,9 +41,9 @@ The table below summarizes the primary classes and helper functions exported by 
 
 | Symbol | Signature / Members | Description |
 | :--- | :--- | :--- |
-| `Application` | `Application.configure()`, `bootstrap()`, `shutdown()`, `providers()` | Orchestrates registration, CLI command discovery, booting, and shutdown across `ServiceProvider` entries. |
-| `ApplicationBuilder` | `.use(provider)`, `.with(provider)`, `.withProviders(list)`, `.create()` | Fluent builder returned by `Application.configure()`. |
-| `Container` | `register(def)`, `resolve(token)`, `make(token)`, `call(target, method, ...extraArgs)`, `has(token)`, `clear()`, `reset()` | Asynchronous dependency injection container with method injection (`call`), HMR persistence, and in-flight promise deduplication. |
+| `Application` | `Application.configure(options?)`, `bootstrap()`, `shutdown()`, `providers()`, `isBootstrapped()`, `container` | Orchestrates registration, CLI command discovery, booting, and shutdown across `ServiceProvider` entries, with optional per-instance isolation. |
+| `ApplicationBuilder` | `.use(provider)`, `.with(provider)`, `.withProviders(list)`, `.isolated(enabled?)`, `.withContainer(container)`, `.create()` | Fluent builder returned by `Application.configure()`. |
+| `Container` | `register(def)`, `resolve(token)`, `make(token)`, `call(target, method, ...extraArgs)`, `has(token)`, `clear()`, `reset()` | Asynchronous dependency injection container with method injection (`call`), circular dependency detection, and in-flight promise deduplication. |
 | `app` | `app(): Container` / `app<T>(token: Token<T>): Promise<T>` | Global helper returning the `Container` or resolving a token directly. |
 | `ServiceProvider` | `register()`, `commands?()`, `boot?()`, `shutdown?()` | Abstract base class for modular service providers. |
 | `AppError` | `BadRequest`, `Unauthorized`, `Forbidden`, `NotFound`, `Conflict`, `Validation`, `RateLimited`, `Internal`, `.toJSON()` | Transport-agnostic domain error class carrying an `ErrorCode` and optional `details`. |
