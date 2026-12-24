@@ -1,5 +1,5 @@
 import Link from "next/link";
-import React from "react";
+import type React from "react";
 import TableOfContents from "@/components/markdown/TableOfContents";
 import {
   LEGAL_DOCS_CONFIG,

@@ -80,7 +80,7 @@ export function TranslatableField({
     <div className={cn("w-full space-y-1.5", className)}>
       <div className="flex items-center justify-between gap-2">
         {label && (
-          <label className="text-foreground flex items-center gap-1.5 text-xs font-semibold">
+          <span className="text-foreground flex items-center gap-1.5 text-xs font-semibold">
             <span>{label}</span>
             <Badge
               variant="outline"
@@ -88,7 +88,7 @@ export function TranslatableField({
             >
               {LOCALE_FLAGS[activeLocale]} {activeLocale}
             </Badge>
-          </label>
+          </span>
         )}
 
         {/* Locale tabs */}

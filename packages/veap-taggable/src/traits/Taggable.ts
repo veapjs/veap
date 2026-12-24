@@ -1,7 +1,7 @@
 import { Model, ModelQueryBuilder, type MorphToMany } from "@veap/database";
 import { Tag } from "../models/Tag.js";
 
-export type Constructor<T = {}> = new (...args: any[]) => T;
+export type Constructor<T = object> = new (...args: any[]) => T;
 
 export interface ITaggableModel {
   tags(): MorphToMany<any, Tag>;
@@ -47,7 +47,7 @@ export async function resolveTagIds(
   return Array.from(new Set(ids));
 }
 
-export function mixinTaggableQueryMethods<T extends any>(builder: T): T {
+export function mixinTaggableQueryMethods<T>(builder: T): T {
   const b = builder as any;
   b.whereTag = function (nameOrSlug: string, locale?: string) {
     return this.whereHas("tags", (q: any) => {

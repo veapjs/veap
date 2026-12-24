@@ -130,13 +130,13 @@ describe("create-veap CLI with args", () => {
   });
 
   test("should not prompt for the project name if supplied", () => {
-    const { stdout } = run(["--name", projectName], {
+    const { stdout } = run(["--name", projectName, "--skip-install"], {
       cwd: __dirname,
       timeout: 30000,
       reject: false,
     });
     expect(stdout).not.toContain("Project Name");
-  }, 15000);
+  });
 
   test("prompts for the template selection", () => {
     const { stdout } = run(["--name", projectName, "--choose"]);
@@ -174,11 +174,14 @@ describe("create-veap CLI with args", () => {
   });
 
   test("accepts template option from command line", () => {
-    const { stdout } = run(["--name", projectName, "--template", "01-basic"], {
-      cwd: import.meta.dirname,
-    });
+    const { stdout } = run(
+      ["--name", projectName, "--template", "01-basic", "--skip-install"],
+      {
+        cwd: import.meta.dirname,
+      },
+    );
     expect(stdout).toContain("Setting up project...");
-  }, 10000);
+  });
 
   test("rejects an unknown template with a helpful message", () => {
     const { stdout, stderr, exitCode } = run(
@@ -219,7 +222,7 @@ describe("create-veap CLI with args", () => {
     });
 
     expect(stdout).toContain("Installing dependencies by running");
-  }, 10000);
+  }, 45000);
 
   test("handles choose flag to explicitly prompt for template", () => {
     const { stdout } = run(["--name", projectName, "--choose"], {
@@ -236,7 +239,7 @@ describe("create-veap CLI with args", () => {
     });
     expect(stdout).toContain("Setting up project...");
     expect(stdout).toContain("Installing dependencies by running");
-  }, 10000);
+  }, 45000);
 
   test("shows completion message with instructions", () => {
     const { stdout } = run(

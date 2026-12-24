@@ -49,6 +49,7 @@ declare module "@veap/kernel" {
  *   }
  * }
  */
+// biome-ignore lint/suspicious/noEmptyInterface: Augmented by applications via declare module "@veap/intl"
 export interface IntlMessages {}
 
 /**

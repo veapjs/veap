@@ -217,6 +217,97 @@ function checkMailCoupling() {
   walk(mailSrc);
 }
 
+// -----------------------------------------------------------------------------
+// Rule 7: Layered Dependency Graph Invariants
+// -----------------------------------------------------------------------------
+function checkLayeredDependencyGraph() {
+  const ALLOWED_INTERNAL_DEPS = {
+    kernel: [],
+    ui: [],
+    "create-veap": [],
+    database: ["@veap/kernel"],
+    mail: ["@veap/kernel"],
+    storage: ["@veap/kernel"],
+    intl: ["@veap/kernel"],
+    settings: ["@veap/kernel", "@veap/database"],
+    auth: ["@veap/kernel", "@veap/database"],
+    plugins: [
+      "@veap/kernel",
+      "@veap/database",
+      "@veap/auth",
+      "@veap/intl",
+      "@veap/ui",
+    ],
+    "veap-translatable": ["@veap/kernel", "@veap/database", "@veap/ui"],
+    "veap-taggable": [
+      "@veap/kernel",
+      "@veap/database",
+      "@veap/translatable",
+      "@veap/ui",
+    ],
+    "veap-categorizable": [
+      "@veap/kernel",
+      "@veap/database",
+      "@veap/translatable",
+      "@veap/ui",
+    ],
+    "veap-commentable": [
+      "@veap/kernel",
+      "@veap/database",
+      "@veap/auth",
+      "@veap/ui",
+    ],
+  };
+
+  const importPattern =
+    /(?:from\s+["']|import\s*\(\s*["'])(@veap\/[^"'/]+)(?:\/[^"']*)?["']/g;
+
+  for (const [dirName, allowed] of Object.entries(ALLOWED_INTERNAL_DEPS)) {
+    const allowedSet = new Set(allowed);
+    const pkgJson = readJson(`packages/${dirName}/package.json`);
+    const declaredDeps = [
+      ...Object.keys(pkgJson.dependencies || {}),
+      ...Object.keys(pkgJson.peerDependencies || {}),
+    ].filter((dep) => dep.startsWith("@veap/"));
+
+    for (const dep of declaredDeps) {
+      if (!allowedSet.has(dep)) {
+        error(
+          "LAYER_DEPENDENCY_VIOLATION",
+          `packages/${dirName}/package.json declares disallowed internal dependency '${dep}'. Allowed: [${allowed.join(", ")}].`,
+        );
+      }
+    }
+
+    const srcDir = path.resolve(packagesDir, dirName, "src");
+    if (!fs.existsSync(srcDir)) continue;
+
+    function walkSrc(dir) {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+          walkSrc(full);
+        } else if (entry.name.endsWith(".ts") || entry.name.endsWith(".tsx")) {
+          const content = fs.readFileSync(full, "utf8");
+          const rel = path.relative(rootDir, full);
+          for (const match of content.matchAll(importPattern)) {
+            const importedPkg = match[1];
+            if (importedPkg === pkgJson.name) continue;
+            if (!allowedSet.has(importedPkg)) {
+              error(
+                "LAYER_IMPORT_VIOLATION",
+                `${rel} imports '${importedPkg}', which is not permitted for '${pkgJson.name}'. Allowed: [${allowed.join(", ")}].`,
+              );
+            }
+          }
+        }
+      }
+    }
+
+    walkSrc(srcDir);
+  }
+}
+
 // Run all checks
 console.log("Checking architectural boundary invariants across /packages/...");
 checkKernelFrameworkIndependence();
@@ -225,6 +316,7 @@ checkPluginsIsolation();
 checkOrmTraitsDependencies();
 checkUiIsolation();
 checkMailCoupling();
+checkLayeredDependencyGraph();
 
 if (errors.length > 0) {
   console.error(`\n❌ Architectural violations found (${errors.length}):\n`);

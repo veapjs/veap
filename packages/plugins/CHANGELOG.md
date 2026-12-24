@@ -1,5 +1,18 @@
 # @veap/plugins
 
+## 0.1.14
+
+### Patch Changes
+
+- Tighten ModelStatic and query builder scope types in `@veap/database` and extract route types and segment helpers into dedicated modules in `@veap/plugins`.
+
+- Add circular dependency detection and consistent token keys to the IoC container, stabilize test timeouts, and resolve linter and formatting issues across packages.
+- Updated dependencies []:
+  - @veap/database@0.1.11
+  - @veap/auth@0.1.13
+  - @veap/intl@0.1.10
+  - @veap/kernel@0.2.3
+
 ## 0.1.13
 
 ### Patch Changes

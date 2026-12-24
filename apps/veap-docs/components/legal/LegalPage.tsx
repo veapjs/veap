@@ -1,4 +1,4 @@
-import React from "react";
+import type React from "react";
 import MarkdownRenderer from "@/components/markdown";
 import { type LegalDoc, SUPPORT_EMAIL } from "@/lib/legal-config";
 import LegalArticleToolbar from "./LegalArticleToolbar";

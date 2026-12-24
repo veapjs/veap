@@ -1,7 +1,7 @@
 import { Model, ModelQueryBuilder, type MorphMany } from "@veap/database";
 import { Comment } from "../models/Comment.js";
 
-export type Constructor<T = {}> = new (...args: any[]) => T;
+export type Constructor<T = object> = new (...args: any[]) => T;
 
 export interface ICommentableModel {
   comments(): MorphMany<any, Comment>;
@@ -16,7 +16,7 @@ export interface ICommentableModel {
   }): Promise<Comment>;
 }
 
-export function mixinCommentableQueryMethods<T extends any>(builder: T): T {
+export function mixinCommentableQueryMethods<T>(builder: T): T {
   const b = builder as any;
   b.whereHasComments = function () {
     return this.whereHas("comments");

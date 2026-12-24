@@ -1,4 +1,24 @@
 import type { Knex } from "knex";
+import type { Model } from "./model.js";
+
+export type ModelStatic<M extends Model = Model> = (new (
+  attributes?: Record<string, any>,
+  exists?: boolean,
+) => M) & {
+  table: string;
+  primaryKey?: string;
+  softDeletes?: boolean;
+  deletedAtColumn?: string;
+  timestamps?: boolean | string[];
+  globalScopes?: Record<string, any>;
+  morphAlias?: string;
+  casts?: Record<string, any>;
+  hidden?: string[];
+  fillable?: string[];
+  guarded?: string[];
+  prototype: M & Record<string, any>;
+  [key: string]: any;
+};
 
 export interface DatabaseConfig extends Knex.Config {
   driver?: "postgres" | "sqlite" | "mysql";

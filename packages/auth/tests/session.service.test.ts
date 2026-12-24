@@ -340,9 +340,11 @@ describe("SessionService", () => {
       expect(repo.sessions.get(session.id)?.metadata).toEqual({ mfa: true });
 
       const expectedExpiry = Date.now() + 7 * 86_400_000;
-      const actualExpiry = (
-        repo.sessions.get(session.id)?.expiresAt as Date
-      ).getTime();
+      const stored = repo.sessions.get(session.id);
+      if (!stored) {
+        throw new Error("Expected session to be stored");
+      }
+      const actualExpiry = (stored.expiresAt as Date).getTime();
       expect(Math.abs(actualExpiry - expectedExpiry)).toBeLessThan(60_000);
     });
   });

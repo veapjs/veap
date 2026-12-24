@@ -15,7 +15,7 @@ import { NodemailerMailService } from "../src/providers/nodemailer.provider.js";
  */
 
 /** Deterministic translator: interpolates {params} into the raw key. */
-export const interpolatingTranslator = () =>
+const interpolatingTranslator = () =>
   Promise.resolve((key: string, params?: Record<string, unknown>) =>
     params
       ? Object.entries(params).reduce(

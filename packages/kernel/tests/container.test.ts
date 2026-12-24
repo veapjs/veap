@@ -231,4 +231,89 @@ describe("Container", () => {
     const result = await container.call(plugin, "init", { actor: "admin" });
     expect(result).toBe("auth-service:admin");
   });
+
+  it("throws AppError on circular factory or class dependencies instead of deadlocking", async () => {
+    const container = new Container();
+    const A = Symbol.for("test:cycle:A");
+    const B = Symbol.for("test:cycle:B");
+
+    container.register({
+      token: A,
+      useFactory: (b: unknown) => ({ b }),
+      inject: [B],
+    });
+    container.register({
+      token: B,
+      useFactory: (a: unknown) => ({ a }),
+      inject: [A],
+    });
+
+    const error = await container.resolve(A).catch((e) => e as Error);
+    expect(error).toBeInstanceOf(AppError);
+    expect((error as AppError).message).toContain(
+      "Circular dependency detected",
+    );
+  });
+
+  it("allows shared diamond dependencies without false cycle detection", async () => {
+    const container = new Container();
+    const D = Symbol.for("test:diamond:D");
+    const A = Symbol.for("test:diamond:A");
+    const B = Symbol.for("test:diamond:B");
+    const C = Symbol.for("test:diamond:C");
+
+    let dBuilds = 0;
+    container.register({
+      token: D,
+      useFactory: () => {
+        dBuilds += 1;
+        return { id: dBuilds };
+      },
+    });
+    container.register({
+      token: A,
+      useFactory: (d: { id: number }) => ({ d }),
+      inject: [D],
+    });
+    container.register({
+      token: B,
+      useFactory: (d: { id: number }) => ({ d }),
+      inject: [D],
+    });
+    container.register({
+      token: C,
+      useFactory: (a: { d: { id: number } }, b: { d: { id: number } }) => ({
+        a,
+        b,
+      }),
+      inject: [A, B],
+    });
+
+    const result = await container.resolve<{
+      a: { d: { id: number } };
+      b: { d: { id: number } };
+    }>(C);
+    expect(dBuilds).toBe(1);
+    expect(result.a.d).toBe(result.b.d);
+  });
+
+  it("keeps distinct class tokens with the same name isolated", async () => {
+    const container = new Container();
+    const makeService = (label: string) =>
+      class DuplicateName {
+        label = label;
+      };
+
+    const First = makeService("first");
+    const Second = makeService("second");
+
+    container.register({ token: First, useClass: First });
+    container.register({ token: Second, useClass: Second });
+
+    const first = await container.resolve(First);
+    const second = await container.resolve(Second);
+
+    expect(first.label).toBe("first");
+    expect(second.label).toBe("second");
+  });
 });

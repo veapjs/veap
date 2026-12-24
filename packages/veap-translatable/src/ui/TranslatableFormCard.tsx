@@ -123,12 +123,12 @@ export function TranslatableFormCard({
 
           return (
             <div key={field.name} className="space-y-1.5">
-              <label className="text-foreground flex items-center justify-between text-xs font-semibold">
+              <span className="text-foreground flex items-center justify-between text-xs font-semibold">
                 <span>{field.label}</span>
                 {field.required && (
                   <span className="text-destructive text-xs">*</span>
                 )}
-              </label>
+              </span>
 
               {field.type === "textarea" || field.type === "richtext" ? (
                 <Textarea

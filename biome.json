@@ -27,27 +27,54 @@
     "lineWidth": 80
   },
   "linter": {
-    "enabled": false,
-
+    "enabled": true,
     "rules": {
-      "preset": "recommended",
+      "recommended": true,
       "suspicious": {
-        "noExplicitAny": null
+        "noExplicitAny": "off",
+        "noArrayIndexKey": "warn"
       },
-
       "correctness": {
         "useExhaustiveDependencies": "warn",
         "useHookAtTopLevel": "error"
       },
+      "complexity": {
+        "noThisInStatic": "off"
+      },
+      "style": {
+        "noNonNullAssertion": "warn"
+      },
+      "security": {
+        "noDangerouslySetInnerHtml": "warn"
+      },
+      "performance": {
+        "noImgElement": "warn"
+      },
       "a11y": {
         "useAltText": "warn",
-        "useButtonType": "warn"
+        "useButtonType": "warn",
+        "noSvgWithoutTitle": "off"
       }
     },
     "domains": {
       "next": "recommended"
     }
   },
+  "overrides": [
+    {
+      "includes": ["apps/veap-docs/components/canvasui/liquid.tsx"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "useHookAtTopLevel": "off"
+          },
+          "suspicious": {
+            "useIterableCallbackReturn": "off"
+          }
+        }
+      }
+    }
+  ],
 
   "css": {
     "parser": {

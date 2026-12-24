@@ -1,5 +1,11 @@
 # create-veap
 
+## 0.4.8
+
+### Patch Changes
+
+- Add circular dependency detection and consistent token keys to the IoC container, stabilize test timeouts, and resolve linter and formatting issues across packages.
+
 ## 0.4.7
 
 ### Patch Changes

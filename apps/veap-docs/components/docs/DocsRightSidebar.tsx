@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import type React from "react";
+import { useEffect, useMemo, useState } from "react";
 import { GithubLogo } from "@/components/logos";
 import type { DocPageData } from "@/lib/docs-data";
 import { SITE_REPO } from "@/lib/site";

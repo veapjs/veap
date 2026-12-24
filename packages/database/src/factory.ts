@@ -199,6 +199,7 @@ export function defineFactory<M extends Model = any>(
     }
   };
 
+  // biome-ignore lint/complexity/useArrowFunction: Function expression required so .prototype is writable
   const factoryCallable = function (count?: number): Factory<M> {
     const instance = new FactoryClass();
     if (count !== undefined) {

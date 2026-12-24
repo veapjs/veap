@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { ConfigService, warn } from "@veap/kernel";
+import { type ConfigService, warn } from "@veap/kernel";
 import type { IStorageProvider, StorageResult } from "../types.js";
 
 const DANGEROUS_EXTENSIONS = new Set([
