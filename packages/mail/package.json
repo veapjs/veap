@@ -1,6 +1,6 @@
 {
   "name": "@veap/mail",
-  "version": "0.1.12",
+  "version": "0.2.0",
   "description": "Mail and communication transport abstraction for Veap",
   "author": "Damian Miller",
   "bugs": "https://github.com/veapjs/veap/issues",

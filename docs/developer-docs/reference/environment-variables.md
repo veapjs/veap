@@ -28,12 +28,14 @@ Veap packages read runtime configuration from standard environment variables via
 
 | Variable | Required | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `MAIL_DRIVER` | No | `"console"` | Mail transport driver (`"console"` logs messages to stdout; `"smtp"` uses Nodemailer). |
-| `SMTP_HOST` | When `MAIL_DRIVER=smtp` | — | SMTP server hostname. |
-| `SMTP_PORT` | No | `587` | SMTP server port. |
-| `SMTP_USER` | When `MAIL_DRIVER=smtp` | — | SMTP authentication username. |
-| `SMTP_PASS` | When `MAIL_DRIVER=smtp` | — | SMTP authentication password. |
-| `MAIL_FROM` | No | — | Default sender address for outgoing messages. |
+| `MAIL_TRANSPORT` | No | `"smtp"` (falls back to `"console"` without SMTP config) | Mail transport driver (`"smtp"`, `"resend"`, `"console"`, or `"custom"`). |
+| `RESEND_API_KEY` | When `MAIL_TRANSPORT=resend` | — | Resend API key used by `ResendMailService`. |
+| `MAIL_HOST` | When `MAIL_TRANSPORT=smtp` | `"localhost"` | SMTP server hostname. |
+| `MAIL_PORT` | No | `587` | SMTP server port. |
+| `MAIL_USERNAME` | When `MAIL_TRANSPORT=smtp` | — | SMTP authentication username. |
+| `MAIL_PASSWORD` | When `MAIL_TRANSPORT=smtp` | — | SMTP authentication password. |
+| `MAIL_FROM_ADDRESS` | Required for `"resend"` | — | Default sender email address for outgoing messages. |
+| `MAIL_FROM_NAME` | No | `"Veap"` | Default sender display name for outgoing messages. |
 
 <!-- prettier-ignore -->
 > [!NOTE]

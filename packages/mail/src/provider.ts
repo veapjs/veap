@@ -4,6 +4,7 @@ import type { IMailer } from "./mailer.js";
 import { CUSTOM_MAILER, MAILER } from "./mailer.js";
 import { ConsoleMailService } from "./providers/console.provider.js";
 import { NodemailerMailService } from "./providers/nodemailer.provider.js";
+import { ResendMailService } from "./providers/resend.provider.js";
 
 /**
  * Composition root of the mail context.
@@ -14,8 +15,9 @@ import { NodemailerMailService } from "./providers/nodemailer.provider.js";
  *
  * - `smtp` (default) - Nodemailer (`MAIL_SERVICE`, `MAIL_HOST`, `MAIL_PORT`,
  *   `MAIL_USERNAME`/`MAIL_PASSWORD` or `GOOGLE_SMTP_APP_*`, `MAIL_FROM_ADDRESS`)
+ * - `resend` - Resend REST API (`RESEND_API_KEY`, `MAIL_FROM_ADDRESS`)
  * - `console` - logs the message; dev/test with zero mail configuration
- * - `custom` - resolves `CUSTOM_MAILER`; bring your own SES/Postmark/Resend…
+ * - `custom` - resolves `CUSTOM_MAILER`; bring your own SES/Postmark/…
  */
 export class MailServiceProvider extends ServiceProvider {
   register(): void {
@@ -102,6 +104,14 @@ export class MailServiceProvider extends ServiceProvider {
 
     if (transport === "console") {
       return new ConsoleMailService((line) => logger.info("veap:mail", line));
+    }
+
+    if (transport === "resend") {
+      return new ResendMailService({
+        getApiKey: () => getVal("RESEND_API_KEY"),
+        getFromAddress: () => getVal("MAIL_FROM_ADDRESS"),
+        getFromName: () => getVal("MAIL_FROM_NAME"),
+      });
     }
 
     const hasSmtpCredentials =

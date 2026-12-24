@@ -1,5 +1,11 @@
 # @veap/mail
 
+## 0.2.0
+
+### Minor Changes
+
+- Add `ResendMailService` transport (`MAIL_TRANSPORT=resend`) using the Resend REST API.
+
 ## 0.1.12
 
 ### Patch Changes
