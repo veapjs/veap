@@ -62,8 +62,8 @@ By default, `MigrationServiceProvider` and `PluginsServiceProvider` apply pendin
 
 Out of the box, Veap registers single-node adapters (`MemoryCacheProvider` for `CACHE_PROVIDER` and `LocalFileProvider` for `StorageService`). When scaling horizontally across multiple stateless containers:
 
-- **Cache (`CACHE_PROVIDER`)**: Implement `ICacheProvider` backed by Redis or Upstash and bind it to `CACHE_PROVIDER` in `lib/veap.ts` so `@veap/settings` and custom services share cache invalidation across instances.
-- **File storage (`StorageService`)**: Implement `IStorageProvider` backed by S3, Cloudflare R2, or Supabase Storage and register it on `StorageService` so user uploads are stored in durable object storage rather than container-local disk.
+- **Cache (`CACHE_PROVIDER`)**: Bind `RedisCacheProvider` from `@veap/kernel/cache` (backed by Redis or Upstash) to `CACHE_PROVIDER` in `lib/veap.ts` so `@veap/settings` and custom services share cache invalidation across instances.
+- **File storage (`StorageService`)**: Register `S3StorageProvider` from `@veap/storage` (configured for Amazon S3, Cloudflare R2, Tigris, or MinIO) on `StorageService` so user uploads are stored in durable object storage rather than container-local disk.
 
 ## Containerizing with Docker (`Dockerfile`)
 
@@ -204,4 +204,43 @@ Deploy your Veap container image or repository to modern hosting platforms:
 
 - **Coolify / Railway / Render**: Connect your Git repository, configure environment variables (`DATABASE_URL`, `ENCRYPTION_KEY`, `NODE_ENV=production`), set the build command to `bun install && bun run build`, and start command to `node .next/standalone/server.js` or `bun run start`.
 - **Vercel**: Deploy directly using the official Next.js integration. Because serverless runtimes have a read-only root filesystem (`/var/task`), `@veap/database` redirects SQLite database files to `/tmp/veap.sqlite`. Because `/tmp` on serverless functions is ephemeral and reset between cold starts, configure a persistent PostgreSQL database (such as Neon, Supabase, or AWS RDS) using connection pooler endpoints (with `sslmode=require`) to prevent connection exhaustion.
-- **Ubuntu VPS with PM2 and Nginx**: Run your standalone application using PM2 (`pm2 start server.js --name my-app`) behind an Nginx reverse proxy with automated Let's Encrypt SSL certificates.
+- **Ubuntu VPS with PM2 and Nginx or Caddy**: Run your standalone application using PM2 (`pm2 start server.js --name my-app`) or `systemd` behind an Nginx or Caddy reverse proxy with automated Let's Encrypt SSL certificates.
+
+## Deploying on a VPS or Fly.io (`app` and `worker`)
+
+Because a VPS and Fly.io run long-lived Node.js or Bun processes (unlike ephemeral serverless functions), you can run background job queues cleanly in two modes:
+
+### Single-instance mode (simple VPS or 1 Fly.io machine)
+
+For smaller deployments where in-memory queue persistence across restarts is not required:
+
+- Bind `MemoryJobQueue` to `JOB_QUEUE` and run a periodic `queue.drain()` interval inside your `ServiceProvider.boot()` hook, clearing the timer and draining remaining ready jobs inside `shutdown()`.
+- On Fly.io, set `auto_stop_machines = "off"` and `min_machines_running = 1` in `fly.toml` so the machine does not suspend while jobs are queued in memory.
+
+### Multi-process mode (`app` + `worker` with Redis)
+
+For zero job loss across deploys and horizontal scaling, bind a Redis-backed `IJobQueue` adapter (such as BullMQ), `RedisCacheProvider` (`CACHE_PROVIDER`), and `S3StorageProvider` (`StorageService`) so web and worker processes share state:
+
+- **VPS with Docker Compose**: Add a `worker` service alongside `app`, `postgres`, and `redis` (with `--appendonly yes` on a persistent volume):
+
+```yaml
+  worker:
+    build: .
+    command: bun run workers/index.ts
+    env_file: .env
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    restart: unless-stopped
+```
+
+- **VPS with PM2 (without Docker)**: Run two managed processes against a local Redis server (`veap-app` running `bun run start`, and `veap-worker` running `bun run workers/index.ts`).
+- **Fly.io with `[processes]`**: Define `app` and `worker` in `fly.toml` using the same container image, routing HTTP traffic only to `app` while scaling `worker` independently (`fly scale count worker=2`):
+
+```toml
+[processes]
+  app = "bun run start"
+  worker = "bun run workers/index.ts"
+```

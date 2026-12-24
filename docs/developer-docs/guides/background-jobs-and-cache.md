@@ -80,6 +80,52 @@ export class NotificationServiceProvider extends ServiceProvider {
 }
 ```
 
+## Built-in job queue (`@veap/kernel/queue`)
+
+For single-instance deployments, local development, and automated tests, `@veap/kernel/queue` provides `IJobQueue` (`JOB_QUEUE`) and `MemoryJobQueue` with delayed execution, automatic retries, and dead-letter capture:
+
+```ts
+import { container, JOB_QUEUE, MemoryJobQueue } from "@veap/kernel/queue";
+
+const queue = new MemoryJobQueue();
+
+queue.registerHandler<{ orderId: string }>("send-receipt", async (payload) => {
+  await sendReceiptEmail(payload.orderId);
+});
+
+await queue.enqueue(
+  "send-receipt",
+  { orderId: "ord_123" },
+  { maxRetries: 3, backoffMs: 1000, delayMs: 250 },
+);
+
+// Process all eligible jobs in the queue
+await queue.drain();
+
+// Inspect jobs that exhausted maxRetries
+const failedJobs = queue.getDeadLetters();
+```
+
+You can also bind `RedisCacheProvider` (`@veap/kernel/cache`) and `RedisJobQueue` (`@veap/kernel/queue`) to share cache and job queues across instances using any Redis-compatible client (such as `ioredis`):
+
+```ts
+import { CACHE_PROVIDER, RedisCacheProvider } from "@veap/kernel/cache";
+import { JOB_QUEUE, RedisJobQueue } from "@veap/kernel/queue";
+import { container } from "@veap/kernel";
+
+container.register({
+  token: CACHE_PROVIDER,
+  useValue: new RedisCacheProvider(redisClient, { prefix: "app:" }),
+  singleton: true,
+});
+
+container.register({
+  token: JOB_QUEUE,
+  useValue: new RedisJobQueue(redisClient, { prefix: "app:queue:" }),
+  singleton: true,
+});
+```
+
 ## Production queue architecture (BullMQ and Redis)
 
 When your application scales beyond a single server or handles spikes of intensive jobs (such as image resizing, PDF invoice rendering, or batch webhook dispatching), we recommend delegating tasks to a dedicated Redis-backed queue like BullMQ.

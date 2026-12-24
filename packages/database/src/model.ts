@@ -5,6 +5,10 @@ import { getKnex } from "./connection.js";
 import { DatabaseError } from "./errors.js";
 import { getDatabaseEventDispatcher } from "./events.js";
 import { Factory } from "./factory.js";
+import {
+  isAttributeFillable,
+  serializeModelToJson,
+} from "./model-attributes.js";
 import { ModelQueryBuilder } from "./query-builder.js";
 import {
   BelongsTo,
@@ -19,6 +23,7 @@ import {
   MorphToMany,
 } from "./relations/index.js";
 import type { GlobalScope } from "./scopes.js";
+import type { ModelStatic } from "./types.js";
 import { toCamelCase, toSnakeCase } from "./utils.js";
 
 export abstract class Model<
@@ -522,32 +527,7 @@ export abstract class Model<
    */
   isFillable(key: string): boolean {
     const modelClass = this.constructor as typeof Model;
-    const fillable = modelClass.fillable || [];
-    const guarded = modelClass.guarded || [];
-
-    const snake = toSnakeCase(key);
-    const camel = toCamelCase(key);
-
-    const isInList = (list: string[]) =>
-      list.includes(key) || list.includes(snake) || list.includes(camel);
-
-    // If guarded includes '*', nothing is fillable
-    if (guarded.includes("*")) {
-      return false;
-    }
-
-    // If fillable is non-empty, only listed attributes are fillable
-    if (fillable.length > 0) {
-      return isInList(fillable);
-    }
-
-    // If guarded is non-empty, anything not in guarded is fillable
-    if (guarded.length > 0) {
-      return !isInList(guarded);
-    }
-
-    // Default: allow all if neither fillable nor guarded are set
-    return true;
+    return isAttributeFillable(key, modelClass.fillable, modelClass.guarded);
   }
 
   /**
@@ -1012,7 +992,7 @@ export abstract class Model<
 
     const modelClass = this.constructor as typeof Model;
     const pk = modelClass.primaryKey;
-    const fresh = await (modelClass as any).query().find(this.id);
+    const fresh = await (modelClass as any).query().find(this.getAttribute(pk));
 
     if (fresh) {
       this._attributes = { ...fresh._attributes };
@@ -1027,42 +1007,14 @@ export abstract class Model<
    * Provides both original and camelCase aliases for seamless frontend DX.
    */
   toJSON(): Record<string, any> {
-    const result: Record<string, any> = {};
-
-    for (const [k, v] of Object.entries(this._attributes)) {
-      result[k] = v;
-      const camel = toCamelCase(k);
-      if (camel !== k) {
-        result[camel] = v;
-      }
-    }
-
-    for (const [relName, relValue] of Object.entries(this._relations)) {
-      if (Array.isArray(relValue)) {
-        result[relName] = relValue.map((item) =>
-          typeof item?.toJSON === "function" ? item.toJSON() : item,
-        );
-      } else if (relValue && typeof relValue.toJSON === "function") {
-        result[relName] = relValue.toJSON();
-      } else {
-        result[relName] = relValue;
-      }
-    }
-
     const hidden = (this.constructor as typeof Model).hidden || [];
-    for (const h of hidden) {
-      delete result[h];
-      delete result[toCamelCase(h)];
-      delete result[toSnakeCase(h)];
-    }
-
-    return result;
+    return serializeModelToJson(this._attributes, this._relations, hidden);
   }
 
   // --- RELATION BUILDERS ---
 
   hasOne<R extends Model>(
-    related: { new (...args: any[]): R; table: string },
+    related: ModelStatic<R>,
     foreignKey?: string,
     localKey = (this.constructor as typeof Model).primaryKey,
   ): HasOne<this, R> {
@@ -1073,7 +1025,7 @@ export abstract class Model<
   }
 
   hasMany<R extends Model>(
-    related: { new (...args: any[]): R; table: string },
+    related: ModelStatic<R>,
     foreignKey?: string,
     localKey = (this.constructor as typeof Model).primaryKey,
   ): HasMany<this, R> {
@@ -1084,12 +1036,7 @@ export abstract class Model<
   }
 
   belongsTo<R extends Model>(
-    related: {
-      new (...args: any[]): R;
-      table: string;
-      primaryKey?: string;
-      name?: string;
-    },
+    related: ModelStatic<R>,
     foreignKey?: string,
     ownerKey = related.primaryKey || "id",
   ): BelongsTo<this, R> {
@@ -1099,12 +1046,7 @@ export abstract class Model<
   }
 
   belongsToMany<R extends Model>(
-    related: {
-      new (...args: any[]): R;
-      table: string;
-      primaryKey?: string;
-      name?: string;
-    },
+    related: ModelStatic<R>,
     pivotTable: string,
     foreignPivotKey?: string,
     relatedPivotKey?: string,
@@ -1152,7 +1094,7 @@ export abstract class Model<
    * E.g. user.morphOne(Image, 'imageable')
    */
   morphOne<R extends Model>(
-    related: { new (...args: any[]): R; table: string; primaryKey?: string },
+    related: ModelStatic<R>,
     name: string,
     type?: string,
     id?: string,
@@ -1168,7 +1110,7 @@ export abstract class Model<
    * E.g. post.morphMany(Comment, 'commentable')
    */
   morphMany<R extends Model>(
-    related: { new (...args: any[]): R; table: string; primaryKey?: string },
+    related: ModelStatic<R>,
     name: string,
     type?: string,
     id?: string,
@@ -1184,12 +1126,7 @@ export abstract class Model<
    * E.g. post.morphToMany(Tag, 'taggable', 'taggables')
    */
   morphToMany<R extends Model>(
-    related: {
-      new (...args: any[]): R;
-      table: string;
-      primaryKey?: string;
-      name?: string;
-    },
+    related: ModelStatic<R>,
     name: string,
     pivotTable = `${toSnakeCase(name)}s`,
     foreignPivotKey?: string,
@@ -1223,12 +1160,7 @@ export abstract class Model<
    * E.g. tag.morphedByMany(BlogPost, 'taggable', 'taggables')
    */
   morphedByMany<R extends Model>(
-    related: {
-      new (...args: any[]): R;
-      table: string;
-      primaryKey?: string;
-      name?: string;
-    },
+    related: ModelStatic<R>,
     name: string,
     pivotTable = `${toSnakeCase(name)}s`,
     foreignPivotKey?: string,

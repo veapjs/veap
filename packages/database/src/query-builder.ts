@@ -7,13 +7,12 @@ import { eagerLoadRelations } from "./relations/eager-loader.js";
 import {
   BelongsTo,
   BelongsToMany,
-  HasMany,
-  HasOne,
   MorphedByMany,
   MorphMany,
   MorphOne,
   MorphToMany,
 } from "./relations/index.js";
+import type { GlobalScope } from "./scopes.js";
 import type { ModelStatic, PaginationResult } from "./types.js";
 import { toCamelCase, toSnakeCase } from "./utils.js";
 
@@ -167,12 +166,14 @@ export class ModelQueryBuilder<M extends Model = any> {
           ? this.modelClass.getGlobalScopes()
           : this.modelClass.globalScopes || {};
 
-      for (const [name, scope] of Object.entries(globalScopes)) {
+      for (const [name, scope] of Object.entries(globalScopes) as Array<
+        [string, GlobalScope]
+      >) {
         if (!this._ignoredGlobalScopes.has(name)) {
           if (typeof scope === "function") {
-            (scope as any)(this, this.modelClass);
-          } else if (scope && typeof (scope as any).apply === "function") {
-            (scope as any).apply(this, this.modelClass);
+            scope(this, this.modelClass);
+          } else if (scope && typeof scope.apply === "function") {
+            scope.apply(this, this.modelClass);
           }
         }
       }

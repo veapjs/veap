@@ -11,6 +11,7 @@ In test suites (using `bun:test` or `vitest`), reset or clear the global contain
 | `container.clear()` | Clears instantiated singletons and in-flight promises while keeping registered provider definitions. | In `beforeEach` when all tests share the same `ServiceProvider` registrations. |
 | `container.reset()` | Clears all provider definitions, singletons, and in-flight promises. | When each test registers a different set of providers or mock bindings. |
 | `await app.shutdown()` | Calls `shutdown()` on all active providers in reverse order (closing Knex connections) and resets bootstrap flags. | In `afterAll` or `afterEach` after running `await app.bootstrap()`. |
+| `Application.configure().isolated()` | Creates a dedicated `Container` and instance-scoped bootstrap state instead of sharing `globalThis`. | When running multiple `Application` instances in parallel test suites. |
 
 ```ts
 // tests/articles.test.ts

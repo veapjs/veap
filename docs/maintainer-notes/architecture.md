@@ -273,3 +273,28 @@ connections during top-level module evaluation.
 `initializeSystem()` is therefore cached and executed explicitly inside runtime
 entry points (such as `app/layout.tsx` or Server Actions), guarded by runtime
 checks (`process.env.NEXT_PHASE !== "phase-production-build"`).
+
+---
+
+## 6. Automated boundary enforcement and build ordering
+
+Architectural invariants across `packages/*` are verified automatically by
+`scripts/check-arch.mjs` (`bun run check:arch`), which runs in CI on every push
+and pull request:
+
+1. **Kernel framework independence**: `@veap/kernel` may only import `next/*` inside `packages/kernel/src/next/`.
+2. **Auth client/server isolation**: `@veap/auth` root entry point must not re-export `@veap/auth/client`, and client modules must not import Node-only crypto or server internals.
+3. **Plugins CLI isolation**: `@veap/plugins` root entry point must not export CLI commands (isolated to `@veap/plugins/cli`).
+4. **Clean trait dependencies**: ORM traits keep `@faker-js/faker` in `devDependencies` only, and `@veap/commentable` keeps `@veap/auth` as an optional `peerDependency`.
+5. **UI and MDX isolation**: `@veap/ui` isolates MDX to `@veap/ui/mdx`, and ORM traits isolate React UI components to `<pkg>/ui`.
+6. **Mail decoupling**: `@veap/mail` must never import from `@veap/auth`.
+7. **Layered dependency graph**: Every `packages/*/package.json` and `packages/*/src/**/*.{ts,tsx}` import is checked against the permitted internal `@veap/*` dependency list for its layer.
+
+### Package build ordering
+
+Because `bun --filter './packages/**' build` resolves build order from
+`dependencies` (and not `peerDependencies`), `@veap/ui` must be built before
+packages that list it in `peerDependencies` (`@veap/plugins`, `@veap/translatable`,
+`@veap/taggable`, `@veap/categorizable`, `@veap/commentable`). The root
+`build:packages` script therefore builds `@veap/ui` first and then builds the
+remaining packages.

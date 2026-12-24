@@ -19,10 +19,12 @@ utilities, and application builder abstractions.
 
 - **Dependency injection container**: Lightweight TypeScript IoC container
   supporting singletons, transient instances, factory providers, constructor
-  injection via `@Injectable()` and `@Inject()`, and resolution hooks.
+  injection via `@Injectable()` and `@Inject()`, circular dependency detection,
+  and resolution hooks.
 - **Application lifecycle builder**: Fluent `Application.configure()` builder
   orchestrating `ServiceProvider` registration, asynchronous boot sequences,
-  and concurrency-safe bootstrap deduplication.
+  concurrency-safe bootstrap deduplication, and optional `.isolated()` /
+  `.withContainer()` per-instance isolation.
 - **Typed event bus**: High-performance asynchronous pub/sub event bus with
   wildcard matching (`user:*`) and subscription lifecycle management.
 - **Result type & error handling**: Unified `Result<T>`, `AppError` taxonomy
@@ -180,6 +182,11 @@ export async function calculateRatio(
 | `@veap/kernel/cache`   | Cache service contracts and memory cache implementation          |
 | `@veap/kernel/config`  | Configuration service and environment helpers                    |
 | `@veap/kernel/cli`     | Console application, command runner, and output formatters       |
+| `@veap/kernel/next`       | Next.js HTTP transport adapters (`NextTransportServiceProvider`)      |
+| `@veap/kernel/hono`       | Hono HTTP transport adapters (`HonoTransportServiceProvider`)         |
+| `@veap/kernel/queue`      | Job queue contracts (`IJobQueue`, `MemoryJobQueue`) with retries/DLQ  |
+| `@veap/kernel/rate-limit` | Rate limiting contracts (`IRateLimiter`, `MemoryRateLimiter`)         |
+| `@veap/kernel/validation` | Schema validation helpers (`validateInput`, `formDataToObject`)       |
 
 ## Documentation
 

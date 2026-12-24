@@ -7,7 +7,7 @@ You can start a new Veap project in seconds using the official `create-veap` sca
 Before installing Veap, verify that your development environment meets the following requirements:
 
 - **Node.js 24+** or **Bun 1.2+** (Bun is recommended for workspace scripts and the `veap` CLI).
-- **Next.js 15 or 16** with the App Router and **React 19** when building full-stack web applications.
+- **Next.js 16** with the App Router and **React 19** when building full-stack web applications.
 - For SQLite development (`better-sqlite3`), standard C/C++ build tools if prebuilt binaries are unavailable for your operating system.
 
 ## Scaffold a new project with `create-veap`

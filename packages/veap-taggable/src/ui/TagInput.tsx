@@ -1,6 +1,3 @@
-/** biome-ignore-all lint/a11y/useKeyWithClickEvents: TODO: comment */
-/** biome-ignore-all lint/suspicious/noArrayIndexKey: TODO: comment */
-/** biome-ignore-all lint/a11y/noStaticElementInteractions: TODO: comment */
 "use client";
 
 import { Badge, cn, Icon } from "@veap/ui";
@@ -90,8 +87,14 @@ export function TagInput({
 
   return (
     <div className={cn("relative w-full", className)}>
+      {/* biome-ignore lint/a11y/noStaticElementInteractions: Delegates pointer click on container whitespace to inner input */}
       <div
-        onClick={() => inputRef.current?.focus()}
+        onMouseDown={(e) => {
+          if (e.target === e.currentTarget) {
+            e.preventDefault();
+            inputRef.current?.focus();
+          }
+        }}
         className={cn(
           "border-input bg-background flex min-h-10 w-full cursor-text flex-wrap items-center gap-1.5 rounded-xl border px-3 py-2 text-sm shadow-2xs transition-colors",
           "focus-within:border-ring focus-within:ring-ring/20 focus-within:ring-3",
@@ -100,7 +103,7 @@ export function TagInput({
       >
         {stringValues.map((tag, index) => (
           <Badge
-            key={`${tag}-${index}`}
+            key={tag}
             variant="secondary"
             className="bg-muted/80 hover:bg-muted text-foreground shrink-0 gap-1 rounded-md px-2 py-0.5 text-xs font-medium"
           >

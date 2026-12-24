@@ -3,7 +3,9 @@
  * Implements Iterable<T> so it can be looped directly in `for (const fn of registry)`.
  * Also implements Set-like methods (.add, .delete, .has, .size) for backward compatibility.
  */
-export class AuthCallbackRegistry<T extends Function> implements Iterable<T> {
+export class AuthCallbackRegistry<T extends (...args: any[]) => any>
+  implements Iterable<T>
+{
   private keyed = new Map<string, T>();
   private anonymous = new Set<T>();
 

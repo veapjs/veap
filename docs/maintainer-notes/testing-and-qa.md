@@ -10,7 +10,7 @@ Veap tests operate across three distinct tiers:
 
 1. **Unit and contract tests (package-level):** Verify individual services, model algorithms, signature parsers, and cryptographic adapters in complete isolation.
 2. **Integration tests (monorepo-level):** Verify multi-package interactions, such as `MigrationServiceProvider` executing schema DDL via `@veap/database` or `AuthServiceProvider` creating hashed sessions through the kernel container.
-3. **Application fixture checks:** Validate that example apps (`apps/01-base`, `apps/04-blog`, `apps/05_fullstack`) and templates build and run against the workspace packages.
+3. **Application fixture checks:** Validate that workspace applications (`apps/01-basic`, `apps/veap-docs`) and templates (`templates/01-basic`, `templates/02-hono`) build, typecheck, and pass their test suites.
 
 ## IoC container test isolation
 
@@ -40,6 +40,7 @@ describe("ReportService", () => {
 |---|---|---|
 | `container.clear()` | Purges all cached singleton instances and in-flight resolutions while preserving registered provider definitions. | Standard unit tests where provider bindings remain constant across test cases. |
 | `container.reset()` | Completely wipes all registered provider definitions and all cached instances. | Integration tests where different test cases register completely different ServiceProviders. |
+| `Application.configure().isolated()` | Binds a dedicated `Container` and instance-scoped bootstrap state to each `Application` instance. | Parallel or multi-instance integration tests that must not touch `globalThis` state. |
 
 ### Mocking ports and adapters
 

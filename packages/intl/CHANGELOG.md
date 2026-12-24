@@ -1,5 +1,26 @@
 # @veap/intl
 
+## 0.1.14
+
+### Patch Changes
+
+- Use `@veap/kernel/hono` in the `02-hono` starter template, tighten polymorphic relation and global scope types in `@veap/database`, and resolve Biome lint warnings across packages.
+
+## 0.1.13
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @veap/kernel@0.4.0
+
+## 0.1.12
+
+### Patch Changes
+
+- [`4dfffa6`](https://github.com/veapjs/veap/commit/4dfffa6d5399440cdb474e5fbdf13199d4345a92) Thanks [@codewebs-org](https://github.com/codewebs-org)! - Support isolated `Application` container and bootstrap lifecycles, align `@types/node` to v24 across packages, and expand unit test coverage for `@veap/ui` and `@veap/settings`.
+- Updated dependencies [[`4dfffa6`](https://github.com/veapjs/veap/commit/4dfffa6d5399440cdb474e5fbdf13199d4345a92)]:
+  - @veap/kernel@0.3.0
+
 ## 0.1.11
 
 ### Patch Changes

@@ -24,7 +24,7 @@
     "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^21.2.4",
     "@commitlint/types": "^21.2.3",
-    "@types/node": "^22.20.2",
+    "@types/node": "^24",
     "husky": "^9.1.7",
     "rimraf": "^6.1.3",
     "typescript": "6.0.3"

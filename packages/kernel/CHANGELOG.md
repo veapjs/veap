@@ -1,5 +1,21 @@
 # @veap/kernel
 
+## 0.4.0
+
+### Minor Changes
+
+- Add `RedisJobQueue` (`@veap/kernel/queue`) and `RedisRateLimiter` (`@veap/kernel/rate-limit`) adapters for distributed job queues and rate limiting.
+
+## 0.3.0
+
+### Minor Changes
+
+- Add `@veap/kernel/hono` transport adapters, `RedisCacheProvider`, `@veap/kernel/queue` (`MemoryJobQueue` with retries and dead letters), `@veap/kernel/validation`, `@veap/kernel/rate-limit` (`MemoryRateLimiter`), and `S3StorageProvider` in `@veap/storage`.
+
+### Patch Changes
+
+- [`4dfffa6`](https://github.com/veapjs/veap/commit/4dfffa6d5399440cdb474e5fbdf13199d4345a92) Thanks [@codewebs-org](https://github.com/codewebs-org)! - Support isolated `Application` container and bootstrap lifecycles, align `@types/node` to v24 across packages, and expand unit test coverage for `@veap/ui` and `@veap/settings`.
+
 ## 0.2.3
 
 ### Patch Changes

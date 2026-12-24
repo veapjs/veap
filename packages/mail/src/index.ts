@@ -8,3 +8,4 @@ export * from "./provider.js";
 export * from "./providers/console.provider.js";
 export * from "./providers/nodemailer.provider.js";
 export { NodemailerMailService as MailService } from "./providers/nodemailer.provider.js";
+export * from "./providers/resend.provider.js";
