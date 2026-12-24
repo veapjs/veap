@@ -37,7 +37,7 @@ export class NewsletterPlugin implements IPlugin {
 export default new NewsletterPlugin();
 ```
 
-Because the generated plugin is a class, you can inject any service registered in the IoC container—such as `MenuService`, `WidgetService`, `ExtensionService`, or `AuthService`—directly into its lifecycle methods (`init`, `onMigrate`, `onEnable`, `onDisable`) using the `@Inject` parameter decorator from `@veap/kernel`:
+Because the generated plugin is a class, you can inject any service registered in the IoC container-such as `MenuService`, `WidgetService`, `ExtensionService`, or `AuthService`-directly into its lifecycle methods (`init`, `onMigrate`, `onEnable`, `onDisable`) using the `@Inject` parameter decorator from `@veap/kernel`:
 
 ```ts
 import { AuthService } from "@veap/auth";
@@ -221,4 +221,3 @@ To list your published plugin in the official Veap Marketplace (`veap.pl/plugins
   "repository": "https://github.com/my-org/newsletter-plugin"
 }
 ```
-

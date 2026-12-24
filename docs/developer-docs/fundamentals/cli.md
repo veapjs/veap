@@ -40,9 +40,9 @@ The `veap` runner recognizes global flags anywhere in `argv` before handing rema
 
 | Flag | Shorthand | Description |
 | :--- | :--- | :--- |
-| `--cwd <path>` | — | Runs the console against a specific project root directory. |
+| `--cwd <path>` | - | Runs the console against a specific project root directory. |
 | `--env <name>` | `-e` | Overrides `NODE_ENV` and loads `.env.<name>`. |
-| `--force` | — | Waives interactive confirmation prompts (`this.context.flags.force = true`) for CI runs. |
+| `--force` | - | Waives interactive confirmation prompts (`this.context.flags.force = true`) for CI runs. |
 | `--no-interaction` | `-n` | Disables interactive prompts (`ask()` uses default values or fails fast). |
 | `--quiet` | `-q` | Suppresses informational and table output while preserving warnings and errors. |
 | `--verbose` | `-v` | Enables `DEBUG=1` and prints full error stack traces. |
@@ -116,4 +116,4 @@ export class DemoServiceProvider extends ServiceProvider {
 
 Explore the Veap ecosystem packages to build database models, authentication flows, and modular plugins:
 
-- [Database and ORM (`@veap/database`)](../packages/database/index.md) — Define `Model` classes, relations, `AsyncLocalStorage` transactions, and migrations with `@veap/database`.
+- [Database and ORM (`@veap/database`)](../packages/database/index.md) - Define `Model` classes, relations, `AsyncLocalStorage` transactions, and migrations with `@veap/database`.

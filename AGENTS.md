@@ -4,24 +4,24 @@ This file is a guide for coding agents (and human contributors) working across t
 
 ## Repo layout
 
-- `apps/` — Applications: `01-basic` (reference Next.js App Router app) and `veap-docs` (the documentation website).
-- `packages/` — Shared framework packages, including `kernel`, `database`, `auth`, `plugins`, `intl`, `mail`, `settings`, `storage`, `ui`, `create-veap`, and ORM traits.
-- `plugins/` — Directory for local plugins and ejected modules (`veap eject`).
-- `templates/` — Scaffold templates used by `create-veap` (`01-basic`, `02-hono`).
-- `docs/` — Documentation sources:
-  - `docs/developer-docs/` — Public user and developer guides, tutorials, and API references (rendered at [veap.pl/docs](https://veap.pl/docs)).
-  - `docs/maintainer-notes/` — Technical architecture, package authoring guidelines, and CI/CD release runbooks.
+- `apps/` - Applications: `01-basic` (reference Next.js App Router app) and `veap-docs` (the documentation website).
+- `packages/` - Shared framework packages, including `kernel`, `database`, `auth`, `plugins`, `intl`, `mail`, `settings`, `storage`, `ui`, `create-veap`, and ORM traits.
+- `plugins/` - Directory for local plugins and ejected modules (`veap eject`).
+- `templates/` - Scaffold templates used by `create-veap` (`01-basic`, `02-hono`).
+- `docs/` - Documentation sources:
+  - `docs/developer-docs/` - Public user and developer guides, tutorials, and API references (rendered at [veap.pl/docs](https://veap.pl/docs)).
+  - `docs/maintainer-notes/` - Technical architecture, package authoring guidelines, and CI/CD release runbooks.
 
 ## Architecture and authoring guides
 
 Before adding or refactoring packages, consult the maintainer notes:
 
-- [**Architecture & Ecosystem Design**](docs/maintainer-notes/architecture.md) — Dependency graph rules, IoC container contracts, ports and adapters, and Next.js boundaries.
-- [**Authoring Packages**](docs/maintainer-notes/authoring-packages.md) — Step-by-step instructions for creating `@veap/*` packages, writing `ServiceProvider` classes, registering tokens, and exporting subpaths.
-- [**Release, Versioning, and CI/CD**](docs/maintainer-notes/release-and-versioning.md) — Changesets, npm publication ordering, and the GitHub Actions release workflow.
-- [**Testing & QA Runbook**](docs/maintainer-notes/testing-and-qa.md) — Container test isolation, database connection teardown, CLI command testing, and verification suites.
-- [**Templates & Scaffolding**](docs/maintainer-notes/templates-and-scaffolding.md) — `create-veap` template compilation, version synchronization, and local testing.
-- [**Plugins & Modular Traits**](docs/maintainer-notes/plugins-and-traits.md) — `IPlugin` contract, registry persistence, virtual routing, and polymorphic ORM traits.
+- [**Architecture & Ecosystem Design**](docs/maintainer-notes/architecture.md) - Dependency graph rules, IoC container contracts, ports and adapters, and Next.js boundaries.
+- [**Authoring Packages**](docs/maintainer-notes/authoring-packages.md) - Step-by-step instructions for creating `@veap/*` packages, writing `ServiceProvider` classes, registering tokens, and exporting subpaths.
+- [**Release, Versioning, and CI/CD**](docs/maintainer-notes/release-and-versioning.md) - Changesets, npm publication ordering, and the GitHub Actions release workflow.
+- [**Testing & QA Runbook**](docs/maintainer-notes/testing-and-qa.md) - Container test isolation, database connection teardown, CLI command testing, and verification suites.
+- [**Templates & Scaffolding**](docs/maintainer-notes/templates-and-scaffolding.md) - `create-veap` template compilation, version synchronization, and local testing.
+- [**Plugins & Modular Traits**](docs/maintainer-notes/plugins-and-traits.md) - `IPlugin` contract, registry persistence, virtual routing, and polymorphic ORM traits.
 
 ## Keeping the repo consistent
 

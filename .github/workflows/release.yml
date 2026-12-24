@@ -59,7 +59,7 @@ jobs:
 
           # If bun failed after retries, fall back to npm ci
           if [ -z "${INSTALL_OK:-}" ]; then
-            echo "bun install failed after retries — falling back to npm ci"
+            echo "bun install failed after retries - falling back to npm ci"
             npm ci 2>&1 | tee "$NPM_LOG"
           fi
 

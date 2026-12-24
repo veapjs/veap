@@ -11,9 +11,7 @@ Register `MailServiceProvider` in `lib/veap.ts` and call `sendMail(message)` in 
 import { Application } from "@veap/kernel";
 import { MailServiceProvider } from "@veap/mail";
 
-export const app = Application.configure()
-  .use(MailServiceProvider)
-  .create();
+export const app = Application.configure().use(MailServiceProvider).create();
 ```
 
 Send an email from any Server Action or domain service using `sendMail`:
@@ -33,4 +31,4 @@ await sendMail({
 
 Continue exploring `@veap/mail`:
 
-- [Transports and custom drivers](./transports-and-drivers.md) — Configure SMTP environment variables or bind a custom `IMailer` adapter (`CUSTOM_MAILER`).
+- [Transports and custom drivers](./transports-and-drivers.md) - Configure SMTP environment variables or bind a custom `IMailer` adapter (`CUSTOM_MAILER`).

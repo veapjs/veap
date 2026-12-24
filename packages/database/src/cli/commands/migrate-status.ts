@@ -8,7 +8,7 @@ import {
 
 /** `executed_at` comes back as a Date, an epoch number or a string, per driver. */
 function formatRanAt(value: unknown): string {
-  if (value === null || value === undefined) return "—";
+  if (value === null || value === undefined) return "-";
 
   const date =
     value instanceof Date
@@ -22,11 +22,11 @@ function formatRanAt(value: unknown): string {
   }
 
   const text = String(value).trim();
-  return text === "" ? "—" : text.replace("T", " ").slice(0, 19);
+  return text === "" ? "-" : text.replace("T", " ").slice(0, 19);
 }
 
 /**
- * `veap migrate:status` — what is applied and what is still pending.
+ * `veap migrate:status` - what is applied and what is still pending.
  *
  * Compares the migrations the application registered against the rows recorded
  * in the `migrations` table for the scope, so the answer is about *this*
@@ -84,7 +84,7 @@ export class MigrateStatusCommand extends Command {
       }
 
       pending += 1;
-      rows.push([migration.name, "Pending", "—", "—"]);
+      rows.push([migration.name, "Pending", "-", "-"]);
     }
 
     if (rows.length === 0) {

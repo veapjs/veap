@@ -101,7 +101,7 @@
 
   - `MigrationServiceProvider.commands()` contributes `make:migration`, `migrate`, `migrate:status` and `migrate:rollback`, so a host application that calls `.withMigrations(appMigrations)` gets the whole cycle.
   - `migrate` and `migrate:rollback` go through the console's confirmation gate: silent outside production, a `confirm()` in production, `--force` for an unattended run and `--no-interaction` resolving the prompt to "no" instead of hanging.
-  - `make:migration {name} {--dir=path}` writes the migration into the project the console runs in, rejects a name that is not a plain identifier, refuses to overwrite an existing file, and regenerates the directory's `index.ts` for both `export default { … }` and named `up`/`down` modules — so hand-written migrations survive a regeneration.
+  - `make:migration {name} {--dir=path}` writes the migration into the project the console runs in, rejects a name that is not a plain identifier, refuses to overwrite an existing file, and regenerates the directory's `index.ts` for both `export default { … }` and named `up`/`down` modules - so hand-written migrations survive a regeneration.
   - `migrate:status {--scope=app}` compares the migrations the application registered with the rows recorded for the scope, and warns about recorded rows the application no longer declares.
   - `runMigrations()` returns `{ scope, ran, batch }` and `rollbackMigrations()` returns `{ scope, rolledBack }`, so the commands report what actually happened rather than a status derived from nothing.
   - `rollbackMigrations()` undoes a batch in the reverse of the applied order (`batch desc`, then `executed_at desc`), which is what the code always claimed to do.

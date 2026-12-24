@@ -188,5 +188,5 @@ export function UserMenu() {
 
 Continue exploring `@veap/auth`:
 
-- [Server Actions and RBAC](./actions-and-rbac.md) — Authenticate users with `signIn`, `signUp`, and `signOut`, and manage `Role` and `Permission` assignments.
-- [Verification, cryptography, and 2FA hooks](./verification-and-security.md) — Configure `ENCRYPTION_KEY`, run email verification and password reset flows, and register 2FA challenge validators.
+- [Server Actions and RBAC](./actions-and-rbac.md) - Authenticate users with `signIn`, `signUp`, and `signOut`, and manage `Role` and `Permission` assignments.
+- [Verification, cryptography, and 2FA hooks](./verification-and-security.md) - Configure `ENCRYPTION_KEY`, run email verification and password reset flows, and register 2FA challenge validators.

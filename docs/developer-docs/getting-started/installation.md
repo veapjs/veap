@@ -33,14 +33,14 @@ When run in an interactive terminal without flags, `create-veap` prompts you for
 
 Pass command-line flags to `create-veap` for non-interactive setups or custom templates:
 
-| Flag | Description |
-| --- | --- |
-| `--name <name>` | Specify the project name up front, skipping the interactive name prompt. |
-| `--template <name>` | Select a built-in template (for example, `01-basic`). |
-| `--example <url>` | Scaffold from a GitHub repository URL or branch subfolder instead of a built-in template. |
-| `--choose` | Force interactive template selection even when a default template is available. |
-| `--skip-install` | Generate project files without running package installation. |
-| `--help`, `-h` | Print usage information and available flags. |
+| Flag                | Description                                                                               |
+| ------------------- | ----------------------------------------------------------------------------------------- |
+| `--name <name>`     | Specify the project name up front, skipping the interactive name prompt.                  |
+| `--template <name>` | Select a built-in template (for example, `01-basic`).                                     |
+| `--example <url>`   | Scaffold from a GitHub repository URL or branch subfolder instead of a built-in template. |
+| `--choose`          | Force interactive template selection even when a default template is available.           |
+| `--skip-install`    | Generate project files without running package installation.                              |
+| `--help`, `-h`      | Print usage information and available flags.                                              |
 
 For example, to scaffold a project non-interactively using the `01-basic` template:
 
@@ -106,5 +106,5 @@ If you use the `@Injectable()` and `@Inject()` decorators from `@veap/kernel`, e
 
 Now that your packages are installed, configure your application composition root:
 
-- [Your first application](./first-application.md) — create `lib/veap.ts`, register service providers, and boot the container.
-- [Next.js integration](./nextjs-integration.md) — connect `lib/veap.ts` to Next.js `instrumentation.ts`, Server Components, and Server Actions.
+- [Your first application](./first-application.md) - create `lib/veap.ts`, register service providers, and boot the container.
+- [Next.js integration](./nextjs-integration.md) - connect `lib/veap.ts` to Next.js `instrumentation.ts`, Server Components, and Server Actions.

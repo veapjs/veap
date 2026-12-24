@@ -59,14 +59,14 @@ export default config;
 
 `VeapConfig` supports the following settings:
 
-| Property | Type | Default | Description |
-| --- | --- | --- | --- |
-| `privatePath` | `string` | `"/app"` | URL prefix used by panel and admin plugins for protected routes. |
-| `intl.cookie` | `string` | `"NEXT_LOCALE"` | Cookie name used by `@veap/intl` to persist the active user locale. |
-| `intl.default` | `string` | `"en"` | Fallback locale when no cookie or `Accept-Language` match is found. |
-| `intl.locales` | `string[]` | `["en"]` | List of locale codes supported by the application. |
-| `intl.timeZone` | `string` | `"UTC"` | Default IANA time zone for date and time formatting. |
-| `debug` | `boolean` | `false` | Enables verbose diagnostic logging across kernel services. |
+| Property        | Type       | Default         | Description                                                         |
+| --------------- | ---------- | --------------- | ------------------------------------------------------------------- |
+| `privatePath`   | `string`   | `"/app"`        | URL prefix used by panel and admin plugins for protected routes.    |
+| `intl.cookie`   | `string`   | `"NEXT_LOCALE"` | Cookie name used by `@veap/intl` to persist the active user locale. |
+| `intl.default`  | `string`   | `"en"`          | Fallback locale when no cookie or `Accept-Language` match is found. |
+| `intl.locales`  | `string[]` | `["en"]`        | List of locale codes supported by the application.                  |
+| `intl.timeZone` | `string`   | `"UTC"`         | Default IANA time zone for date and time formatting.                |
+| `debug`         | `boolean`  | `false`         | Enables verbose diagnostic logging across kernel services.          |
 
 ## Environment variables (`.env`)
 
@@ -154,5 +154,4 @@ This command clones the plugin's source repository into `plugins/blog-plugin/`, 
 
 Now that you know how a Veap project is structured, explore the `@veap/kernel` fundamentals:
 
-- [IoC container and service providers](../fundamentals/ioc-and-providers.md) — Learn how tokens, constructor injection, `ServiceProvider` classes, and `Application` work under the hood.
-
+- [IoC container and service providers](../fundamentals/ioc-and-providers.md) - Learn how tokens, constructor injection, `ServiceProvider` classes, and `Application` work under the hood.

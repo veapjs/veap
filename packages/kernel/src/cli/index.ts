@@ -1,5 +1,5 @@
 /**
- * `@veap/kernel/cli` — the Veap console.
+ * `@veap/kernel/cli` - the Veap console.
  *
  * Node-only by design: this entry point reads the file system and loads the
  * project's TypeScript entry files, so it is intentionally kept out of the

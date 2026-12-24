@@ -2,7 +2,7 @@
 
 This tutorial guides you through creating, testing, and packaging a custom plugin for the Veap ecosystem.
 
-We will build `@acme/newsletter-plugin`—a modular feature that contributes:
+We will build `@acme/newsletter-plugin`-a modular feature that contributes:
 1. An email subscriber database table with scoped migrations.
 2. A public virtual subscription route (`/newsletter`).
 3. An administrative dashboard widget displaying subscriber metrics.

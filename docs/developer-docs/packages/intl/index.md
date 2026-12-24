@@ -36,4 +36,4 @@ export const app = Application.configure()
 
 Continue exploring `@veap/intl`:
 
-- [Formatting and components](./formatting-and-components.md) — Translate strings in React Server Components and Client Components using ICU message syntax.
+- [Formatting and components](./formatting-and-components.md) - Translate strings in React Server Components and Client Components using ICU message syntax.

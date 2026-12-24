@@ -45,8 +45,8 @@ export class MigrationServiceProvider extends ServiceProvider {
 
   async boot(): Promise<void> {
     // Under the console (`VEAP_CLI=1`) migrations are an explicit action: the
-    // `veap migrate` command runs them, and every other command — `list`
-    // included — must leave the database untouched.
+    // `veap migrate` command runs them, and every other command - `list`
+    // included - must leave the database untouched.
     if (process.env.VEAP_CLI === "1") return;
 
     let appMigrations: any[] | undefined = this.migrations;

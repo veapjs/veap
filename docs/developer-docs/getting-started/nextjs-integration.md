@@ -6,14 +6,14 @@ Veap complements Next.js rather than replacing it. Next.js owns the HTTP server,
 
 The table below summarizes how responsibilities are divided between Next.js and Veap in a full-stack application:
 
-| Concern | Native Next.js | Next.js with Veap |
-| --- | --- | --- |
-| **Application lifecycle** | No shared IoC container or ordered boot step | `@veap/kernel` registers and boots `ServiceProvider` classes once per server process |
-| **Routing** | File-system routes in `app/` | File-system routes in `app/` plus dynamic plugin route trees mounted via `app/[...catchAll]/page.tsx` |
-| **Request state** | Direct `cookies()` and `headers()` calls | `COOKIE_STORE` (`NextCookieStore`) and `REQUEST_CONTEXT` (`NextRequestContext`) provided by `@veap/kernel/next` (`NextTransportServiceProvider`) |
-| **Database & transactions** | Bring your own client and manual transaction passing | `@veap/database` Active Record models and `AsyncLocalStorage`-backed `transaction()` blocks |
-| **Authentication & RBAC** | Custom middleware and session logic | `@veap/auth` Server Actions (`signIn`, `signUp`, `signOut`), `getCurrentSession()`, and role/permission guards |
-| **Error handling** | Unstructured exceptions across actions | `AppError`, `Result<T>`, `ok()`, and `handleActionError()` with Next.js redirect preservation |
+| Concern                     | Native Next.js                                       | Next.js with Veap                                                                                                                                |
+| --------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Application lifecycle**   | No shared IoC container or ordered boot step         | `@veap/kernel` registers and boots `ServiceProvider` classes once per server process                                                             |
+| **Routing**                 | File-system routes in `app/`                         | File-system routes in `app/` plus dynamic plugin route trees mounted via `app/[...catchAll]/page.tsx`                                            |
+| **Request state**           | Direct `cookies()` and `headers()` calls             | `COOKIE_STORE` (`NextCookieStore`) and `REQUEST_CONTEXT` (`NextRequestContext`) provided by `@veap/kernel/next` (`NextTransportServiceProvider`) |
+| **Database & transactions** | Bring your own client and manual transaction passing | `@veap/database` Active Record models and `AsyncLocalStorage`-backed `transaction()` blocks                                                      |
+| **Authentication & RBAC**   | Custom middleware and session logic                  | `@veap/auth` Server Actions (`signIn`, `signUp`, `signOut`), `getCurrentSession()`, and role/permission guards                                   |
+| **Error handling**          | Unstructured exceptions across actions               | `AppError`, `Result<T>`, `ok()`, and `handleActionError()` with Next.js redirect preservation                                                    |
 
 ## Automatic startup with `instrumentation.ts`
 
@@ -130,14 +130,14 @@ export async function GET() {
 
 Because Veap includes both Node.js backend services and React client hooks, always import from the subpath matching your component environment:
 
-| Package | Server-only imports (RSC, Server Actions, Route Handlers) | Client Component imports (`"use client"`) |
-| --- | --- | --- |
-| `@veap/kernel` | `@veap/kernel`, `@veap/kernel/server`, `@veap/kernel/cli` | Types and error helpers (`type Result`) |
-| `@veap/database` | `@veap/database`, `@veap/database/migrations` (never import in client components) | None |
-| `@veap/auth` | `@veap/auth`, `@veap/auth/server`, `@veap/auth/actions`, `@veap/auth/models` | `@veap/auth/client` (`AuthProvider`, `useUser`, `useAuthRoutes`) |
-| `@veap/intl` | `@veap/intl/server` (`getTranslation`, `getCurrentLocale`, `I18nProvider`) | `@veap/intl/client` (`useTranslation`, `I18nProvider`) |
-| `@veap/plugins` | `@veap/plugins`, `@veap/plugins/server`, `@veap/plugins/router`, `@veap/plugins/models` | `@veap/plugins/client` (`ExtensionPointClient`, `WidgetAreaClient`, `useConfirmAction`) |
-| `@veap/ui` | `@veap/ui` (presentational components, `cn`) | `@veap/ui`, `@veap/ui/providers` (`ThemeProvider`) |
+| Package          | Server-only imports (RSC, Server Actions, Route Handlers)                               | Client Component imports (`"use client"`)                                               |
+| ---------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `@veap/kernel`   | `@veap/kernel`, `@veap/kernel/server`, `@veap/kernel/cli`                               | Types and error helpers (`type Result`)                                                 |
+| `@veap/database` | `@veap/database`, `@veap/database/migrations` (never import in client components)       | None                                                                                    |
+| `@veap/auth`     | `@veap/auth`, `@veap/auth/server`, `@veap/auth/actions`, `@veap/auth/models`            | `@veap/auth/client` (`AuthProvider`, `useUser`, `useAuthRoutes`)                        |
+| `@veap/intl`     | `@veap/intl/server` (`getTranslation`, `getCurrentLocale`, `I18nProvider`)              | `@veap/intl/client` (`useTranslation`, `I18nProvider`)                                  |
+| `@veap/plugins`  | `@veap/plugins`, `@veap/plugins/server`, `@veap/plugins/router`, `@veap/plugins/models` | `@veap/plugins/client` (`ExtensionPointClient`, `WidgetAreaClient`, `useConfirmAction`) |
+| `@veap/ui`       | `@veap/ui` (presentational components, `cn`)                                            | `@veap/ui`, `@veap/ui/providers` (`ThemeProvider`)                                      |
 
 <!-- prettier-ignore -->
 > [!WARNING]
@@ -169,7 +169,11 @@ class CustomCookieStore implements ICookieStore {
     return null;
   }
 
-  async set(name: string, value: string, options?: CookieOptions): Promise<void> {
+  async set(
+    name: string,
+    value: string,
+    options?: CookieOptions,
+  ): Promise<void> {
     // Append Set-Cookie header to your framework's active response context
   }
 
@@ -215,9 +219,8 @@ export const app = Application.configure()
 
 For unit and integration tests, `@veap/kernel` also provides in-memory implementations (`MemoryCookieStore` and `MemoryRequestContext`). For stateless REST APIs (such as a standalone Hono or Express service using `@veap/database`), you can initialize the database or container directly without calling cookie or redirect adapters.
 
-
 ## Next steps
 
 Explore how files, configuration, and plugins are laid out in a Veap project:
 
-- [Project structure and configuration](./project-structure.md) — understand `veap.config.ts`, `lib/plugins.gen.ts`, catch-all plugin routes, and `veap eject`.
+- [Project structure and configuration](./project-structure.md) - understand `veap.config.ts`, `lib/plugins.gen.ts`, catch-all plugin routes, and `veap eject`.

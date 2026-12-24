@@ -3,7 +3,7 @@
 This tutorial demonstrates how to build RESTful web services with Veap across two primary deployment patterns:
 
 1. **Next.js Route Handlers (`app/api/`)**: High-performance API endpoints co-located with your Next.js application, sharing database models and authentication.
-2. **Standalone Hono microservices (`02-hono`)**: Ultra-lightweight REST API microservices pairing [Hono](https://hono.dev) with `@veap/kernel`'s IoC container and Active Record ORM—without Next.js or React.
+2. **Standalone Hono microservices (`02-hono`)**: Ultra-lightweight REST API microservices pairing [Hono](https://hono.dev) with `@veap/kernel`'s IoC container and Active Record ORM-without Next.js or React.
 
 ---
 
@@ -92,10 +92,9 @@ export async function POST(request: Request) {
     return NextResponse.json(article, { status: 201 });
   } catch (error) {
     if (error instanceof AppError) {
-      return NextResponse.json(
-        error.toJSON(),
-        { status: httpStatusForErrorCode(error.code) },
-      );
+      return NextResponse.json(error.toJSON(), {
+        status: httpStatusForErrorCode(error.code),
+      });
     }
     return NextResponse.json(
       { error: "Internal Server Error" },
@@ -126,10 +125,9 @@ export async function GET(
 
   const article = await Article.find(Number(id));
   if (!article) {
-    return NextResponse.json(
-      AppError.NotFound("Article not found").toJSON(),
-      { status: 404 },
-    );
+    return NextResponse.json(AppError.NotFound("Article not found").toJSON(), {
+      status: 404,
+    });
   }
 
   return NextResponse.json(article);
@@ -157,10 +155,9 @@ export async function DELETE(
     return new NextResponse(null, { status: 204 });
   } catch (error) {
     if (error instanceof AppError) {
-      return NextResponse.json(
-        error.toJSON(),
-        { status: httpStatusForErrorCode(error.code) },
-      );
+      return NextResponse.json(error.toJSON(), {
+        status: httpStatusForErrorCode(error.code),
+      });
     }
     return NextResponse.json({ error: "Server error" }, { status: 500 });
   }

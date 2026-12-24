@@ -12,7 +12,7 @@ export interface Migration {
 /**
  * What one `runMigrations()` call actually did.
  *
- * Returned instead of a bare `void` so a caller — `veap migrate` above all —
+ * Returned instead of a bare `void` so a caller - `veap migrate` above all -
  * can report the run instead of guessing: an empty `ran` means nothing was
  * pending, and `batch` is only set when migrations were applied.
  */

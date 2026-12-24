@@ -36,10 +36,10 @@ export const createArticlesMigration: Migration = {
 
 `MigrationServiceProvider` registers four console commands in the `veap` CLI:
 
-- `bun veap make:migration <name>` — Scaffolds a timestamped migration file in `migrations/` and adds it to `migrations/index.ts`.
-- `bun veap migrate` — Runs all pending migrations.
-- `bun veap migrate:status` — Displays applied and pending migrations with their batch numbers.
-- `bun veap migrate:rollback` — Rolls back the most recent migration batch (pass `--force` in non-interactive CI environments).
+- `bun veap make:migration <name>` - Scaffolds a timestamped migration file in `migrations/` and adds it to `migrations/index.ts`.
+- `bun veap migrate` - Runs all pending migrations.
+- `bun veap migrate:status` - Displays applied and pending migrations with their batch numbers.
+- `bun veap migrate:rollback` - Rolls back the most recent migration batch (pass `--force` in non-interactive CI environments).
 
 ## Transactions with `AsyncLocalStorage`
 

@@ -47,4 +47,4 @@ export default function RootLayout({
 
 Continue exploring `@veap/ui`:
 
-- [Using UI components](./components.md) — Import cards, badges, buttons, forms, dialogs, and toast notifications from `@veap/ui`.
+- [Using UI components](./components.md) - Import cards, badges, buttons, forms, dialogs, and toast notifications from `@veap/ui`.

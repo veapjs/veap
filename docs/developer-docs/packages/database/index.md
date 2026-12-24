@@ -53,6 +53,6 @@ if (isDatabaseInitialized()) {
 
 Continue exploring `@veap/database` features:
 
-- [Models, queries, and relationships](./models-and-relations.md) — Define `Model` subclasses, casts, scopes, lifecycle hooks, and eager loaded associations.
-- [Migrations and transactions](./migrations-and-transactions.md) — Manage schema changes with `Schema` and run `AsyncLocalStorage` transactions.
-- [Seeders and model factories](./seeders-and-factories.md) — Populate test data with `defineFactory`, create `Seeder` classes, and run seeds via the console CLI.
+- [Models, queries, and relationships](./models-and-relations.md) - Define `Model` subclasses, casts, scopes, lifecycle hooks, and eager loaded associations.
+- [Migrations and transactions](./migrations-and-transactions.md) - Manage schema changes with `Schema` and run `AsyncLocalStorage` transactions.
+- [Seeders and model factories](./seeders-and-factories.md) - Populate test data with `defineFactory`, create `Seeder` classes, and run seeds via the console CLI.

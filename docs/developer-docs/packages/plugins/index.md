@@ -93,4 +93,4 @@ export const announcementsPlugin = new AnnouncementsPlugin();
 
 Continue exploring `@veap/plugins`:
 
-- [Virtual routing, extension points, and widgets](./routing-and-ui.md) — Mount `VeapRouter` catch-all routes, render `<ExtensionPoint>` and `<WidgetArea>` slots, and manage plugins with the `veap` CLI.
+- [Virtual routing, extension points, and widgets](./routing-and-ui.md) - Mount `VeapRouter` catch-all routes, render `<ExtensionPoint>` and `<WidgetArea>` slots, and manage plugins with the `veap` CLI.
