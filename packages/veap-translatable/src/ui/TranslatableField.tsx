@@ -1,5 +1,3 @@
-/** biome-ignore-all lint/a11y/useKeyWithClickEvents: TODO: comment */
-/** biome-ignore-all lint/a11y/noStaticElementInteractions: TODO: comment */
 "use client";
 
 import { Badge, Button, cn, Icon, Input, Textarea } from "@veap/ui";

@@ -1,5 +1,3 @@
-/** biome-ignore-all lint/a11y/useKeyWithClickEvents: TODO: comment */
-/** biome-ignore-all lint/a11y/noStaticElementInteractions: TODO: comment */
 "use client";
 
 import { Badge, Button, cn, Icon } from "@veap/ui";
@@ -99,7 +97,16 @@ export function CategoryTreeSelect({
       return (
         <div key={cat.id} className="flex flex-col">
           <div
+            role="option"
+            aria-selected={isSelected}
+            tabIndex={0}
             onClick={() => handleSelect(cat.id)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                handleSelect(cat.id);
+              }
+            }}
             style={{ paddingLeft: `${level * 16 + 8}px` }}
             className={cn(
               "hover:bg-accent hover:text-accent-foreground flex cursor-pointer items-center justify-between rounded-lg py-1.5 pr-2 text-xs transition-colors",
@@ -149,7 +156,17 @@ export function CategoryTreeSelect({
   return (
     <div ref={containerRef} className={cn("relative w-full", className)}>
       <div
+        role="combobox"
+        aria-expanded={isOpen}
+        aria-disabled={disabled}
+        tabIndex={disabled ? -1 : 0}
         onClick={() => !disabled && setIsOpen((prev) => !prev)}
+        onKeyDown={(e) => {
+          if (!disabled && (e.key === "Enter" || e.key === " ")) {
+            e.preventDefault();
+            setIsOpen((prev) => !prev);
+          }
+        }}
         className={cn(
           "border-input bg-background flex min-h-10 w-full cursor-pointer flex-wrap items-center gap-1.5 rounded-xl border px-3 py-2 text-sm shadow-2xs transition-colors",
           isOpen && "border-ring ring-ring/20 ring-3",
