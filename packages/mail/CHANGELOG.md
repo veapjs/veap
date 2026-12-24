@@ -1,5 +1,13 @@
 # @veap/mail
 
+## 0.1.11
+
+### Patch Changes
+
+- [`4dfffa6`](https://github.com/veapjs/veap/commit/4dfffa6d5399440cdb474e5fbdf13199d4345a92) Thanks [@codewebs-org](https://github.com/codewebs-org)! - Support isolated `Application` container and bootstrap lifecycles, align `@types/node` to v24 across packages, and expand unit test coverage for `@veap/ui` and `@veap/settings`.
+- Updated dependencies [[`4dfffa6`](https://github.com/veapjs/veap/commit/4dfffa6d5399440cdb474e5fbdf13199d4345a92)]:
+  - @veap/kernel@0.3.0
+
 ## 0.1.10
 
 ### Patch Changes

@@ -1,6 +1,6 @@
 {
   "name": "@veap/storage",
-  "version": "0.1.10",
+  "version": "0.2.0",
   "description": "File storage service and local driver for Veap",
   "author": "Damian Miller",
   "bugs": "https://github.com/veapjs/veap/issues",
@@ -38,7 +38,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@veap/kernel": "0.2.3"
+    "@veap/kernel": "0.3.0"
   },
   "devDependencies": {
     "@types/node": "^24",

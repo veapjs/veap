@@ -6,3 +6,6 @@ export * from "./events/index.js";
 export * from "./http/index.js";
 export * from "./ioc/index.js";
 export * from "./logging/index.js";
+export * from "./queue/index.js";
+export * from "./rate-limit/index.js";
+export * from "./validation/index.js";

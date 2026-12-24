@@ -5,6 +5,7 @@
     "custom-plugins",
     "deployment-and-production",
     "background-jobs-and-cache",
+    "validation-and-rate-limiting",
     "troubleshooting"
   ]
 }

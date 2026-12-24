@@ -182,7 +182,11 @@ export async function calculateRatio(
 | `@veap/kernel/cache`   | Cache service contracts and memory cache implementation          |
 | `@veap/kernel/config`  | Configuration service and environment helpers                    |
 | `@veap/kernel/cli`     | Console application, command runner, and output formatters       |
-| `@veap/kernel/next`    | Next.js HTTP transport adapters (`NextTransportServiceProvider`) |
+| `@veap/kernel/next`       | Next.js HTTP transport adapters (`NextTransportServiceProvider`)      |
+| `@veap/kernel/hono`       | Hono HTTP transport adapters (`HonoTransportServiceProvider`)         |
+| `@veap/kernel/queue`      | Job queue contracts (`IJobQueue`, `MemoryJobQueue`) with retries/DLQ  |
+| `@veap/kernel/rate-limit` | Rate limiting contracts (`IRateLimiter`, `MemoryRateLimiter`)         |
+| `@veap/kernel/validation` | Schema validation helpers (`validateInput`, `formDataToObject`)       |
 
 ## Documentation
 

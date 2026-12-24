@@ -1,6 +1,6 @@
 {
   "name": "@veap/mail",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "description": "Mail and communication transport abstraction for Veap",
   "author": "Damian Miller",
   "bugs": "https://github.com/veapjs/veap/issues",
@@ -30,7 +30,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@veap/kernel": "0.2.3",
+    "@veap/kernel": "0.3.0",
     "nodemailer": "^10.0.1"
   },
   "devDependencies": {
