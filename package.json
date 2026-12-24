@@ -5,7 +5,7 @@
   "scripts": {
     "prepare": "husky",
     "build": "bun run build:packages",
-    "build:packages": "bun --filter './packages/**' build",
+    "build:packages": "bun --filter '@veap/ui' build && bun --filter './packages/**' --filter '!@veap/ui' build",
     "build:plugins": "bun --filter './plugins/**' build",
     "dev": "bun --filter './packages/**' dev --filter './plugins/**' dev",
     "check": "biome check .",
