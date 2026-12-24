@@ -1,6 +1,6 @@
 {
   "name": "@veap/kernel",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Core dependency injection container, event bus, and application lifecycle for Veap",
   "author": "Damian Miller",
   "bugs": "https://github.com/veapjs/veap/issues",

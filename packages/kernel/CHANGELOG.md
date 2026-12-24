@@ -1,5 +1,11 @@
 # @veap/kernel
 
+## 0.4.0
+
+### Minor Changes
+
+- Add `RedisJobQueue` (`@veap/kernel/queue`) and `RedisRateLimiter` (`@veap/kernel/rate-limit`) adapters for distributed job queues and rate limiting.
+
 ## 0.3.0
 
 ### Minor Changes

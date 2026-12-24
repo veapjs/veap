@@ -106,15 +106,22 @@ await queue.drain();
 const failedJobs = queue.getDeadLetters();
 ```
 
-You can also bind `RedisCacheProvider` from `@veap/kernel/cache` to share cached values across instances using any Redis-compatible client (`get`, `set`, `del`, `keys`):
+You can also bind `RedisCacheProvider` (`@veap/kernel/cache`) and `RedisJobQueue` (`@veap/kernel/queue`) to share cache and job queues across instances using any Redis-compatible client (such as `ioredis`):
 
 ```ts
 import { CACHE_PROVIDER, RedisCacheProvider } from "@veap/kernel/cache";
+import { JOB_QUEUE, RedisJobQueue } from "@veap/kernel/queue";
 import { container } from "@veap/kernel";
 
 container.register({
   token: CACHE_PROVIDER,
   useValue: new RedisCacheProvider(redisClient, { prefix: "app:" }),
+  singleton: true,
+});
+
+container.register({
+  token: JOB_QUEUE,
+  useValue: new RedisJobQueue(redisClient, { prefix: "app:queue:" }),
   singleton: true,
 });
 ```

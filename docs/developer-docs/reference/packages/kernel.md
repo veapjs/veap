@@ -19,8 +19,8 @@
 | `@veap/kernel/http` | `COOKIE_STORE`, `REQUEST_CONTEXT`, `ICookieStore`, `IHttpRequestContext`, `MemoryCookieStore`, `MemoryRequestContext`, and security headers. |
 | `@veap/kernel/next` | Next.js HTTP transport adapters (`NextCookieStore`, `NextRequestContext`, `NextTransportServiceProvider`). |
 | `@veap/kernel/hono` | Hono HTTP transport adapters (`HonoCookieStore`, `HonoRequestContext`, `HonoTransportServiceProvider`). |
-| `@veap/kernel/queue` | `JOB_QUEUE`, `IJobQueue`, `JobOptions`, `DeadLetterRecord`, and `MemoryJobQueue` with retries and dead-letter tracking. |
-| `@veap/kernel/rate-limit` | `RATE_LIMITER`, `IRateLimiter`, `MemoryRateLimiter`, and `assertRateLimit`. |
+| `@veap/kernel/queue` | `JOB_QUEUE`, `IJobQueue`, `JobOptions`, `DeadLetterRecord`, `MemoryJobQueue`, and `RedisJobQueue`. |
+| `@veap/kernel/rate-limit` | `RATE_LIMITER`, `IRateLimiter`, `MemoryRateLimiter`, `RedisRateLimiter`, and `assertRateLimit`. |
 | `@veap/kernel/validation` | `validateInput`, `formDataToObject`, and `SchemaValidator<T>` supporting Standard Schema v1 and `safeParse`. |
 | `@veap/kernel/logging` | `LOGGER`, `ILogger`, `ConsoleLogger`, `logger`, `debug`, `info`, `warn`, and `error`. |
 
@@ -55,6 +55,6 @@ The table below summarizes the primary classes and helper functions exported by 
 | `handleActionError` | `handleActionError(e: unknown, context?: string): Result<never>` | Formats caught errors into `{ success: false, error }` while re-throwing Next.js `NEXT_REDIRECT` and `NEXT_NOT_FOUND` digests. |
 | `httpStatusForErrorCode` | `httpStatusForErrorCode(code: ErrorCode): number` | Maps an `ErrorCode` to its HTTP status code (`400`–`500`). |
 | `RedisCacheProvider` | `new RedisCacheProvider(client, options?)` | Distributed `ICacheProvider` backed by any Redis-compatible client (`get`, `set`, `del`, `keys`). |
-| `MemoryJobQueue` | `registerHandler()`, `enqueue()`, `processNext()`, `drain()`, `getDeadLetters()` | In-memory `IJobQueue` supporting delayed execution, retries with backoff, and dead-letter capture. |
-| `MemoryRateLimiter` / `assertRateLimit` | `consume(key, options?)`, `reset(key)`, `assertRateLimit(limiter, key, options?)` | Fixed-window `IRateLimiter` and guard helper throwing `AppError.RateLimited` when exceeded. |
+| `MemoryJobQueue` / `RedisJobQueue` | `registerHandler()`, `enqueue()`, `processNext()`, `drain()`, `getDeadLetters()` | `IJobQueue` implementations (in-memory or Redis-backed) supporting delayed execution, retries with backoff, and dead-letter capture. |
+| `MemoryRateLimiter` / `RedisRateLimiter` | `consume(key, options?)`, `reset(key)`, `assertRateLimit(limiter, key, options?)` | Fixed-window `IRateLimiter` implementations (in-memory or Redis-backed) and guard helper throwing `AppError.RateLimited` when exceeded. |
 | `validateInput` / `formDataToObject` | `validateInput(schema, input)`, `formDataToObject(formData)` | Validates payloads against Zod `safeParse`, Standard Schema v1, or custom validators into `Result<T>`. |
