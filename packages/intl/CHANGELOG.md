@@ -1,5 +1,11 @@
 # @veap/intl
 
+## 0.1.11
+
+### Patch Changes
+
+- Update Next.js and `eslint-config-next` to `16.5.3` across starter templates and package development dependencies.
+
 ## 0.1.10
 
 ### Patch Changes

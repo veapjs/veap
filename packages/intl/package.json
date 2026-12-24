@@ -1,6 +1,6 @@
 {
   "name": "@veap/intl",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "description": "Internationalization, message formatting, and locale detection for Veap",
   "author": "Damian Miller",
   "bugs": "https://github.com/veapjs/veap/issues",
@@ -64,7 +64,7 @@
     "@types/node": "^22.20.2",
     "@types/react": "^19.1.9",
     "@types/react-dom": "^19.1.7",
-    "next": "16.4.0",
+    "next": "16.5.3",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "rimraf": "^6.1.3",
