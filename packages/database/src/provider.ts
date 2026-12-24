@@ -4,7 +4,7 @@ import {
   LOGGER,
   ServiceProvider,
 } from "@veap/kernel";
-import knex, { type Knex } from "knex";
+import knex from "knex";
 import {
   getKnex,
   initDatabase,

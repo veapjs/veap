@@ -1,5 +1,3 @@
-import type { Model } from "../model.js";
-
 const globalForMorph = globalThis as any;
 
 /**

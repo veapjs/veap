@@ -1,5 +1,14 @@
 # @veap/plugins
 
+## 0.1.18
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @veap/database@0.1.14
+  - @veap/auth@0.1.16
+  - @veap/intl@0.1.14
+
 ## 0.1.17
 
 ### Patch Changes

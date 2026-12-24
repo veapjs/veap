@@ -992,7 +992,7 @@ export abstract class Model<
 
     const modelClass = this.constructor as typeof Model;
     const pk = modelClass.primaryKey;
-    const fresh = await (modelClass as any).query().find(this.id);
+    const fresh = await (modelClass as any).query().find(this.getAttribute(pk));
 
     if (fresh) {
       this._attributes = { ...fresh._attributes };
@@ -1094,7 +1094,7 @@ export abstract class Model<
    * E.g. user.morphOne(Image, 'imageable')
    */
   morphOne<R extends Model>(
-    related: { new (...args: any[]): R; table: string; primaryKey?: string },
+    related: ModelStatic<R>,
     name: string,
     type?: string,
     id?: string,
@@ -1110,7 +1110,7 @@ export abstract class Model<
    * E.g. post.morphMany(Comment, 'commentable')
    */
   morphMany<R extends Model>(
-    related: { new (...args: any[]): R; table: string; primaryKey?: string },
+    related: ModelStatic<R>,
     name: string,
     type?: string,
     id?: string,
@@ -1126,12 +1126,7 @@ export abstract class Model<
    * E.g. post.morphToMany(Tag, 'taggable', 'taggables')
    */
   morphToMany<R extends Model>(
-    related: {
-      new (...args: any[]): R;
-      table: string;
-      primaryKey?: string;
-      name?: string;
-    },
+    related: ModelStatic<R>,
     name: string,
     pivotTable = `${toSnakeCase(name)}s`,
     foreignPivotKey?: string,
@@ -1165,12 +1160,7 @@ export abstract class Model<
    * E.g. tag.morphedByMany(BlogPost, 'taggable', 'taggables')
    */
   morphedByMany<R extends Model>(
-    related: {
-      new (...args: any[]): R;
-      table: string;
-      primaryKey?: string;
-      name?: string;
-    },
+    related: ModelStatic<R>,
     name: string,
     pivotTable = `${toSnakeCase(name)}s`,
     foreignPivotKey?: string,

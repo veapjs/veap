@@ -1,5 +1,11 @@
 # @veap/database
 
+## 0.1.14
+
+### Patch Changes
+
+- Use `@veap/kernel/hono` in the `02-hono` starter template, tighten polymorphic relation and global scope types in `@veap/database`, and resolve Biome lint warnings across packages.
+
 ## 0.1.13
 
 ### Patch Changes

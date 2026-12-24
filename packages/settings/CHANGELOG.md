@@ -1,5 +1,12 @@
 # @veap/settings
 
+## 0.1.14
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @veap/database@0.1.14
+
 ## 0.1.13
 
 ### Patch Changes

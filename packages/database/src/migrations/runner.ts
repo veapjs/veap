@@ -88,7 +88,7 @@ function createMigrationDbAdapter(trx: any) {
       }
       return Reflect.get(trx, prop);
     },
-    apply(target, thisArg, argArray) {
+    apply(_target, _thisArg, argArray) {
       return (trx as any)(...argArray);
     },
   });

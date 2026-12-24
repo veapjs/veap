@@ -1,5 +1,3 @@
-import type { VeapConfig as _VeapConfig } from "@veap/kernel";
-
 /**
  * Common date type that can be coerced to a Date object.
  */
