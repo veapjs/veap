@@ -77,7 +77,7 @@
   },
   "devDependencies": {
     "@types/bcryptjs": "^2.4.6",
-    "@types/node": "^22.20.2",
+    "@types/node": "^24",
     "@types/react": "^19.1.9",
     "@types/react-dom": "^19.1.7",
     "better-sqlite3": "^13.0.3",

@@ -1,16 +1,29 @@
 import { commands as commandRegistry } from "../cli/registry.js";
 import { isControlFlowError } from "../errors/control-flow.js";
 import { eventBus } from "../events/event-bus.js";
-import { container } from "../ioc/container.js";
+import { Container, container as globalContainer } from "../ioc/container.js";
 import { ServiceProvider } from "../ioc/service-provider.js";
 import { logger } from "../logging/console-logger.js";
 
 export type ProviderEntry =
   | (new (
-      c: typeof container,
+      c: Container,
     ) => ServiceProvider)
-  | ((c: typeof container) => ServiceProvider)
+  | ((c: Container) => ServiceProvider)
   | ServiceProvider;
+
+export interface ApplicationOptions {
+  /**
+   * Custom IoC container for this application instance.
+   * Passing a container automatically isolates bootstrap state to this instance.
+   */
+  container?: Container;
+  /**
+   * When true, creates a dedicated IoC container and instance-scoped bootstrap
+   * state instead of sharing global singleton state on `globalThis`.
+   */
+  isolated?: boolean;
+}
 
 async function collectProviderCommands(
   providers: ServiceProvider[],
@@ -25,6 +38,28 @@ async function collectProviderCommands(
 
 export class ApplicationBuilder {
   protected customProviders: ProviderEntry[] = [];
+  protected options: ApplicationOptions = {};
+
+  constructor(options: ApplicationOptions = {}) {
+    this.options = { ...options };
+  }
+
+  /**
+   * Bind a custom IoC container to the created Application (implies isolation).
+   */
+  public withContainer(customContainer: Container): this {
+    this.options.container = customContainer;
+    this.options.isolated = true;
+    return this;
+  }
+
+  /**
+   * Isolate the created Application with its own IoC container and bootstrap state.
+   */
+  public isolated(enabled = true): this {
+    this.options.isolated = enabled;
+    return this;
+  }
 
   /**
    * Register a custom ServiceProvider.
@@ -47,15 +82,36 @@ export class ApplicationBuilder {
   }
 
   public create(): Application {
-    return new Application(this.customProviders);
+    return new Application(this.customProviders, this.options);
   }
 }
 
 export class Application {
-  constructor(private readonly providerEntries: ProviderEntry[]) {}
+  public readonly container: Container;
+  private readonly isIsolated: boolean;
+  private _bootstrapped = false;
+  private _bootstrappingPromise: Promise<void> | null = null;
+  private _activeProviders: ServiceProvider[] = [];
 
-  public static configure(): ApplicationBuilder {
-    return new ApplicationBuilder();
+  constructor(
+    private readonly providerEntries: ProviderEntry[],
+    options: ApplicationOptions = {},
+  ) {
+    this.isIsolated = Boolean(options.isolated || options.container);
+    this.container =
+      options.container ??
+      (this.isIsolated ? new Container() : globalContainer);
+  }
+
+  public static configure(options?: ApplicationOptions): ApplicationBuilder {
+    return new ApplicationBuilder(options);
+  }
+
+  public isBootstrapped(): boolean {
+    if (this.isIsolated) {
+      return this._bootstrapped;
+    }
+    return Boolean((globalThis as any).__VEAP_BOOTSTRAPPED__);
   }
 
   /**
@@ -71,8 +127,6 @@ export class Application {
   public async bootstrap(): Promise<void> {
     if (typeof window !== "undefined") return;
 
-    const g = globalThis as any;
-
     if (
       process.env.NEXT_PHASE === "phase-production-build" ||
       process.env.SKIP_VEAP_INIT === "true"
@@ -80,15 +134,19 @@ export class Application {
       return;
     }
 
-    if (g.__VEAP_BOOTSTRAPPED__) {
-      return;
+    const g = globalThis as any;
+
+    if (this.isIsolated) {
+      if (this._bootstrapped) return;
+      if (this._bootstrappingPromise) return this._bootstrappingPromise;
+    } else {
+      if (g.__VEAP_BOOTSTRAPPED__) return;
+      if (g.__VEAP_BOOTSTRAPPING_PROMISE__) {
+        return g.__VEAP_BOOTSTRAPPING_PROMISE__;
+      }
     }
 
-    if (g.__VEAP_BOOTSTRAPPING_PROMISE__) {
-      return g.__VEAP_BOOTSTRAPPING_PROMISE__;
-    }
-
-    g.__VEAP_BOOTSTRAPPING_PROMISE__ = (async () => {
+    const runBootstrap = (async () => {
       try {
         logger.info("veap:bootstrap", "Starting system initialization...");
 
@@ -111,9 +169,9 @@ export class Application {
             entry.prototype instanceof ServiceProvider
           ) {
             constructorRef = entry;
-            providerInstance = new (entry as any)(container);
+            providerInstance = new (entry as any)(this.container);
           } else if (typeof entry === "function") {
-            providerInstance = (entry as any)(container);
+            providerInstance = (entry as any)(this.container);
             if (providerInstance) {
               constructorRef = providerInstance.constructor;
             }
@@ -145,15 +203,26 @@ export class Application {
           }
         }
 
-        g.__VEAP_BOOTSTRAPPED__ = true;
-        g.__VEAP_BOOTSTRAPPING_PROMISE__ = null;
-        g.__VEAP_ACTIVE_PROVIDERS__ = providers;
+        if (this.isIsolated) {
+          this._bootstrapped = true;
+          this._bootstrappingPromise = null;
+          this._activeProviders = providers;
+        } else {
+          g.__VEAP_BOOTSTRAPPED__ = true;
+          g.__VEAP_BOOTSTRAPPING_PROMISE__ = null;
+          g.__VEAP_ACTIVE_PROVIDERS__ = providers;
+        }
 
         logger.info("veap:bootstrap", "System initialized successfully.");
         await eventBus.publish("system:ready", {});
       } catch (error: any) {
-        g.__VEAP_BOOTSTRAPPED__ = undefined;
-        g.__VEAP_BOOTSTRAPPING_PROMISE__ = null;
+        if (this.isIsolated) {
+          this._bootstrapped = false;
+          this._bootstrappingPromise = null;
+        } else {
+          g.__VEAP_BOOTSTRAPPED__ = undefined;
+          g.__VEAP_BOOTSTRAPPING_PROMISE__ = null;
+        }
 
         if (isControlFlowError(error)) {
           throw error;
@@ -168,12 +237,20 @@ export class Application {
       }
     })();
 
-    return g.__VEAP_BOOTSTRAPPING_PROMISE__;
+    if (this.isIsolated) {
+      this._bootstrappingPromise = runBootstrap;
+    } else {
+      g.__VEAP_BOOTSTRAPPING_PROMISE__ = runBootstrap;
+    }
+
+    return runBootstrap;
   }
 
   public async shutdown(): Promise<void> {
     const g = globalThis as any;
-    const providers: ServiceProvider[] = g.__VEAP_ACTIVE_PROVIDERS__ || [];
+    const providers: ServiceProvider[] = this.isIsolated
+      ? this._activeProviders
+      : g.__VEAP_ACTIVE_PROVIDERS__ || [];
 
     for (let i = providers.length - 1; i >= 0; i--) {
       const provider = providers[i];
@@ -194,9 +271,16 @@ export class Application {
       await eventBus.publish("system:stop", {});
     } catch {}
 
-    delete g.__VEAP_BOOTSTRAPPED__;
-    delete g.__VEAP_BOOTSTRAPPING_PROMISE__;
-    g.__VEAP_ACTIVE_PROVIDERS__ = [];
+    if (this.isIsolated) {
+      this._bootstrapped = false;
+      this._bootstrappingPromise = null;
+      this._activeProviders = [];
+      this.container.reset();
+    } else {
+      delete g.__VEAP_BOOTSTRAPPED__;
+      delete g.__VEAP_BOOTSTRAPPING_PROMISE__;
+      g.__VEAP_ACTIVE_PROVIDERS__ = [];
+    }
   }
 
   public static async shutdown(): Promise<void> {

@@ -240,4 +240,45 @@ describe("Application.bootstrap error handling", () => {
     expect(g.__VEAP_BOOTSTRAPPED__).toBeUndefined();
     expect(g.__VEAP_ACTIVE_PROVIDERS__).toEqual([]);
   });
+
+  it("isolates container and bootstrap state when configured with isolated()", async () => {
+    const TOKEN = Symbol.for("test:isolated-app");
+
+    class TenantAProvider extends ServiceProvider {
+      register(): void {
+        this.container.register({ token: TOKEN, useValue: "tenant-a" });
+      }
+    }
+
+    class TenantBProvider extends ServiceProvider {
+      register(): void {
+        this.container.register({ token: TOKEN, useValue: "tenant-b" });
+      }
+    }
+
+    const appA = Application.configure()
+      .isolated()
+      .use(TenantAProvider)
+      .create();
+    const appB = Application.configure()
+      .isolated()
+      .use(TenantBProvider)
+      .create();
+
+    await appA.bootstrap();
+    await appB.bootstrap();
+
+    expect(appA.isBootstrapped()).toBe(true);
+    expect(appB.isBootstrapped()).toBe(true);
+    expect((globalThis as any).__VEAP_BOOTSTRAPPED__).toBeUndefined();
+    expect(await appA.container.resolve(TOKEN)).toBe("tenant-a");
+    expect(await appB.container.resolve(TOKEN)).toBe("tenant-b");
+
+    await appA.shutdown();
+    expect(appA.isBootstrapped()).toBe(false);
+    expect(appB.isBootstrapped()).toBe(true);
+    expect(await appB.container.resolve(TOKEN)).toBe("tenant-b");
+
+    await appB.shutdown();
+  });
 });
