@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { ConfigService } from "@veap/kernel";
+import type { ConfigService } from "@veap/kernel";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { LocalFileProvider } from "../src/providers/local.js";
 

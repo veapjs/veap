@@ -1,5 +1,5 @@
 import Link from "next/link";
-import React from "react";
+import type React from "react";
 import { LEGAL_DOCS_CONFIG } from "@/lib/legal-config";
 import { LegalDocIconComponent } from "./icons";
 

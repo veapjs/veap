@@ -6,10 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "bun test"
   },
   "dependencies": {
-    "@veap/kernel": "^0.2.2",
+    "@veap/kernel": "^0.2.3",
     "next": "16.4.0",
     "react": "19.3.0",
     "react-dom": "19.3.0"

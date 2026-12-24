@@ -18,14 +18,15 @@ export class Container {
   private instances = new Map<Token<any>, any>();
   private inFlight = new Map<Token<any>, Promise<any>>();
 
-  private getTokenKey(token: Token<any>): any {
-    if (typeof token === "function") {
-      if (process.env.NODE_ENV !== "production") {
-        return Symbol.for(`veap:ioc:${token.name}`);
-      }
-      return token;
-    }
+  private getTokenKey(token: Token<any>): Token<any> {
     return token;
+  }
+
+  private formatToken(token: Token<any>): string {
+    if (typeof token === "function") {
+      return token.name || "(anonymous class)";
+    }
+    return String(token);
   }
 
   /**
@@ -50,16 +51,31 @@ export class Container {
    * Resolve an instance for the given token.
    */
   async resolve<T>(token: Token<T>): Promise<T> {
+    return this.resolveInternal(token, []);
+  }
+
+  private async resolveInternal<T>(
+    token: Token<T>,
+    stack: Token<any>[],
+  ): Promise<T> {
     if ((token as unknown) === Container) {
       return this as unknown as T;
     }
     const key = this.getTokenKey(token);
+    if (stack.some((t) => this.getTokenKey(t) === key)) {
+      const cycle = [...stack, token]
+        .map((t) => this.formatToken(t))
+        .join(" -> ");
+      throw AppError.Internal(`[IoC] Circular dependency detected: ${cycle}`);
+    }
     if (this.instances.has(key)) {
       return this.instances.get(key);
     }
     if (this.inFlight.has(key)) {
       return this.inFlight.get(key);
     }
+
+    const nextStack = [...stack, token];
 
     const resolutionPromise = (async () => {
       try {
@@ -70,6 +86,7 @@ export class Container {
               token as new (
                 ...args: any[]
               ) => T,
+              nextStack,
             );
           }
           throw AppError.Internal(
@@ -82,8 +99,12 @@ export class Container {
         if (def.useValue !== undefined) {
           instance = def.useValue;
         } else if (def.useFactory !== undefined) {
-          const dependencies = await this.resolveDependencies(def.inject || []);
-          instance = await def.useFactory(...dependencies);
+          const dependencies = await this.resolveDependencies(
+            def.inject || [],
+            nextStack,
+          );
+          const factory = def.useFactory;
+          instance = await factory(...dependencies);
         } else if (def.useClass !== undefined) {
           let tokens: Token<any>[] = def.inject || [];
           if (!def.inject) {
@@ -97,7 +118,10 @@ export class Container {
               (type: any, index: number) => customTokens.get(index) || type,
             );
           }
-          const dependencies = await this.resolveDependencies(tokens);
+          const dependencies = await this.resolveDependencies(
+            tokens,
+            nextStack,
+          );
           instance = new def.useClass(...dependencies);
         } else {
           throw AppError.Internal(
@@ -119,12 +143,18 @@ export class Container {
     return resolutionPromise;
   }
 
-  private async resolveDependencies(tokens: Token<any>[]): Promise<any[]> {
-    return Promise.all(tokens.map((token) => this.resolve(token)));
+  private async resolveDependencies(
+    tokens: Token<any>[],
+    stack: Token<any>[] = [],
+  ): Promise<any[]> {
+    return Promise.all(
+      tokens.map((token) => this.resolveInternal(token, stack)),
+    );
   }
 
   private async instantiateClass<T>(
     TargetClass: new (...args: any[]) => T,
+    stack: Token<any>[] = [],
   ): Promise<T> {
     if ((TargetClass as unknown) === Object) {
       throw AppError.Internal(
@@ -144,7 +174,7 @@ export class Container {
     const dependencies = await Promise.all(
       paramTypes.map((type: any, index: number) => {
         const customToken = customTokens.get(index);
-        return this.resolve(customToken || type);
+        return this.resolveInternal(customToken || type, stack);
       }),
     );
 

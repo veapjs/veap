@@ -1,4 +1,4 @@
-import { type Schema } from "@veap/database";
+import type { Schema } from "@veap/database";
 
 export const name = "20260906300000_create_comments_table";
 

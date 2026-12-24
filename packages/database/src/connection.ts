@@ -16,10 +16,13 @@ const globalForDb = globalThis as any;
 /**
  * AsyncLocalStorage holding the currently active Knex transaction for the asynchronous execution context.
  */
+if (!globalForDb.__VEAP_TRANSACTION_STORAGE__) {
+  globalForDb.__VEAP_TRANSACTION_STORAGE__ =
+    new AsyncLocalStorage<Knex.Transaction>();
+}
+
 export const transactionStorage: AsyncLocalStorage<Knex.Transaction> =
-  globalForDb.__VEAP_TRANSACTION_STORAGE__ ||
-  (globalForDb.__VEAP_TRANSACTION_STORAGE__ =
-    new AsyncLocalStorage<Knex.Transaction>());
+  globalForDb.__VEAP_TRANSACTION_STORAGE__;
 
 /**
  * Returns the currently active transaction if inside a transaction() callback.
@@ -111,7 +114,7 @@ export function resolveSqliteFilename(filename: string): string {
     !clean.startsWith("/tmp") &&
     !clean.startsWith(":memory:")
   ) {
-    const base = clean.split(/[\/\\]/).pop() || "dev.sqlite";
+    const base = clean.split(/[/\\]/).pop() || "dev.sqlite";
     const redirected = `/tmp/${base}`;
     warn(
       "veap:database",

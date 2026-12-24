@@ -1,5 +1,14 @@
 # @veap/auth
 
+## 0.1.13
+
+### Patch Changes
+
+- Add circular dependency detection and consistent token keys to the IoC container, stabilize test timeouts, and resolve linter and formatting issues across packages.
+- Updated dependencies []:
+  - @veap/database@0.1.11
+  - @veap/kernel@0.2.3
+
 ## 0.1.12
 
 ### Patch Changes

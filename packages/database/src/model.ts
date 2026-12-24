@@ -98,7 +98,7 @@ export abstract class Model<
       this.globalScopes = {};
     }
     // Ensure subclass has its own dictionary (not mutating parent Model.globalScopes)
-    if (!Object.prototype.hasOwnProperty.call(this, "globalScopes")) {
+    if (!Object.hasOwn(this, "globalScopes")) {
       this.globalScopes = { ...this.globalScopes };
     }
     this.globalScopes[name] = scope;

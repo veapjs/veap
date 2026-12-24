@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@hono/node-server": "^2.1.5",
-    "@veap/kernel": "^0.2.2",
+    "@veap/kernel": "^0.2.3",
     "hono": "^4.13.13"
   },
   "devDependencies": {

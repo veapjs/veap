@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import Link from "next/link";
-import React from "react";
+import type React from "react";
 import GooeyNavbar from "@/components/GooeyNavbar";
 import HeroIntro from "@/components/HeroIntro";
 import { LEGAL_DOCS_CONFIG, type LegalDoc } from "@/lib/legal-config";

@@ -82,9 +82,7 @@ const DEFAULTS: Required<LiquidOptions> = {
 const DT = 1 / 60;
 
 function srgbToLinear(value: number): number {
-  return value <= 0.04045
-    ? value / 12.92
-    : Math.pow((value + 0.055) / 1.055, 2.4);
+  return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
 }
 
 type PaintableCanvas = HTMLCanvasElement & {
@@ -677,7 +675,7 @@ export function createLiquid(
     );
     gl!.uniform1f(
       clearProgram.uniforms.uValue,
-      Math.pow(config.pressure, delta * 60),
+      config.pressure ** (delta * 60),
     );
     blit(pressure.write);
     pressure.swap();
@@ -723,7 +721,7 @@ export function createLiquid(
     gl!.uniform1f(advectProgram.uniforms.uDt, DT);
     gl!.uniform1f(
       advectProgram.uniforms.uDissipation,
-      Math.pow(config.velocityDissipation, delta * 60),
+      config.velocityDissipation ** (delta * 60),
     );
     blit(velocity.write);
     velocity.swap();
@@ -738,7 +736,7 @@ export function createLiquid(
     );
     gl!.uniform1f(
       advectProgram.uniforms.uDissipation,
-      Math.pow(config.densityDissipation, delta * 60),
+      config.densityDissipation ** (delta * 60),
     );
     blit(dye.write);
     dye.swap();

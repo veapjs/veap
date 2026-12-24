@@ -18,7 +18,7 @@ const require = createRequire(import.meta.url);
 export class NextCookieStore implements ICookieStore {
   public async get(name: string): Promise<string | null> {
     try {
-      // @ts-ignore - Next.js is optional in kernel and resolved at runtime in web environments
+      // @ts-expect-error - Next.js is optional in kernel and resolved at runtime in web environments
       const { cookies } = await import("next/headers");
       const store = await cookies();
       return store.get(name)?.value ?? null;
@@ -33,7 +33,7 @@ export class NextCookieStore implements ICookieStore {
     options?: CookieOptions,
   ): Promise<void> {
     try {
-      // @ts-ignore
+      // @ts-expect-error
       const { cookies } = await import("next/headers");
       const store = await cookies();
       store.set(name, value, options);
@@ -46,7 +46,7 @@ export class NextCookieStore implements ICookieStore {
 
   public async delete(name: string): Promise<void> {
     try {
-      // @ts-ignore
+      // @ts-expect-error
       const { cookies } = await import("next/headers");
       const store = await cookies();
       store.delete(name);
@@ -67,7 +67,7 @@ export class NextCookieStore implements ICookieStore {
 export class NextRequestContext implements IHttpRequestContext {
   public async getHeader(name: string): Promise<string | null> {
     try {
-      // @ts-ignore
+      // @ts-expect-error
       const { headers } = await import("next/headers");
       const store = await headers();
       return store.get(name);
@@ -78,7 +78,6 @@ export class NextRequestContext implements IHttpRequestContext {
 
   public redirect(url: string): never {
     try {
-      // @ts-ignore
       const nextNav = require("next/navigation");
       nextNav.redirect(url);
     } catch (err: any) {

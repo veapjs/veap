@@ -1,5 +1,5 @@
 import { app, type IHttpRequestContext, REQUEST_CONTEXT } from "@veap/kernel";
-import * as React from "react";
+import type * as React from "react";
 import { buildRouteTree } from "../discovery.js";
 import { VeapRouter } from "./renderer.js";
 

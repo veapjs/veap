@@ -14,7 +14,7 @@ import {
   MorphOne,
   MorphToMany,
 } from "./relations/index.js";
-import type { PaginationResult } from "./types.js";
+import type { ModelStatic, PaginationResult } from "./types.js";
 import { toCamelCase, toSnakeCase } from "./utils.js";
 
 export class ModelQueryBuilder<M extends Model = any> {
@@ -30,13 +30,14 @@ export class ModelQueryBuilder<M extends Model = any> {
   protected _ignoreAllGlobalScopes = false;
 
   constructor(
-    public modelClass: any, // typeof Model
+    public modelClass: ModelStatic<M>,
     customKnexBuilder?: Knex.QueryBuilder,
   ) {
     const knex = getKnex();
     this.knexBuilder = customKnexBuilder || knex(modelClass.table);
 
     // Return Proxy to enable dynamic local scope dispatching (e.g. query.active(), query.popular(10))
+    // biome-ignore lint/correctness/noConstructorReturn: Proxy enables dynamic local scope dispatching
     return new Proxy(this, {
       get(target, prop, receiver) {
         if (typeof prop === "string") {
@@ -90,7 +91,7 @@ export class ModelQueryBuilder<M extends Model = any> {
   /**
    * Explicitly applies a local scope method by name.
    */
-  scope(name: string, ...args: any[]): this {
+  scope(name: string, ...args: unknown[]): this {
     const scopeName = name.startsWith("scope")
       ? name
       : `scope${name.charAt(0).toUpperCase()}${name.slice(1)}`;

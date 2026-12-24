@@ -7,7 +7,7 @@ import {
 import { Translation } from "../models/Translation.js";
 import { TranslatableQueryBuilder } from "../scopes/translation-scopes.js";
 
-export type Constructor<T = {}> = new (...args: any[]) => T;
+export type Constructor<T = object> = new (...args: any[]) => T;
 
 /**
  * Base TranslatableModel class that provides seamless multilingual

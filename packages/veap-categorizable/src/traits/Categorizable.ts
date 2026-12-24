@@ -100,7 +100,7 @@ export async function resolveCategoryIds(
   return Array.from(new Set(ids));
 }
 
-export function mixinCategorizableQueryMethods<T extends any>(builder: T): T {
+export function mixinCategorizableQueryMethods<T>(builder: T): T {
   const b = builder as any;
   b.whereCategory = function (nameOrSlugOrId: string, locale?: string) {
     const isUuid =
