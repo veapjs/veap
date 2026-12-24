@@ -1,6 +1,6 @@
 {
   "name": "@veap/plugins",
-  "version": "0.1.14",
+  "version": "0.1.15",
   "description": "Plugin lifecycle, extension points, and virtual router for Veap",
   "author": "Damian Miller",
   "bugs": "https://github.com/veapjs/veap/issues",
@@ -63,7 +63,7 @@
     "@dnd-kit/utilities": "^3.2.2",
     "@veap/auth": "0.1.13",
     "@veap/database": "0.1.11",
-    "@veap/intl": "0.1.10",
+    "@veap/intl": "0.1.11",
     "@veap/kernel": "0.2.3",
     "zod": "^4.6.5"
   },
@@ -105,7 +105,7 @@
     "better-sqlite3": "^13.0.3",
     "knex": "^3.1.0",
     "lucide-react": "^1.55.0",
-    "next": "16.4.0",
+    "next": "16.5.3",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "rimraf": "^6.1.3",
