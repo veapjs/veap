@@ -237,6 +237,7 @@ export interface IPlugin {
   onEnable?: (...args: any[]) => Promise<void> | void;
   onDisable?: (...args: any[]) => Promise<void> | void;
   hooks?: PluginHook[];
+  extensions?: PluginExtension[];
   plugins?: IPlugin[];
 
   /**

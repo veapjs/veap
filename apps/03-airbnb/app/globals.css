@@ -1,0 +1,55 @@
+@import "tailwindcss";
+@import "@veap/ui/globals.css";
+@source "../node_modules/@veap/ui/dist";
+@source "../node_modules/@veap/categorizable/dist";
+@source "../node_modules/@veap/commentable/dist";
+@source "../node_modules/@veap/taggable/dist";
+@source "../node_modules/@veap/translatable/dist";
+@source "../node_modules/@veap/plugins/dist";
+
+:root {
+  --radius: 0.75rem;
+  --container: 1280px;
+  --font-varela-round: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --background: oklch(0.995 0.002 20);
+  --foreground: oklch(0.2 0.015 250);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.015 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0.015 250);
+  --primary: oklch(0.61 0.215 17.5);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.965 0.008 20);
+  --secondary-foreground: oklch(0.25 0.02 250);
+  --muted: oklch(0.965 0.005 240);
+  --muted-foreground: oklch(0.5 0.015 250);
+  --accent: oklch(0.96 0.015 18);
+  --accent-foreground: oklch(0.24 0.03 18);
+  --border: oklch(0.915 0.005 240);
+  --input: oklch(0.915 0.005 240);
+  --ring: oklch(0.61 0.215 17.5);
+}
+
+.dark {
+  --background: oklch(0.145 0.01 250);
+  --foreground: oklch(0.97 0.005 20);
+  --card: oklch(0.19 0.012 250);
+  --card-foreground: oklch(0.97 0.005 20);
+  --popover: oklch(0.19 0.012 250);
+  --popover-foreground: oklch(0.97 0.005 20);
+  --primary: oklch(0.65 0.21 17.5);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.25 0.015 250);
+  --secondary-foreground: oklch(0.97 0.005 20);
+  --muted: oklch(0.24 0.012 250);
+  --muted-foreground: oklch(0.7 0.01 250);
+  --accent: oklch(0.26 0.03 18);
+  --accent-foreground: oklch(0.97 0.01 18);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.65 0.21 17.5);
+}
+
+body:before {
+  display: none;
+}

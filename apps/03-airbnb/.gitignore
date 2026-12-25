@@ -1,0 +1,7 @@
+# Veap Airbnb local database & runtime uploads
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+public/uploads/*
+!public/uploads/.gitkeep

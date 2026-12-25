@@ -1,5 +1,15 @@
 # @veap/intl
 
+## 0.1.16
+
+### Patch Changes
+
+- Fix plugin setup dialogs and cross-chunk service resolution in Next.js/Turbopack:
+  
+  - **@veap/plugins**: Add optional static `extensions` on `IPlugin`, support `persistent` extensions in `ExtensionService`, and register static plugin extensions for all plugins (including disabled ones) during `PluginRegistry.init()` so setup dialogs mount before a plugin is enabled.
+  - **@veap/plugins**: Resolve `RouterService` via `pluginsContext().router` and `ROUTER_SERVICE` symbol, and resolve `IntlService` via `INTL_SERVICE` symbol so API routes and plugin locales work consistently across Turbopack chunks.
+  - **@veap/intl**: Resolve `IntlService` via `INTL_SERVICE` symbol in `loader.ts` so `getMessages` and `registerMessageLoader` share the container-registered singleton.
+
 ## 0.1.15
 
 ### Patch Changes
