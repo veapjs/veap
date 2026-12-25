@@ -98,7 +98,7 @@ export function envFileNames(env = "development"): string[] {
 
 /**
  * Reads the project's `.env` files and applies the values to `process.env`.
- * Missing files are skipped silently — a project does not need all four.
+ * Missing files are skipped silently - a project does not need all four.
  */
 export function loadEnv(options: LoadEnvOptions): LoadedEnv {
   const env = options.env ?? "development";

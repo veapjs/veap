@@ -1,6 +1,6 @@
 # Polymorphic ORM traits
 
-Veap provides four reusable polymorphic ORM traits that extend any `@veap/database` `Model` subclass through TypeScript class mixins and shared polymorphic database tables—without adding extra columns to your domain tables.
+Veap provides four reusable polymorphic ORM traits that extend any `@veap/database` `Model` subclass through TypeScript class mixins and shared polymorphic database tables-without adding extra columns to your domain tables.
 
 ## How Veap ORM traits work
 
@@ -30,7 +30,7 @@ export class Article extends Commentable(
 
 Explore each trait package in detail:
 
-- [`@veap/translatable`](./translatable.md) — Multilingual model attributes stored in a polymorphic `translations` table with automatic proxy access and locale-scoped queries.
-- [`@veap/taggable`](./taggable.md) — Polymorphic, translatable tags (`tags` and `taggables` tables) with `syncTags`, `attachTags`, and `whereTag` / `whereAnyTag` / `whereAllTags` query scopes.
-- [`@veap/categorizable`](./categorizable.md) — Hierarchical parent-child categories (`categories` and `categorizables` tables) with tree queries and `<CategoryTreeSelect />`.
-- [`@veap/commentable`](./commentable.md) — Threaded polymorphic comments, nested replies, ratings, and moderation statuses (`pending`, `approved`, `spam`, `rejected`, `trash`).
+- [`@veap/translatable`](./translatable.md) - Multilingual model attributes stored in a polymorphic `translations` table with automatic proxy access and locale-scoped queries.
+- [`@veap/taggable`](./taggable.md) - Polymorphic, translatable tags (`tags` and `taggables` tables) with `syncTags`, `attachTags`, and `whereTag` / `whereAnyTag` / `whereAllTags` query scopes.
+- [`@veap/categorizable`](./categorizable.md) - Hierarchical parent-child categories (`categories` and `categorizables` tables) with tree queries and `<CategoryTreeSelect />`.
+- [`@veap/commentable`](./commentable.md) - Threaded polymorphic comments, nested replies, ratings, and moderation statuses (`pending`, `approved`, `spam`, `rejected`, `trash`).

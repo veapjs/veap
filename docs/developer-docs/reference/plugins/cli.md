@@ -6,18 +6,18 @@
 
 Run these commands from your application root using `bun veap <command>`:
 
-| Command | Package | Description |
-| :--- | :--- | :--- |
-| `veap list-plugins` | `@veap/plugins` | Lists all plugins registered in the application along with their version and enabled state. |
-| `veap add <package>` | `@veap/plugins` | Installs a plugin package (`--local`, `--skip-install`), prompts for required `.env` variables, installs `veap.dependencies`, and regenerates `lib/plugins.gen.ts`. |
-| `veap remove <package>` | `@veap/plugins` | Uninstalls a plugin package (`--skip-install`) and removes its import from `lib/plugins.gen.ts`. |
-| `veap eject <package>` | `@veap/plugins` | Clones the plugin's source repository into `plugins/<name>`, configures `"workspaces": ["plugins/*"]` in `package.json`, pins the dependency to `"workspace:*"`, links it via your package manager, and regenerates `lib/plugins.gen.ts`. |
-| `veap make:plugin <name>` | `@veap/plugins` | Scaffolds a new local plugin in `plugins/<name>-plugin` (`--dir`, `--skip-register`), registers it as `"workspace:*"` in `package.json`, and regenerates `lib/plugins.gen.ts`. |
-| `veap plugins:sync` | `@veap/plugins` | Scans `package.json` for installed Veap plugins and regenerates `lib/plugins.gen.ts`. |
-| `veap make:migration <name>` | `@veap/database` | Creates a new timestamped migration file in `migrations/` and exports it from `migrations/index.ts`. |
-| `veap migrate` | `@veap/database` | Applies all pending application and plugin migrations. |
-| `veap migrate:status` | `@veap/database` | Prints the status and batch number of every registered migration. |
-| `veap migrate:rollback` | `@veap/database` | Rolls back the most recent migration batch (`--force` bypasses interactive confirmation). |
+| Command                      | Package          | Description                                                                                                                                                                                                                               |
+| :--------------------------- | :--------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `veap list-plugins`          | `@veap/plugins`  | Lists all plugins registered in the application along with their version and enabled state.                                                                                                                                               |
+| `veap add <package>`         | `@veap/plugins`  | Installs a plugin package (`--local`, `--skip-install`), prompts for required `.env` variables, installs `veap.dependencies`, and regenerates `lib/plugins.gen.ts`.                                                                       |
+| `veap remove <package>`      | `@veap/plugins`  | Uninstalls a plugin package (`--skip-install`) and removes its import from `lib/plugins.gen.ts`.                                                                                                                                          |
+| `veap eject <package>`       | `@veap/plugins`  | Clones the plugin's source repository into `plugins/<name>`, configures `"workspaces": ["plugins/*"]` in `package.json`, pins the dependency to `"workspace:*"`, links it via your package manager, and regenerates `lib/plugins.gen.ts`. |
+| `veap make:plugin <name>`    | `@veap/plugins`  | Scaffolds a new local plugin in `plugins/<name>-plugin` (`--dir`, `--skip-register`), registers it as `"workspace:*"` in `package.json`, and regenerates `lib/plugins.gen.ts`.                                                            |
+| `veap plugins:sync`          | `@veap/plugins`  | Scans `package.json` for installed Veap plugins and regenerates `lib/plugins.gen.ts`.                                                                                                                                                     |
+| `veap make:migration <name>` | `@veap/database` | Creates a new timestamped migration file in `migrations/` and exports it from `migrations/index.ts`.                                                                                                                                      |
+| `veap migrate`               | `@veap/database` | Applies all pending application and plugin migrations.                                                                                                                                                                                    |
+| `veap migrate:status`        | `@veap/database` | Prints the status and batch number of every registered migration.                                                                                                                                                                         |
+| `veap migrate:rollback`      | `@veap/database` | Rolls back the most recent migration batch (`--force` bypasses interactive confirmation).                                                                                                                                                 |
 
 ## Generated project files
 
@@ -28,7 +28,7 @@ Two files in a Veap application are maintained automatically by CLI tooling so N
 Generated and updated by `veap add`, `veap remove`, `veap eject`, `veap make:plugin`, and `veap plugins:sync`. It statically imports every installed plugin and exports the `plugins: IPlugin[]` array consumed by `lib/veap.ts`:
 
 ```ts
-// Auto-generated by @veap/plugins CLI — do not edit manually
+// Auto-generated by @veap/plugins CLI - do not edit manually
 import type { IPlugin } from "@veap/plugins";
 import blogPlugin from "@veap/blog-plugin";
 

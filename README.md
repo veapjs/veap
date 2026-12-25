@@ -50,15 +50,15 @@ bun dev
 
 ## Repository structure
 
-- `apps/` — Applications:
-  - `apps/veap-docs` — Official documentation site ([veap.pl/docs](https://veap.pl/docs)).
-  - `apps/01-basic` — Reference Next.js App Router application demonstrating Veap integration.
-- `packages/` — Shared framework packages (`@veap/kernel`, `@veap/database`, `@veap/auth`, etc.).
-- `plugins/` — Directory for local plugins and ejected workspace modules.
-- `templates/` — Starter project templates consumed by `create-veap` (`01-basic`, `02-hono`).
-- `docs/` — Documentation sources:
-  - `docs/developer-docs/` — Public developer guides, tutorials, and API references.
-  - `docs/maintainer-notes/` — Architecture design, package authoring guidelines, and CI/CD release runbooks.
+- `apps/` - Applications:
+  - `apps/veap-docs` - Official documentation site ([veap.pl/docs](https://veap.pl/docs)).
+  - `apps/01-basic` - Reference Next.js App Router application demonstrating Veap integration.
+- `packages/` - Shared framework packages (`@veap/kernel`, `@veap/database`, `@veap/auth`, etc.).
+- `plugins/` - Directory for local plugins and ejected workspace modules.
+- `templates/` - Starter project templates consumed by `create-veap` (`01-basic`, `02-hono`).
+- `docs/` - Documentation sources:
+  - `docs/developer-docs/` - Public developer guides, tutorials, and API references.
+  - `docs/maintainer-notes/` - Architecture design, package authoring guidelines, and CI/CD release runbooks.
 
 ## Scaffolding a new application
 

@@ -3,7 +3,7 @@ import { Command, type CommandInput, type Output } from "@veap/kernel/cli";
 import { generateMigration } from "../../migrations/generator.js";
 
 /**
- * `veap make:migration {name}` — scaffolds a migration in the host project.
+ * `veap make:migration {name}` - scaffolds a migration in the host project.
  *
  * The file lands in the project the console was started in (by default
  * `<project>/migrations`) and the directory's `index.ts` is regenerated, so the

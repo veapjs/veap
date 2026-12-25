@@ -70,8 +70,8 @@ function isProjectDirectory(dir: string): boolean {
 
 /**
  * Walks up from `startDir` to the nearest directory that looks like a project:
- * a console entry, a Veap config, a composition root, a lockfile or — as the
- * last resort — a bare `package.json`.
+ * a console entry, a Veap config, a composition root, a lockfile or - as the
+ * last resort - a bare `package.json`.
  */
 export function findProjectRoot(startDir: string): string | undefined {
   let dir = path.resolve(startDir);

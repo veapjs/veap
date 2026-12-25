@@ -1,6 +1,6 @@
 # Your first application
 
-Every Veap project defines a server-side composition root — by convention at `lib/veap.ts` — that configures the `Application` instance, registers `ServiceProvider` classes, and exports an idempotent `initializeSystem()` bootstrap helper.
+Every Veap project defines a server-side composition root - by convention at `lib/veap.ts` - that configures the `Application` instance, registers `ServiceProvider` classes, and exports an idempotent `initializeSystem()` bootstrap helper.
 
 ## Create the composition root (`lib/veap.ts`)
 
@@ -130,5 +130,5 @@ export class BillingServiceProvider extends ServiceProvider {
 
 Learn how to connect your composition root to Next.js rendering and server boundaries:
 
-- [Next.js integration](./nextjs-integration.md) — trigger `initializeSystem()` automatically via `instrumentation.ts` and call Veap services from Server Components and Server Actions.
-- [Project structure and configuration](./project-structure.md) — explore how `veap.config.ts`, migrations, and plugins are organized.
+- [Next.js integration](./nextjs-integration.md) - trigger `initializeSystem()` automatically via `instrumentation.ts` and call Veap services from Server Components and Server Actions.
+- [Project structure and configuration](./project-structure.md) - explore how `veap.config.ts`, migrations, and plugins are organized.

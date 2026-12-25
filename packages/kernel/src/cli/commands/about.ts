@@ -4,7 +4,7 @@ import type { Output } from "../output.js";
 import { kernelVersion } from "../version.js";
 
 /**
- * `veap about` — the one-screen summary of the run: which kernel, which
+ * `veap about` - the one-screen summary of the run: which kernel, which
  * environment and project the application booted against, and how much was
  * composed on top (providers and commands).
  */

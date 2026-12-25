@@ -11,7 +11,7 @@ function formatValue(value: unknown): string {
 }
 
 /**
- * `veap config:show [key]` — the resolved configuration the application sees.
+ * `veap config:show [key]` - the resolved configuration the application sees.
  *
  * Values come from `ConfigService`, which is seeded from `process.env` and then
  * receives the project's `veap.config.ts` during bootstrap. Without a key the

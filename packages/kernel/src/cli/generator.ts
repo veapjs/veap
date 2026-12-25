@@ -5,7 +5,7 @@ import { AppError } from "../errors/app-error.js";
 /**
  * Command scaffolding used by `veap make:command`.
  *
- * Kept free of the console — like `@veap/database`'s migration generator — so a
+ * Kept free of the console - like `@veap/database`'s migration generator - so a
  * provider, a test or a future `commands/**` auto-discovery pass can call it
  * without booting an application.
  */

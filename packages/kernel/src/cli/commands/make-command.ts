@@ -5,12 +5,12 @@ import { generateCommand } from "../generator.js";
 import type { Output } from "../output.js";
 
 /**
- * `veap make:command {name}` — scaffolds a `Command` subclass in the host
+ * `veap make:command {name}` - scaffolds a `Command` subclass in the host
  * project.
  *
  * The file lands in the project the console runs in (default `<project>/commands`)
- * and must still be registered — the console only runs commands a provider
- * contributes through `commands()` — so the command says so after writing.
+ * and must still be registered - the console only runs commands a provider
+ * contributes through `commands()` - so the command says so after writing.
  */
 export class MakeCommandCommand extends Command {
   static signature =

@@ -8,7 +8,7 @@ import {
 } from "../migrations.js";
 
 /**
- * `veap migrate:rollback` — undoes the last batch of the scope.
+ * `veap migrate:rollback` - undoes the last batch of the scope.
  *
  * Runs each migration's `down()` in the reverse of the order it was applied, and
  * deletes the `migrations` rows it undid, so a `veap migrate` afterwards

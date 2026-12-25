@@ -57,7 +57,7 @@ describe("BcryptPasswordHasher", () => {
     expect(a).not.toBe(b);
   });
 
-  it("enforces the strength policy (8–255 chars by default)", async () => {
+  it("enforces the strength policy (8-255 chars by default)", async () => {
     await expect(hasher.validateStrength("short")).resolves.toBe(false);
     await expect(hasher.validateStrength("12345678")).resolves.toBe(true);
     await expect(hasher.validateStrength("x".repeat(255))).resolves.toBe(true);

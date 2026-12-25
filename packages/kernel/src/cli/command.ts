@@ -19,7 +19,7 @@ export interface CommandFlags {
   /**
    * `--force` was passed: the user waived confirmations for this run.
    *
-   * The way to answer a `confirm()` guard unattended — a CI job runs
+   * The way to answer a `confirm()` guard unattended - a CI job runs
    * `veap migrate:rollback --force` instead of hanging on a prompt.
    */
   force: boolean;

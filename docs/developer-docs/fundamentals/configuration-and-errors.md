@@ -66,12 +66,12 @@ export async function getMailConfiguration() {
 
 The `IConfigService` contract exposes four methods for reading and mutating runtime configuration:
 
-| Method | Signature | Description |
-| :--- | :--- | :--- |
-| `get` | `get<T = any>(key: string, defaultValue?: T): T` | Returns the configuration value for `key`, or `defaultValue` if `undefined`. |
-| `has` | `has(key: string): boolean` | Returns `true` if `key` exists in the configuration store and is not `undefined`. |
-| `set` | `set(key: string, value: any): void` | Sets or overrides a configuration value in memory at runtime. |
-| `getAll` | `getAll(): Record<string, any>` | Returns a shallow copy of all configuration key-value pairs. |
+| Method   | Signature                                        | Description                                                                       |
+| :------- | :----------------------------------------------- | :-------------------------------------------------------------------------------- |
+| `get`    | `get<T = any>(key: string, defaultValue?: T): T` | Returns the configuration value for `key`, or `defaultValue` if `undefined`.      |
+| `has`    | `has(key: string): boolean`                      | Returns `true` if `key` exists in the configuration store and is not `undefined`. |
+| `set`    | `set(key: string, value: any): void`             | Sets or overrides a configuration value in memory at runtime.                     |
+| `getAll` | `getAll(): Record<string, any>`                  | Returns a shallow copy of all configuration key-value pairs.                      |
 
 ## Domain error handling with `AppError`
 
@@ -106,16 +106,16 @@ export async function publishArticle(articleId: number, userId: number | null) {
 
 `AppError` provides eight static factory methods that map directly to standardized `ErrorCode` values and HTTP status codes (via `httpStatusForErrorCode(code)`):
 
-| Factory Method | `ErrorCode` | Default Message | HTTP Status (`httpStatusForErrorCode`) |
-| :--- | :--- | :--- | :--- |
-| `AppError.BadRequest(message, details?)` | `"BAD_REQUEST"` | *(required)* | `400` |
-| `AppError.Unauthorized(message?, details?)` | `"UNAUTHORIZED"` | `"Unauthorized"` | `401` |
-| `AppError.Forbidden(message?, details?)` | `"FORBIDDEN"` | `"Forbidden"` | `403` |
-| `AppError.NotFound(message?, details?)` | `"NOT_FOUND"` | `"Not Found"` | `404` |
-| `AppError.Conflict(message, details?)` | `"CONFLICT"` | *(required)* | `409` |
-| `AppError.Validation(message, details?)` | `"VALIDATION_ERROR"` | *(required)* | `422` |
-| `AppError.RateLimited(message?, details?)` | `"RATE_LIMITED"` | `"Too Many Requests"` | `429` |
-| `AppError.Internal(message?, details?)` | `"INTERNAL_SERVER_ERROR"` | `"Internal Server Error"` | `500` |
+| Factory Method                              | `ErrorCode`               | Default Message           | HTTP Status (`httpStatusForErrorCode`) |
+| :------------------------------------------ | :------------------------ | :------------------------ | :------------------------------------- |
+| `AppError.BadRequest(message, details?)`    | `"BAD_REQUEST"`           | _(required)_              | `400`                                  |
+| `AppError.Unauthorized(message?, details?)` | `"UNAUTHORIZED"`          | `"Unauthorized"`          | `401`                                  |
+| `AppError.Forbidden(message?, details?)`    | `"FORBIDDEN"`             | `"Forbidden"`             | `403`                                  |
+| `AppError.NotFound(message?, details?)`     | `"NOT_FOUND"`             | `"Not Found"`             | `404`                                  |
+| `AppError.Conflict(message, details?)`      | `"CONFLICT"`              | _(required)_              | `409`                                  |
+| `AppError.Validation(message, details?)`    | `"VALIDATION_ERROR"`      | _(required)_              | `422`                                  |
+| `AppError.RateLimited(message?, details?)`  | `"RATE_LIMITED"`          | `"Too Many Requests"`     | `429`                                  |
+| `AppError.Internal(message?, details?)`     | `"INTERNAL_SERVER_ERROR"` | `"Internal Server Error"` | `500`                                  |
 
 Calling `error.toJSON()` serializes any `AppError` into a plain object safe for crossing the Next.js Server Action boundary:
 
@@ -208,4 +208,4 @@ export async function POST(request: Request) {
 
 Continue exploring `@veap/kernel` fundamentals:
 
-- [Events, caching, and logging](./events-and-cache.md) — Decouple domain side effects with `EventBus`, cache expensive queries with `CACHE_PROVIDER`, and output structured logs via `LOGGER`.
+- [Events, caching, and logging](./events-and-cache.md) - Decouple domain side effects with `EventBus`, cache expensive queries with `CACHE_PROVIDER`, and output structured logs via `LOGGER`.

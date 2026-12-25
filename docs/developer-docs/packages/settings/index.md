@@ -24,4 +24,4 @@ When `SettingsServiceProvider.boot()` runs, it automatically applies the `settin
 
 Continue exploring `@veap/settings`:
 
-- [Reading, writing, and caching settings](./reading-and-caching.md) — Use `SettingsService` to read typed settings with defaults, update values, and invalidate cached entries.
+- [Reading, writing, and caching settings](./reading-and-caching.md) - Use `SettingsService` to read typed settings with defaults, update values, and invalidate cached entries.

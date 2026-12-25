@@ -15,7 +15,7 @@ import {
  * The console is run from anywhere inside a project, so the root has to be
  * found deterministically: a console entry wins over a config, which wins over
  * a composition root, which wins over a lockfile, which wins over a bare
- * package.json — nearest directory first.
+ * package.json - nearest directory first.
  */
 
 let root: string;

@@ -14,15 +14,15 @@ bun create veap [project-directory] [options]
 
 All command-line flags parsed by `create-veap`:
 
-| Flag | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `[project-directory]` | Positional string | `"veap-project"` | Target directory where the project is scaffolded. |
-| `--name <name>` | `string` | `"veap-project"` | Explicit project name (overrides positional directory argument). |
-| `--template <name>` | `string` | `"01-basic"` | Built-in starter template to copy from `templates/`. |
-| `--choose` | `boolean` | `false` | Forces an interactive prompt to select from available built-in templates. |
-| `--example <url>` | `string` | — | Clones and extracts a starter project directly from a GitHub repository URL or branch path. |
-| `--skip-install` | `boolean` | `false` | Skips running `<packageManager> install` after copying template files. |
-| `--help`, `-h` | `boolean` | `false` | Prints usage instructions and exits. |
+| Flag                  | Type              | Default          | Description                                                                                 |
+| :-------------------- | :---------------- | :--------------- | :------------------------------------------------------------------------------------------ |
+| `[project-directory]` | Positional string | `"veap-project"` | Target directory where the project is scaffolded.                                           |
+| `--name <name>`       | `string`          | `"veap-project"` | Explicit project name (overrides positional directory argument).                            |
+| `--template <name>`   | `string`          | `"01-basic"`     | Built-in starter template to copy from `templates/`.                                        |
+| `--choose`            | `boolean`         | `false`          | Forces an interactive prompt to select from available built-in templates.                   |
+| `--example <url>`     | `string`          | -                | Clones and extracts a starter project directly from a GitHub repository URL or branch path. |
+| `--skip-install`      | `boolean`         | `false`          | Skips running `<packageManager> install` after copying template files.                      |
+| `--help`, `-h`        | `boolean`         | `false`          | Prints usage instructions and exits.                                                        |
 
 ## Environment detection and behavior
 

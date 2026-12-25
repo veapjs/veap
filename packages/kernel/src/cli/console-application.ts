@@ -35,7 +35,7 @@ import { formatUsage, matchArgs } from "./signature.js";
 import { kernelVersion } from "./version.js";
 
 /**
- * The `veap` console — the Veap equivalent of Laravel's Artisan.
+ * The `veap` console - the Veap equivalent of Laravel's Artisan.
  *
  * One console run is one process: it resolves the project, loads the
  * environment, boots the application so every provider can register its

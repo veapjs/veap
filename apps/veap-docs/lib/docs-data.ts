@@ -3,7 +3,7 @@
  *
  * This module must stay free of `node:*` imports: it is imported by Client
  * Components (sidebar, drawers). The navigation tree itself is generated from
- * the `meta.json` files of the docs source at build time — see `docs-nav.ts`
+ * the `meta.json` files of the docs source at build time - see `docs-nav.ts`
  * for the server-side loader and `docs.ts` for the page API.
  */
 

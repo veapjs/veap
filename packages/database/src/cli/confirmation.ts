@@ -8,7 +8,7 @@ const GUARDED_ENVIRONMENTS = new Set(["production", "prod"]);
  *
  * Outside production it stays silent: `veap migrate` on a developer machine is a
  * routine step and should not need a confirmation. Inside production the command
- * asks first, and `--force` is how an unattended run says yes — a pipeline runs
+ * asks first, and `--force` is how an unattended run says yes - a pipeline runs
  * `veap migrate --force`. Passing `--no-interaction` without `--force` resolves
  * the prompt to its default ("no"), so an unattended run can never touch
  * production data by accident, and it can never hang waiting for input either.

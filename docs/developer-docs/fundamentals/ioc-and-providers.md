@@ -29,14 +29,14 @@ const sameConfig = await container.resolve(CONFIG_SERVICE);
 
 The `Container` class provides six methods for registering, inspecting, resolving, and resetting bindings across your application and test suites:
 
-| Method | Signature | Description |
-| :--- | :--- | :--- |
-| `register` | `register<T>(def: ProviderDef<T>): void` | Registers a provider definition (`useClass`, `useValue`, or `useFactory`) for a token. |
-| `resolve` | `resolve<T>(token: Token<T>): Promise<T>` | Resolves and returns the bound instance for `token`, deduplicating concurrent in-flight resolutions. |
-| `make` | `make<T>(token: Token<T>): Promise<T>` | Alias for `resolve(token)`. |
-| `has` | `has(token: Token<any>): boolean` | Returns `true` if a provider definition or instantiated singleton is registered for `token`. |
-| `clear` | `clear(): void` | Clears cached singleton instances and in-flight promises while preserving registered provider definitions. |
-| `reset` | `reset(): void` | Clears all provider definitions, cached singleton instances, and in-flight promises. |
+| Method     | Signature                                 | Description                                                                                                |
+| :--------- | :---------------------------------------- | :--------------------------------------------------------------------------------------------------------- |
+| `register` | `register<T>(def: ProviderDef<T>): void`  | Registers a provider definition (`useClass`, `useValue`, or `useFactory`) for a token.                     |
+| `resolve`  | `resolve<T>(token: Token<T>): Promise<T>` | Resolves and returns the bound instance for `token`, deduplicating concurrent in-flight resolutions.       |
+| `make`     | `make<T>(token: Token<T>): Promise<T>`    | Alias for `resolve(token)`.                                                                                |
+| `has`      | `has(token: Token<any>): boolean`         | Returns `true` if a provider definition or instantiated singleton is registered for `token`.               |
+| `clear`    | `clear(): void`                           | Clears cached singleton instances and in-flight promises while preserving registered provider definitions. |
+| `reset`    | `reset(): void`                           | Clears all provider definitions, cached singleton instances, and in-flight promises.                       |
 
 ## Registering bindings
 
@@ -47,7 +47,12 @@ When you call `container.register(def)`, you pass a `ProviderDef<T>` object desc
 You can register a token using one of three strategies: a class constructor (`useClass`), a static value (`useValue`), or a synchronous/asynchronous factory function (`useFactory`).
 
 ```ts
-import { container, CONFIG_SERVICE, type IConfigService, type Token } from "@veap/kernel";
+import {
+  container,
+  CONFIG_SERVICE,
+  type IConfigService,
+  type Token,
+} from "@veap/kernel";
 
 export interface IPaymentGateway {
   charge(amountCents: number): Promise<{ transactionId: string }>;
@@ -178,9 +183,16 @@ export class OrderServiceProvider extends ServiceProvider {
     const eventBus = await this.container.resolve<IEventBus>(EVENT_BUS);
     const logger = await this.container.resolve<ILogger>(LOGGER);
 
-    eventBus.subscribe("order:created", "OrderServiceProvider", async (event) => {
-      logger.info("app:orders", `Handled order:created for ${event.payload.id}`);
-    });
+    eventBus.subscribe(
+      "order:created",
+      "OrderServiceProvider",
+      async (event) => {
+        logger.info(
+          "app:orders",
+          `Handled order:created for ${event.payload.id}`,
+        );
+      },
+    );
   }
 
   async shutdown(): Promise<void> {
@@ -240,5 +252,5 @@ Calling `await app.bootstrap()` runs the initialization sequence with built-in s
 
 Learn how `@veap/kernel` loads configuration files, manages environment variables, and models typed domain errors:
 
-- [Configuration and error handling](./configuration-and-errors.md) — `veap.config.ts`, `ConfigService`, `AppError`, and `Result<T>`.
-- [Events, caching, and logging](./events-and-cache.md) — `EventBus`, `CACHE_PROVIDER`, and `LOGGER`.
+- [Configuration and error handling](./configuration-and-errors.md) - `veap.config.ts`, `ConfigService`, `AppError`, and `Result<T>`.
+- [Events, caching, and logging](./events-and-cache.md) - `EventBus`, `CACHE_PROVIDER`, and `LOGGER`.

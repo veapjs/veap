@@ -92,7 +92,7 @@ export class CommandRegistry implements CommandRegistryLike {
     return this.entries.has(name);
   }
 
-  /** Exact match only — no abbreviation handling. */
+  /** Exact match only - no abbreviation handling. */
   find(name: string): CommandDescriptor | undefined {
     return this.entries.get(name);
   }
@@ -142,7 +142,7 @@ export class CommandRegistry implements CommandRegistryLike {
       .slice(0, 5);
   }
 
-  /** Removes every registration — used by tests and long-lived hosts. */
+  /** Removes every registration - used by tests and long-lived hosts. */
   clear(): void {
     this.entries.clear();
   }

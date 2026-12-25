@@ -6,11 +6,11 @@
 
 Pass flags directly to `create-veap` for non-interactive or CI workflows:
 
-| Option | Shorthand | Description |
-| :--- | :--- | :--- |
-| `--template <name>` | `-t <name>` | Selects the starter template (defaults to `01-basic`). |
-| `--skip-install` | — | Copies and configures project files without running package installation. |
-| `--help` | `-h` | Prints CLI usage instructions and available options. |
+| Option              | Shorthand   | Description                                                               |
+| :------------------ | :---------- | :------------------------------------------------------------------------ |
+| `--template <name>` | `-t <name>` | Selects the starter template (defaults to `01-basic`).                    |
+| `--skip-install`    | -           | Copies and configures project files without running package installation. |
+| `--help`            | `-h`        | Prints CLI usage instructions and available options.                      |
 
 ```bash
 bun create veap my-app --template 01-basic --skip-install

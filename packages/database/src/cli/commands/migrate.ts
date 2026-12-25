@@ -8,7 +8,7 @@ import {
 } from "../migrations.js";
 
 /**
- * `veap migrate` — applies every pending application migration, in one batch.
+ * `veap migrate` - applies every pending application migration, in one batch.
  *
  * In production the command asks before touching the database; `--force` answers
  * that question for an unattended run, and `--no-interaction` without `--force`

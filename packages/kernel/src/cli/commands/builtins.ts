@@ -6,7 +6,7 @@ import { AboutCommand } from "./about.js";
 import { ConfigShowCommand } from "./config-show.js";
 import { MakeCommandCommand } from "./make-command.js";
 
-/** `veap list` — every command registered in this process. */
+/** `veap list` - every command registered in this process. */
 export class ListCommand extends Command {
   static signature = "list";
   static description = "List all available commands";
@@ -17,7 +17,7 @@ export class ListCommand extends Command {
   }
 }
 
-/** `veap help [command]` — the console's built-in documentation. */
+/** `veap help [command]` - the console's built-in documentation. */
 export class HelpCommand extends Command {
   static signature = "help {command? : Command to describe}";
   static description = "Show help for a command";

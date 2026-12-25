@@ -281,7 +281,7 @@ export class BufferedOutput implements Output {
  *
  * Used for `--no-interaction` (and, in effect, for any non-TTY run a caller
  * wires up the same way): a question that declares a default takes that default
- * — so `confirm()` guards resolve to "no" — and a question without one fails
+ * - so `confirm()` guards resolve to "no" - and a question without one fails
  * loudly instead of waiting for a terminal that is not there. Commands that only
  * change the database behind a confirmation therefore stay safe in CI: the run
  * either aborts with a clear message or the caller passes `--force` to say yes

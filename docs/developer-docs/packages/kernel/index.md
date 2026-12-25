@@ -107,8 +107,8 @@ Binds `NextCookieStore` and `NextRequestContext` to decouple authentication and 
 
 Explore each kernel subsystem in detail:
 
-- [IoC container and service providers](../../fundamentals/ioc-and-providers.md) — Dependency injection, registration styles, and method injection.
-- [Configuration and error handling](../../fundamentals/configuration-and-errors.md) — Environment variables, `veap.config.ts`, and `Result<T>` pattern.
-- [Events and cache](../../fundamentals/events-and-cache.md) — Subscribing to domain events and using cache providers.
-- [Console and CLI commands](../../fundamentals/cli.md) — The `veap` runner, built-in commands, and writing custom commands.
-- [Kernel API reference](../../reference/packages/kernel.md) — Detailed list of exported classes, interfaces, and tokens.
+- [IoC container and service providers](../../fundamentals/ioc-and-providers.md) - Dependency injection, registration styles, and method injection.
+- [Configuration and error handling](../../fundamentals/configuration-and-errors.md) - Environment variables, `veap.config.ts`, and `Result<T>` pattern.
+- [Events and cache](../../fundamentals/events-and-cache.md) - Subscribing to domain events and using cache providers.
+- [Console and CLI commands](../../fundamentals/cli.md) - The `veap` runner, built-in commands, and writing custom commands.
+- [Kernel API reference](../../reference/packages/kernel.md) - Detailed list of exported classes, interfaces, and tokens.

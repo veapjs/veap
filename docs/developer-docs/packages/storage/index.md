@@ -11,13 +11,11 @@ Register `StorageServiceProvider` in your `lib/veap.ts` composition root:
 import { Application } from "@veap/kernel";
 import { StorageServiceProvider } from "@veap/storage";
 
-export const app = Application.configure()
-  .use(StorageServiceProvider)
-  .create();
+export const app = Application.configure().use(StorageServiceProvider).create();
 ```
 
 ## Next steps
 
 Continue exploring `@veap/storage`:
 
-- [Uploading files and custom cloud drivers](./uploads-and-drivers.md) — Handle `FormData` file uploads in Server Actions and register custom S3, R2, or Supabase storage providers.
+- [Uploading files and custom cloud drivers](./uploads-and-drivers.md) - Handle `FormData` file uploads in Server Actions and register custom S3, R2, or Supabase storage providers.

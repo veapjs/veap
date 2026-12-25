@@ -175,6 +175,4 @@ log.error(
 
 Continue exploring the `@veap/kernel` core subsystems:
 
-- [Console and CLI commands](./cli.md) — Run built-in commands and author custom `Command` classes with `@veap/kernel/cli`.
-
-
+- [Console and CLI commands](./cli.md) - Run built-in commands and author custom `Command` classes with `@veap/kernel/cli`.

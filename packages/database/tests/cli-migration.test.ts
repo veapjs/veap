@@ -92,7 +92,7 @@ function migrationsDir(): string {
 /**
  * Opens a second connection to the file the command wrote to.
  *
- * The console shuts the application down — and therefore destroys the pool — on
+ * The console shuts the application down - and therefore destroys the pool - on
  * the way out, so the run's own connection cannot be reused to inspect the
  * result.
  */
