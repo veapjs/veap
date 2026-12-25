@@ -1,69 +1,163 @@
-import Image from "next/image";
+import { getCurrentSession } from "@veap/auth";
+import { getTranslation } from "@veap/intl/server";
+import {
+  Badge,
+  Button,
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyTitle,
+  Skeleton,
+} from "@veap/ui";
+import { Compass, Sparkles } from "lucide-react";
+import Link from "next/link";
+import { connection } from "next/server";
+import { Suspense } from "react";
+import { ListingCard } from "@/components/listing-card";
+import { SearchFilterBar } from "@/components/search-filter-bar";
+import {
+  getAmenityTagsCatalog,
+  getCategoriesCatalog,
+  getPlatformPublicSettings,
+  searchPublishedListings,
+} from "@/lib/queries";
+import { getCachedPlatformStats } from "@/lib/services/activity-log";
 
-export default function Home() {
+type SearchParamsInput = Promise<Record<string, string | string[] | undefined>>;
+
+function pickFirst(v: string | string[] | undefined): string | undefined {
+  if (Array.isArray(v)) return v[0];
+  return v;
+}
+
+function ExploreSkeleton() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
+      <Skeleton className="mx-auto h-14 max-w-4xl rounded-full" />
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {["sk-1", "sk-2", "sk-3", "sk-4", "sk-5", "sk-6", "sk-7", "sk-8"].map(
+          (id) => (
+            <Skeleton key={id} className="aspect-[4/3.4] rounded-2xl" />
+          ),
+        )}
+      </div>
     </div>
+  );
+}
+
+async function ExploreContent({
+  searchParams,
+}: {
+  searchParams: SearchParamsInput;
+}) {
+  await connection();
+  const raw = await searchParams;
+  const { t, locale } = await getTranslation();
+  const { user } = await getCurrentSession();
+
+  const filters = {
+    q: pickFirst(raw.q),
+    category: pickFirst(raw.category),
+    tag: pickFirst(raw.tag),
+    guests: pickFirst(raw.guests) ? Number(pickFirst(raw.guests)) : undefined,
+    maxPrice: pickFirst(raw.maxPrice)
+      ? Number(pickFirst(raw.maxPrice))
+      : undefined,
+    instant: pickFirst(raw.instant) === "1",
+    superhost: pickFirst(raw.superhost) === "1",
+  };
+
+  const [{ flat: categories }, tags, listings, settings, stats] =
+    await Promise.all([
+      getCategoriesCatalog(locale),
+      getAmenityTagsCatalog(locale),
+      searchPublishedListings(filters, locale, user?.id),
+      getPlatformPublicSettings(locale),
+      getCachedPlatformStats(),
+    ]);
+
+  return (
+    <div className="mx-auto max-w-7xl space-y-7 px-4 py-7 sm:px-6 lg:px-8">
+      <SearchFilterBar
+        categories={categories}
+        tags={tags}
+        initialFilters={filters}
+        currency={settings.currency}
+      />
+
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-3">
+        <div className="flex items-center gap-2">
+          <span className="text-sm font-semibold">
+            {t("search.resultsCount", { count: listings.length })}
+          </span>
+          <Badge variant="outline" className="text-[11px]">
+            <Sparkles className="mr-1 size-3 text-primary" />
+            Prowizja Veap: {settings.serviceFeePercent}%
+          </Badge>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+          <span>
+            Rezerwacje: <strong>{stats.totalBookings}</strong>
+          </span>
+          <span>·</span>
+          <span>
+            Opinie: <strong>{stats.totalReviews}</strong>
+          </span>
+          <span>·</span>
+          <Link
+            href="/deals"
+            className="font-semibold text-primary hover:underline"
+          >
+            Oferty -10% (/deals) →
+          </Link>
+        </div>
+      </div>
+
+      {listings.length === 0 ? (
+        <Empty className="rounded-3xl border py-16">
+          <EmptyHeader>
+            <EmptyTitle>{t("listing.noListingsTitle")}</EmptyTitle>
+            <EmptyDescription>{t("listing.noListingsDesc")}</EmptyDescription>
+          </EmptyHeader>
+          <EmptyContent>
+            <Button asChild variant="outline" className="rounded-full">
+              <Link href="/">
+                <Compass className="mr-2 size-4" />
+                {t("search.clearFilters")}
+              </Link>
+            </Button>
+          </EmptyContent>
+        </Empty>
+      ) : (
+        <div className="grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
+          {listings.map((item) => (
+            <ListingCard
+              key={item.id}
+              listing={item}
+              currency={settings.currency}
+              perNightLabel={t("listing.perNight")}
+              guestsLabel={t("listing.guestsCount", {
+                count: item.maxGuests,
+              })}
+              isAuthenticated={Boolean(user)}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function HomePage({
+  searchParams,
+}: {
+  searchParams: SearchParamsInput;
+}) {
+  return (
+    <Suspense fallback={<ExploreSkeleton />}>
+      <ExploreContent searchParams={searchParams} />
+    </Suspense>
   );
 }

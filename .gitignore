@@ -31,5 +31,4 @@ yarn-error.log*
 # Misc
 .DS_Store
 *.pem
-apps/05_fullstack/construction.sqlite
 .vercel

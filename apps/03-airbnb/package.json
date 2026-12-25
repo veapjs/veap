@@ -1,22 +1,44 @@
 {
   "name": "03_airbnb",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "bun test"
   },
   "dependencies": {
+    "@iconify/react": "^6.0.2",
+    "@veap/auth": "^0.1.17",
+    "@veap/categorizable": "^0.1.0",
+    "@veap/commentable": "^0.1.0",
+    "@veap/database": "^0.1.15",
+    "@veap/intl": "^0.1.15",
     "@veap/kernel": "^0.5.0",
+    "@veap/mail": "^0.2.1",
+    "@veap/plugins": "^0.1.19",
+    "@veap/queue": "^0.3.0",
+    "@veap/rate-limit": "^0.3.0",
+    "@veap/settings": "^0.1.15",
+    "@veap/storage": "^0.2.2",
+    "@veap/taggable": "^0.1.0",
+    "@veap/translatable": "^0.1.0",
+    "@veap/ui": "^0.1.6",
+    "date-fns": "^4.4.0",
+    "lucide-react": "^1.55.0",
     "next": "16.5.3",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "react-hook-form": "^7.72.0",
+    "sonner": "^2.0.8",
+    "swr": "^2.3.8",
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "^4",
-    "@types/node": "^20",
+    "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
