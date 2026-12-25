@@ -1,6 +1,6 @@
 {
   "name": "@veap/auth",
-  "version": "0.1.16",
+  "version": "0.1.17",
   "description": "Authentication, session management, RBAC, and crypto adapters for Veap",
   "author": "Damian Miller",
   "bugs": "https://github.com/veapjs/veap/issues",
@@ -57,8 +57,8 @@
     "@oslojs/binary": "^1.0.0",
     "@oslojs/crypto": "^1.0.1",
     "@oslojs/encoding": "^1.1.0",
-    "@veap/database": "0.1.14",
-    "@veap/kernel": "0.4.0",
+    "@veap/database": "0.1.15",
+    "@veap/kernel": "0.5.0",
     "bcryptjs": "^3.0.3",
     "date-fns": "^4.4.0",
     "zod": "^3.24.2"

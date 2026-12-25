@@ -10,6 +10,8 @@
     "mail",
     "settings",
     "storage",
+    "queue",
+    "rate-limit",
     "ui",
     "create-veap"
   ]

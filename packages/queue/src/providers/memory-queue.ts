@@ -1,12 +1,12 @@
 import crypto from "node:crypto";
-import { AppError } from "../errors/app-error.js";
+import { AppError } from "@veap/kernel";
 import type {
   DeadLetterRecord,
   IJobQueue,
   JobHandler,
   JobOptions,
   JobRecord,
-} from "./contracts.js";
+} from "../contracts.js";
 
 /**
  * In-memory {@link IJobQueue} supporting delayed execution, automatic retries,

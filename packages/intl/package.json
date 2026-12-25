@@ -1,6 +1,6 @@
 {
   "name": "@veap/intl",
-  "version": "0.1.14",
+  "version": "0.1.15",
   "description": "Internationalization, message formatting, and locale detection for Veap",
   "author": "Damian Miller",
   "bugs": "https://github.com/veapjs/veap/issues",
@@ -39,7 +39,7 @@
   },
   "dependencies": {
     "@formatjs/intl-localematcher": "^0.8.13",
-    "@veap/kernel": "0.4.0",
+    "@veap/kernel": "0.5.0",
     "intl-messageformat": "^11.2.12",
     "negotiator": "^1.0.0"
   },

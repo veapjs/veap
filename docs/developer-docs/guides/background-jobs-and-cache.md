@@ -80,12 +80,12 @@ export class NotificationServiceProvider extends ServiceProvider {
 }
 ```
 
-## Built-in job queue (`@veap/kernel/queue`)
+## Job queue package (`@veap/queue`)
 
-For single-instance deployments, local development, and automated tests, `@veap/kernel/queue` provides `IJobQueue` (`JOB_QUEUE`) and `MemoryJobQueue` with delayed execution, automatic retries, and dead-letter capture:
+For single-instance deployments, local development, and automated tests, `@veap/queue` provides `IJobQueue` (`JOB_QUEUE`) and `MemoryJobQueue` with delayed execution, automatic retries, and dead-letter capture:
 
 ```ts
-import { container, JOB_QUEUE, MemoryJobQueue } from "@veap/kernel/queue";
+import { MemoryJobQueue } from "@veap/queue";
 
 const queue = new MemoryJobQueue();
 
@@ -106,12 +106,12 @@ await queue.drain();
 const failedJobs = queue.getDeadLetters();
 ```
 
-You can also bind `RedisCacheProvider` (`@veap/kernel/cache`) and `RedisJobQueue` (`@veap/kernel/queue`) to share cache and job queues across instances using any Redis-compatible client (such as `ioredis`):
+You can also bind `RedisCacheProvider` (`@veap/kernel/cache`) and `RedisJobQueue` (`@veap/queue`) to share cache and job queues across instances using any Redis-compatible client (such as `ioredis`):
 
 ```ts
 import { CACHE_PROVIDER, RedisCacheProvider } from "@veap/kernel/cache";
-import { JOB_QUEUE, RedisJobQueue } from "@veap/kernel/queue";
 import { container } from "@veap/kernel";
+import { JOB_QUEUE, RedisJobQueue } from "@veap/queue";
 
 container.register({
   token: CACHE_PROVIDER,

@@ -1,4 +1,4 @@
-import type { Token } from "../ioc/tokens.js";
+import type { Token } from "@veap/kernel";
 
 export interface RateLimitOptions {
   /** Maximum number of requests allowed per window. */
@@ -20,5 +20,5 @@ export interface IRateLimiter {
 }
 
 export const RATE_LIMITER: Token<IRateLimiter> = Symbol.for(
-  "veap:kernel:rate-limiter",
+  "veap:rate-limit:rate-limiter",
 );

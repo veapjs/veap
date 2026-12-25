@@ -17,6 +17,8 @@ The monorepo contains the core packages that form the Veap ecosystem:
 | [`@veap/mail`](packages/mail)                        | Mail delivery: Mailer port contracts, recipient normalization, and pluggable transport adapters.                                        |
 | [`@veap/settings`](packages/settings)                | Settings: Persisted database key-value preferences with memory caching and schema management.                                           |
 | [`@veap/storage`](packages/storage)                  | Storage: Unified file storage service, path-traversal security guards, and local/cloud provider contracts.                              |
+| [`@veap/queue`](packages/queue)                      | Queue: Background job queue port (`IJobQueue`), retries with backoff, dead-letter capture, and in-memory/Redis adapters.                |
+| [`@veap/rate-limit`](packages/rate-limit)            | Rate limiting: Fixed-window rate limiter port (`IRateLimiter`), `assertRateLimit()` guard, and in-memory/Redis adapters.                |
 | [`@veap/plugins`](packages/plugins)                  | Extensibility: Plugin discovery, lifecycle management, route trees, navigation, and UI widget extension points.                         |
 | [`@veap/ui`](packages/ui)                            | UI components: Shared design system, React component library, and theme provider.                                                       |
 | [`create-veap`](packages/create-veap)                | Scaffolding CLI: Interactive and non-interactive project generator for new Next.js + Veap applications.                                 |

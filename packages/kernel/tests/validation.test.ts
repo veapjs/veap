@@ -1,9 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { AppError } from "../src/errors/app-error.js";
-import {
-  assertRateLimit,
-  MemoryRateLimiter,
-} from "../src/rate-limit/memory-rate-limiter.js";
 import { formDataToObject, validateInput } from "../src/validation/index.js";
 
 describe("validateInput and formDataToObject", () => {
@@ -57,25 +52,5 @@ describe("validateInput and formDataToObject", () => {
 
     const res = await validateInput(standardSchema, parsed);
     expect(res).toEqual({ success: true, data: { tag: ["ts", "veap"] } });
-  });
-});
-
-describe("MemoryRateLimiter and assertRateLimit", () => {
-  it("allows requests within limit and throws AppError.RateLimited when exceeded", async () => {
-    const limiter = new MemoryRateLimiter({ limit: 2, windowMs: 10_000 });
-
-    const r1 = await assertRateLimit(limiter, "ip:1.2.3.4");
-    expect(r1.remaining).toBe(1);
-
-    const r2 = await assertRateLimit(limiter, "ip:1.2.3.4");
-    expect(r2.remaining).toBe(0);
-
-    const err = await assertRateLimit(limiter, "ip:1.2.3.4").catch((e) => e);
-    expect(err).toBeInstanceOf(AppError);
-    expect((err as AppError).code).toBe("RATE_LIMITED");
-
-    await limiter.reset("ip:1.2.3.4");
-    const r3 = await assertRateLimit(limiter, "ip:1.2.3.4");
-    expect(r3.allowed).toBe(true);
   });
 });

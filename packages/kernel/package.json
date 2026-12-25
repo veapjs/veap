@@ -1,6 +1,6 @@
 {
   "name": "@veap/kernel",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Core dependency injection container, event bus, and application lifecycle for Veap",
   "author": "Damian Miller",
   "bugs": "https://github.com/veapjs/veap/issues",
@@ -64,14 +64,6 @@
     "./hono": {
       "types": "./dist/hono/index.d.ts",
       "default": "./dist/hono/index.js"
-    },
-    "./queue": {
-      "types": "./dist/queue/index.d.ts",
-      "default": "./dist/queue/index.js"
-    },
-    "./rate-limit": {
-      "types": "./dist/rate-limit/index.d.ts",
-      "default": "./dist/rate-limit/index.js"
     },
     "./validation": {
       "types": "./dist/validation/index.d.ts",

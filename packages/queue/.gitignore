@@ -1,0 +1,9 @@
+/node_modules
+/coverage
+/build
+dist
+.DS_Store
+*.pem
+npm-debug.log*
+.env*
+*.tsbuildinfo
