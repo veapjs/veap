@@ -1,6 +1,6 @@
 {
   "name": "create-veap",
-  "version": "0.4.10",
+  "version": "0.4.11",
   "author": "Damian Miller",
   "type": "module",
   "description": "Initializer for Veap Framework applications",
