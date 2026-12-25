@@ -33,8 +33,8 @@ Veap is distributed as a set of focused packages. You can adopt the full stack o
 | `@veap/mail`     | Pluggable email delivery (`sendMail`) with SMTP/Nodemailer, console development logging, and custom transport adapters (`CUSTOM_MAILER`).                                                               |
 | `@veap/settings`   | Database-persisted key-value application settings (`SettingsService`) with automatic in-memory caching.                                                                                                 |
 | `@veap/storage`    | File upload and deletion router (`StorageService`) with a hardened `LocalFileProvider` and custom cloud driver contracts (`IStorageProvider`).                                                          |
-| `@veap/queue`      | Background job queue port (`IJobQueue`, `JOB_QUEUE`) with delayed execution, automatic retries, dead-letter capture, and in-memory or Redis drivers.                                                    |
-| `@veap/rate-limit` | Fixed-window request rate limiting port (`IRateLimiter`, `RATE_LIMITER`), `assertRateLimit()` guard helper, and in-memory or Redis drivers.                                                             |
+| `@veap/queue`      | Background job queue port (`IJobQueue`, `JOB_QUEUE`) with delayed execution, automatic retries, dead-letter capture, and in-memory, SQL database, or Redis drivers.                                      |
+| `@veap/rate-limit` | Fixed-window request rate limiting port (`IRateLimiter`, `RATE_LIMITER`), `assertRateLimit()` guard helper, and in-memory, SQL database, or Redis drivers.                                               |
 | `@veap/ui`         | Accessible React 19 and Tailwind CSS v4 component library built on Radix UI primitives.                                                                                                                 |
 | `create-veap`    | Project scaffolding CLI (`bun create veap`) for initializing new Next.js + Veap applications.                                                                                                           |
 
@@ -79,8 +79,8 @@ Learn how to configure and use each package in the Veap ecosystem:
 - [`@veap/mail`](./packages/mail/index.md) - Transactional emails and [SMTP or custom mail drivers](./packages/mail/transports-and-drivers.md).
 - [`@veap/settings`](./packages/settings/index.md) - Persisted key-value settings and [cached reads with `SettingsService`](./packages/settings/reading-and-caching.md).
 - [`@veap/storage`](./packages/storage/index.md) - Local file storage and [Server Action uploads with custom cloud drivers](./packages/storage/uploads-and-drivers.md).
-- [`@veap/queue`](./packages/queue/index.md) - Background job queues (`MemoryJobQueue`, `RedisJobQueue`) with `.withQueue()`.
-- [`@veap/rate-limit`](./packages/rate-limit/index.md) - Fixed-window rate limiting (`MemoryRateLimiter`, `RedisRateLimiter`, `assertRateLimit`) with `.withRateLimit()`.
+- [`@veap/queue`](./packages/queue/index.md) - Background job queues (`MemoryJobQueue`, `DatabaseJobQueue`, `RedisJobQueue`) with `.withQueue()`.
+- [`@veap/rate-limit`](./packages/rate-limit/index.md) - Fixed-window rate limiting (`MemoryRateLimiter`, `DatabaseRateLimiter`, `RedisRateLimiter`, `assertRateLimit`) with `.withRateLimit()`.
 - [`@veap/ui`](./packages/ui/index.md) - Tailwind CSS v4 tokens, `ThemeProvider`, and [accessible Radix UI components](./packages/ui/components.md).
 - [`create-veap`](./packages/create-veap/index.md) - Project scaffolding CLI and [starter template structure](./packages/create-veap/templates-and-options.md).
 
@@ -91,7 +91,9 @@ Explore cross-cutting recipes and production best practices:
 - [Testing Veap applications](./guides/testing.md) - container isolation, SQLite `:memory:` databases, `MemoryCookieStore`, and `BufferedOutput`.
 - [Authoring and customizing plugins](./guides/custom-plugins.md) - scaffolding workspace plugins with `veap make:plugin`, ejecting npm plugins with `veap eject`, and publishing plugins.
 - [Deployment and production readiness](./guides/deployment-and-production.md) - Docker containerization, Next.js `force-dynamic` boundaries, environment variables, CI migrations, and PaaS hosting.
-- [Background tasks, queues, and distributed cache](./guides/background-jobs-and-cache.md) - non-blocking execution with `after()`, `EventBus` topics, BullMQ queue workers, and Redis caching.
+- [Background tasks, queues, and distributed cache](./guides/background-jobs-and-cache.md) - non-blocking execution with `after()`, `EventBus` topics, `@veap/queue` drivers, BullMQ workers, and `RedisCacheProvider`.
+- [Input validation and rate limiting](./guides/validation-and-rate-limiting.md) - schema validation (`@veap/kernel/validation`) and fixed-window protection (`@veap/rate-limit`).
+- [Application security and HTTP hardening](./guides/security.md) - `verifySameOrigin` CSRF checks, `ENCRYPTION_KEY` secrets, HTTP-only sessions, rate limiting, and upload hardening.
 - [Troubleshooting and frequently asked questions](./guides/troubleshooting.md) - solving database connection exhaustion, SQLite locks, migration recovery, CLI headers, and hydration warnings.
 
 ## Tutorials
@@ -99,11 +101,13 @@ Explore cross-cutting recipes and production best practices:
 Build complete end-to-end applications step by step:
 
 - [Building a full-stack multilingual blog CMS](./tutorials/fullstack-blog-cms.md) - combine `@veap/database`, `@veap/translatable`, `@veap/taggable`, `@veap/auth`, and `@veap/plugins` into a working CMS.
+- [Authoring a modular Veap plugin](./tutorials/authoring-a-plugin.md) - build, route, and package a reusable feature plugin with `@veap/plugins`.
+- [Building REST APIs and microservices with Veap](./tutorials/rest-api-microservices.md) - expose REST endpoints with Next.js Route Handlers or standalone Hono microservices (`@veap/kernel/hono`).
 
 ## API reference
 
-Look up subpath exports, IoC tokens, class methods, and CLI commands by package:
+Look up subpath exports, IoC tokens, class methods, environment variables, and CLI commands by package:
 
 - **Core & infrastructure packages**: [`@veap/kernel`](./reference/packages/kernel.md), [`@veap/database`](./reference/packages/database.md), [`@veap/auth`](./reference/packages/auth.md), [`@veap/plugins`](./reference/packages/plugins.md), [`@veap/intl`](./reference/packages/intl.md), [`@veap/mail`](./reference/packages/mail.md), [`@veap/settings`](./reference/packages/settings.md), [`@veap/storage`](./reference/packages/storage.md), [`@veap/queue`](./reference/packages/queue.md), [`@veap/rate-limit`](./reference/packages/rate-limit.md), [`@veap/ui`](./reference/packages/ui.md), and [`create-veap`](./reference/packages/create-veap.md).
 - **Polymorphic ORM traits**: [`@veap/translatable`](./reference/packages/translatable.md), [`@veap/taggable`](./reference/packages/taggable.md), [`@veap/categorizable`](./reference/packages/categorizable.md), and [`@veap/commentable`](./reference/packages/commentable.md).
-- **Plugin & migration CLI tooling**: [Plugin CLI and generated files](./reference/plugins/cli.md).
+- **Configuration & plugin references**: [Environment variables](./reference/environment-variables.md), [Official plugins catalog](./reference/plugins/official-plugins.md), and [Plugin CLI and generated files](./reference/plugins/cli.md).

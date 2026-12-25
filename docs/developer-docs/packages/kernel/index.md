@@ -88,20 +88,21 @@ const processor = await app(OrderProcessor);
 Hexagonal ports decouple application logic from concrete drivers:
 
 - **`EventBus` (`EVENT_BUS`)**: In-memory pub/sub broker for asynchronous event-driven architectures.
-- **`ICacheProvider` (`CACHE_PROVIDER`)**: Low-latency cache contract (`get`, `set`, `delete`, `remember`, `clear`).
+- **`ICacheProvider` (`CACHE_PROVIDER`)**: Low-latency cache contract (`get`, `set`, `delete`, `clear`) with built-in `MemoryCacheProvider` and `RedisCacheProvider` (`@veap/kernel/cache`).
 
-### 4. Configuration and typed errors
+### 4. Configuration, validation, and typed errors
 
 - **`ConfigService` (`CONFIG_SERVICE`)**: Reads typed environment configuration with nested dot notation (`config.get("database.host", "localhost")`).
-- **`AppError` and `Result<T>`**: Structured domain errors (`AppError.NotFound()`, `AppError.Unauthorized()`, `AppError.Validation()`) returned through the discriminated union `Result<T>` (`ok(data)` vs `{ success: false, error }`).
+- **`validateInput` and `formDataToObject` (`@veap/kernel/validation`)**: Validates incoming payloads against Zod, Standard Schema v1 (Valibot, ArkType), or custom validator functions into `Result<T>`.
+- **`AppError` and `Result<T>`**: Structured domain errors (`AppError.NotFound()`, `AppError.Unauthorized()`, `AppError.Validation()`, `AppError.RateLimited()`) returned through the discriminated union `Result<T>` (`ok(data)` vs `{ success: false, error }`).
 
 ### 5. Console and CLI command engine (`@veap/kernel/cli`)
 
 Built-in command runner for terminal tasks (`bun veap list`, `bun veap about`, `bun veap config:show`, `bun veap make:command`).
 
-### 6. Next.js transport adapters (`@veap/kernel/next`)
+### 6. HTTP transport adapters (`@veap/kernel/next` and `@veap/kernel/hono`)
 
-Binds `NextCookieStore` and `NextRequestContext` to decouple authentication and request headers from direct `next/headers` calls, enabling seamless fallback to in-memory mocks during CLI commands and unit tests.
+Binds `NextCookieStore` and `NextRequestContext` for Next.js App Router, or `HonoCookieStore` and `HonoRequestContext` (`HonoTransportServiceProvider`) for Hono microservices, plus `verifySameOrigin` in `@veap/kernel/http`, decoupling authentication and request headers from framework globals and falling back cleanly to in-memory mocks in CLI commands and unit tests.
 
 ## Next steps
 

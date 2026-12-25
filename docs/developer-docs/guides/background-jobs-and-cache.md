@@ -106,6 +106,19 @@ await queue.drain();
 const failedJobs = queue.getDeadLetters();
 ```
 
+When your application uses `@veap/database` (SQLite, PostgreSQL, or MySQL) and you do not want to operate a separate Redis instance, enable `DatabaseJobQueue` with `.withQueue({ database: true })`:
+
+```ts
+import { DatabaseServiceProvider } from "@veap/database";
+import { Application } from "@veap/kernel";
+import "@veap/queue";
+
+export const app = Application.configure()
+  .use(DatabaseServiceProvider)
+  .withQueue({ database: true })
+  .create();
+```
+
 You can also bind `RedisCacheProvider` (`@veap/kernel/cache`) and `RedisJobQueue` (`@veap/queue`) to share cache and job queues across instances using any Redis-compatible client (such as `ioredis`):
 
 ```ts
@@ -212,64 +225,35 @@ console.log("Worker listening for background jobs...");
 
 Run this process alongside your Next.js application using Docker, PM2, or a Kubernetes worker deployment.
 
-## Distributed caching with Redis or Upstash
+## Distributed caching with `RedisCacheProvider`
 
-By default, `@veap/kernel` registers `MemoryCacheProvider`, storing cached entries in process memory. In serverless or multi-container deployments where multiple replicas serve incoming requests, bind a distributed `ICacheProvider` to `CACHE_PROVIDER` so cached entries and invalidations (such as `@veap/settings`) synchronize across instances.
+By default, `@veap/kernel` registers `MemoryCacheProvider`, storing cached entries in process memory. In serverless or multi-container deployments where multiple replicas serve incoming requests, bind the built-in `RedisCacheProvider` from `@veap/kernel/cache` (or a custom `ICacheProvider`) to `CACHE_PROVIDER` so cached entries and invalidations (such as `@veap/settings`) synchronize across instances.
 
-### Implementing `ICacheProvider`
+### Wiring `RedisCacheProvider` in a `ServiceProvider`
 
-Implement the `ICacheProvider` contract using your preferred Redis client (such as `ioredis` or `@upstash/redis`):
+Pass your Redis client (such as `ioredis`) to `RedisCacheProvider` and manage graceful teardown in `shutdown()`:
 
 ```ts
 // lib/cache/redis-cache.provider.ts
-import { CACHE_PROVIDER, type ICacheProvider, ServiceProvider } from "@veap/kernel";
+import { ServiceProvider } from "@veap/kernel";
+import { CACHE_PROVIDER, RedisCacheProvider } from "@veap/kernel/cache";
 import Redis from "ioredis";
-
-export class RedisCacheAdapter implements ICacheProvider {
-  constructor(private client: Redis) {}
-
-  async get<T>(key: string): Promise<T | null> {
-    const data = await this.client.get(key);
-    if (!data) return null;
-    try {
-      return JSON.parse(data) as T;
-    } catch {
-      return data as unknown as T;
-    }
-  }
-
-  async set<T>(key: string, value: T, ttlSeconds?: number): Promise<void> {
-    const raw = typeof value === "string" ? value : JSON.stringify(value);
-    if (ttlSeconds && ttlSeconds > 0) {
-      await this.client.set(key, raw, "EX", ttlSeconds);
-    } else {
-      await this.client.set(key, raw);
-    }
-  }
-
-  async delete(key: string): Promise<void> {
-    await this.client.del(key);
-  }
-
-  async clear(): Promise<void> {
-    await this.client.flushdb();
-  }
-}
 
 export class DistributedCacheServiceProvider extends ServiceProvider {
   private redisClient?: Redis;
 
-  register(): void {
+  override register(): void {
     const redisUrl = process.env.REDIS_URL ?? "redis://localhost:6379";
     this.redisClient = new Redis(redisUrl);
 
-    this.container.singleton<ICacheProvider>(
-      CACHE_PROVIDER,
-      new RedisCacheAdapter(this.redisClient),
-    );
+    this.container.register({
+      token: CACHE_PROVIDER,
+      useValue: new RedisCacheProvider(this.redisClient, { prefix: "veap:" }),
+      singleton: true,
+    });
   }
 
-  async shutdown(): Promise<void> {
+  override async shutdown(): Promise<void> {
     await this.redisClient?.quit();
   }
 }
@@ -281,13 +265,13 @@ Register `DistributedCacheServiceProvider` in your composition root before servi
 
 ```ts
 // lib/veap.ts
-import { Application } from "@veap/kernel";
 import { DatabaseServiceProvider } from "@veap/database";
+import { Application } from "@veap/kernel";
 import { SettingsServiceProvider } from "@veap/settings";
 import { DistributedCacheServiceProvider } from "./cache/redis-cache.provider";
 
 export const app = Application.configure()
-  .use(new DistributedCacheServiceProvider())
+  .use(DistributedCacheServiceProvider)
   .use(DatabaseServiceProvider)
   .use(SettingsServiceProvider)
   .create();

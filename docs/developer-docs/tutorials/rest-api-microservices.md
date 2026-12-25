@@ -179,60 +179,14 @@ bun create veap my-api --template 02-hono
 cd my-api
 ```
 
-### Step 2: Bridge Hono request context with `@veap/kernel`
+### Step 2: Bridge Hono request context with `@veap/kernel/hono`
 
-In `src/veap.ts`, adapt Hono's `contextStorage` to satisfy `@veap/kernel`'s `COOKIE_STORE` and `REQUEST_CONTEXT` ports:
+In `src/veap.ts`, register the built-in `HonoTransportServiceProvider` from `@veap/kernel/hono`, which binds `HonoCookieStore` (`COOKIE_STORE`) and `HonoRequestContext` (`REQUEST_CONTEXT`) using Hono's `contextStorage()` middleware:
 
 ```ts
 // src/veap.ts
-import {
-  Application,
-  COOKIE_STORE,
-  type ICookieStore,
-  type IHttpRequestContext,
-  REQUEST_CONTEXT,
-  ServiceProvider,
-} from "@veap/kernel";
-import { tryGetContext } from "hono/context-storage";
-import { deleteCookie, getCookie, setCookie } from "hono/cookie";
-
-class HonoTransportServiceProvider extends ServiceProvider {
-  register(): void {
-    // Adapter for COOKIE_STORE backed by Hono context
-    this.container.register({
-      token: COOKIE_STORE,
-      useValue: {
-        async get(name: string) {
-          const c = tryGetContext();
-          return c ? getCookie(c, name) : undefined;
-        },
-        async set(name: string, value: string, options?: any) {
-          const c = tryGetContext();
-          if (c) setCookie(c, name, value, options);
-        },
-        async delete(name: string) {
-          const c = tryGetContext();
-          if (c) deleteCookie(c, name);
-        },
-      } satisfies ICookieStore,
-    });
-
-    // Adapter for REQUEST_CONTEXT backed by Hono headers
-    this.container.register({
-      token: REQUEST_CONTEXT,
-      useValue: {
-        async getHeader(name: string) {
-          const c = tryGetContext();
-          return c ? c.req.header(name) : undefined;
-        },
-        async getIp() {
-          const c = tryGetContext();
-          return c ? c.req.header("x-forwarded-for") : undefined;
-        },
-      } satisfies IHttpRequestContext,
-    });
-  }
-}
+import { Application } from "@veap/kernel";
+import { HonoTransportServiceProvider } from "@veap/kernel/hono";
 
 export const app = Application.configure()
   .use(HonoTransportServiceProvider)

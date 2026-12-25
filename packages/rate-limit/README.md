@@ -1,6 +1,6 @@
 # @veap/rate-limit
 
-Request rate limiting port (`IRateLimiter`), in-memory fixed-window driver (`MemoryRateLimiter`), distributed Redis adapter (`RedisRateLimiter`), and `assertRateLimit()` guard helper for the Veap framework.
+Request rate limiting port (`IRateLimiter`), in-memory fixed-window driver (`MemoryRateLimiter`), SQL database driver (`DatabaseRateLimiter`), distributed Redis adapter (`RedisRateLimiter`), and `assertRateLimit()` guard helper for the Veap framework.
 
 ## Installation
 
@@ -10,7 +10,7 @@ bun add @veap/rate-limit
 
 ## Usage
 
-Register `RateLimitServiceProvider` via `.withRateLimit()` in your application composition root:
+### In-memory driver (default)
 
 ```ts
 import { Application } from "@veap/kernel";
@@ -21,7 +21,22 @@ export const app = Application.configure()
   .create();
 ```
 
-Protect Server Actions or HTTP handlers with `assertRateLimit()`:
+### SQL database driver (`@veap/database` / SQLite / PostgreSQL / MySQL)
+
+Share rate-limit counters across instances using your existing SQL database without operating Redis:
+
+```ts
+import { DatabaseServiceProvider } from "@veap/database";
+import { Application } from "@veap/kernel";
+import "@veap/rate-limit";
+
+export const app = Application.configure()
+  .use(DatabaseServiceProvider)
+  .withRateLimit({ limit: 60, windowMs: 60_000, database: true })
+  .create();
+```
+
+### Protecting Server Actions or HTTP handlers
 
 ```ts
 import { app, handleActionError, ok } from "@veap/kernel";

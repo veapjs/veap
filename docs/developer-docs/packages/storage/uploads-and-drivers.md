@@ -1,6 +1,6 @@
-# Uploading files and custom cloud drivers
+# Uploading files and cloud storage drivers
 
-Use `StorageService` to validate, store, and delete uploaded files across local disk or custom cloud storage adapters.
+Use `StorageService` to validate, store, and delete uploaded files across local disk (`LocalFileProvider`), S3-compatible object storage (`S3StorageProvider`), or custom cloud storage adapters.
 
 ## Uploading and deleting files in Server Actions
 
@@ -9,7 +9,7 @@ Resolve `StorageService` from the container inside a Next.js Server Action or Ro
 ```ts
 "use server";
 
-import { app, AppError, handleActionError, ok } from "@veap/kernel";
+import { AppError, app, handleActionError, ok } from "@veap/kernel";
 import { StorageService } from "@veap/storage";
 import { initializeSystem } from "@/lib/veap";
 
@@ -22,7 +22,7 @@ export async function uploadDocumentAction(formData: FormData) {
     }
 
     const storage = await app(StorageService);
-    const result = await storage.upload(file, "local");
+    const result = await storage.upload(file);
 
     if ("error" in result) {
       throw AppError.Validation(result.error);
@@ -33,33 +33,71 @@ export async function uploadDocumentAction(formData: FormData) {
       serviceId: result.serviceId,
       size: result.size,
     });
-  } catch (e) {
-    return handleActionError(e, "uploadDocumentAction");
+  } catch (error) {
+    return handleActionError(error, "uploadDocumentAction");
   }
 }
 ```
 
-## Registering a custom cloud storage provider
+## Using the built-in S3-compatible driver (`S3StorageProvider`)
 
-To store uploads in AWS S3, Cloudflare R2, or Supabase Storage, implement `IStorageProvider` (`id`, `upload(file)`, and `delete(serviceId)`) and register it with `StorageService` during provider boot:
+`@veap/storage` ships a built-in `S3StorageProvider` (`id: "s3"`) that signs `PUT` and `DELETE` requests with AWS Signature Version 4 using Node's native `crypto` and `fetch` — with zero external AWS SDK dependencies. It works with Amazon S3, Cloudflare R2, Tigris, MinIO, and DigitalOcean Spaces, and blocks executable or active-content extensions (such as `.svg`, `.html`, `.js`, and `.php`) automatically.
+
+Register `S3StorageProvider` on `StorageService` during `boot()` and optionally set it as the default provider:
+
+```ts
+import { ServiceProvider } from "@veap/kernel";
+import { S3StorageProvider, StorageService } from "@veap/storage";
+
+export class CloudStorageServiceProvider extends ServiceProvider {
+  override register(): void {}
+
+  override async boot(): Promise<void> {
+    const storage = await this.container.resolve(StorageService);
+
+    const s3 = new S3StorageProvider({
+      bucket: process.env.S3_BUCKET!,
+      region: process.env.S3_REGION ?? "auto",
+      accessKeyId: process.env.S3_ACCESS_KEY_ID!,
+      secretAccessKey: process.env.S3_SECRET_ACCESS_KEY!,
+      // Optional for Cloudflare R2, Tigris, or MinIO:
+      endpoint: process.env.S3_ENDPOINT,
+      // Optional CDN base URL for returned asset links:
+      publicUrl: process.env.S3_PUBLIC_URL,
+      prefix: "uploads",
+    });
+
+    storage.registerProvider(s3);
+    storage.setDefaultProvider(s3.id);
+  }
+}
+```
+
+## Authoring a custom `IStorageProvider`
+
+To integrate another storage backend (such as Supabase Storage or Azure Blob Storage), implement `IStorageProvider` returning `StorageResult` and register it with `StorageService`:
 
 ```ts
 import { ServiceProvider } from "@veap/kernel";
 import {
   type IStorageProvider,
   StorageService,
-  type UploadResult,
+  type StorageResult,
 } from "@veap/storage";
 
-export class S3StorageProvider implements IStorageProvider {
-  readonly id = "s3";
+export class CustomCdnStorageProvider implements IStorageProvider {
+  readonly id = "cdn";
+  readonly name = "Custom CDN Storage";
 
-  async upload(file: File): Promise<UploadResult> {
+  async upload(file: File): Promise<StorageResult> {
+    const key = `${Date.now()}-${file.name}`;
     return {
-      url: `https://cdn.example.com/${file.name}`,
-      serviceId: file.name,
+      name: file.name,
+      url: `https://cdn.example.com/${key}`,
+      type: file.type || "application/octet-stream",
       size: file.size,
-      mimeType: file.type,
+      service: this.id,
+      serviceId: key,
     };
   }
 
@@ -68,12 +106,12 @@ export class S3StorageProvider implements IStorageProvider {
   }
 }
 
-export class CloudStorageServiceProvider extends ServiceProvider {
-  register(): void {}
+export class CustomStorageServiceProvider extends ServiceProvider {
+  override register(): void {}
 
-  async boot(): Promise<void> {
+  override async boot(): Promise<void> {
     const storage = await this.container.resolve(StorageService);
-    storage.registerProvider(new S3StorageProvider());
+    storage.registerProvider(new CustomCdnStorageProvider());
   }
 }
 ```

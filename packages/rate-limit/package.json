@@ -1,7 +1,7 @@
 {
   "name": "@veap/rate-limit",
-  "version": "0.2.0",
-  "description": "Request rate limiting port, in-memory driver, and Redis adapter for Veap",
+  "version": "0.3.0",
+  "description": "Request rate limiting port, in-memory driver, SQL database driver, and Redis adapter for Veap",
   "author": "Damian Miller",
   "bugs": "https://github.com/veapjs/veap/issues",
   "repository": {
@@ -26,9 +26,17 @@
       "types": "./dist/providers/memory-rate-limiter.d.ts",
       "default": "./dist/providers/memory-rate-limiter.js"
     },
+    "./providers/database": {
+      "types": "./dist/providers/database-rate-limiter.d.ts",
+      "default": "./dist/providers/database-rate-limiter.js"
+    },
     "./providers/redis": {
       "types": "./dist/providers/redis-rate-limiter.d.ts",
       "default": "./dist/providers/redis-rate-limiter.js"
+    },
+    "./migrations": {
+      "types": "./dist/migrations/index.d.ts",
+      "default": "./dist/migrations/index.js"
     },
     "./package.json": "./package.json"
   },
@@ -44,8 +52,18 @@
   "dependencies": {
     "@veap/kernel": "0.5.0"
   },
+  "peerDependencies": {
+    "@veap/database": "^0.1.15"
+  },
+  "peerDependenciesMeta": {
+    "@veap/database": {
+      "optional": true
+    }
+  },
   "devDependencies": {
     "@types/node": "^24",
+    "@veap/database": "0.1.15",
+    "knex": "^3.3.0",
     "rimraf": "^6.1.3",
     "typescript": "6.0.3",
     "vitest": "^5.0.0"

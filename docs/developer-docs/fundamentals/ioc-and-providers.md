@@ -27,16 +27,17 @@ const sameConfig = await container.resolve(CONFIG_SERVICE);
 
 ### Container methods
 
-The `Container` class provides six methods for registering, inspecting, resolving, and resetting bindings across your application and test suites:
+The `Container` class provides seven methods for registering, inspecting, resolving, invoking, and resetting bindings across your application and test suites:
 
-| Method     | Signature                                 | Description                                                                                                |
-| :--------- | :---------------------------------------- | :--------------------------------------------------------------------------------------------------------- |
-| `register` | `register<T>(def: ProviderDef<T>): void`  | Registers a provider definition (`useClass`, `useValue`, or `useFactory`) for a token.                     |
-| `resolve`  | `resolve<T>(token: Token<T>): Promise<T>` | Resolves and returns the bound instance for `token`, deduplicating concurrent in-flight resolutions.       |
-| `make`     | `make<T>(token: Token<T>): Promise<T>`    | Alias for `resolve(token)`.                                                                                |
-| `has`      | `has(token: Token<any>): boolean`         | Returns `true` if a provider definition or instantiated singleton is registered for `token`.               |
-| `clear`    | `clear(): void`                           | Clears cached singleton instances and in-flight promises while preserving registered provider definitions. |
-| `reset`    | `reset(): void`                           | Clears all provider definitions, cached singleton instances, and in-flight promises.                       |
+| Method     | Signature                                                 | Description                                                                                                |
+| :--------- | :-------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------- |
+| `register` | `register<T>(def: ProviderDef<T>): void`                  | Registers a provider definition (`useClass`, `useValue`, or `useFactory`) for a token.                     |
+| `resolve`  | `resolve<T>(token: Token<T>): Promise<T>`                 | Resolves and returns the bound instance for `token`, deduplicating concurrent in-flight resolutions.       |
+| `make`     | `make<T>(token: Token<T>): Promise<T>`                    | Alias for `resolve(token)`.                                                                                |
+| `call`     | `call<T>(target: any, method: string, ...args): Promise<T>` | Invokes `target[method]` while resolving decorated or typed method parameters from the container.        |
+| `has`      | `has(token: Token<any>): boolean`                         | Returns `true` if a provider definition or instantiated singleton is registered for `token`.               |
+| `clear`    | `clear(): void`                                           | Clears cached singleton instances and in-flight promises while preserving registered provider definitions. |
+| `reset`    | `reset(): void`                                           | Clears all provider definitions, cached singleton instances, and in-flight promises.                       |
 
 ## Registering bindings
 

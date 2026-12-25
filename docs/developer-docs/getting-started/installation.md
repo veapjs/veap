@@ -36,7 +36,7 @@ Pass command-line flags to `create-veap` for non-interactive setups or custom te
 | Flag                | Description                                                                               |
 | ------------------- | ----------------------------------------------------------------------------------------- |
 | `--name <name>`     | Specify the project name up front, skipping the interactive name prompt.                  |
-| `--template <name>` | Select a built-in template (for example, `01-basic`).                                     |
+| `--template <name>` | Select a built-in template (`01-basic` for Next.js App Router or `02-hono` for Hono APIs). |
 | `--example <url>`   | Scaffold from a GitHub repository URL or branch subfolder instead of a built-in template. |
 | `--choose`          | Force interactive template selection even when a default template is available.           |
 | `--skip-install`    | Generate project files without running package installation.                              |
@@ -83,6 +83,9 @@ bun add @veap/plugins
 
 # Internationalization, mail, settings, storage, and UI components
 bun add @veap/intl @veap/mail @veap/settings @veap/storage @veap/ui
+
+# Background job queues and request rate limiting
+bun add @veap/queue @veap/rate-limit
 ```
 
 <!-- prettier-ignore -->

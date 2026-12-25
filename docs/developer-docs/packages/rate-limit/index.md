@@ -1,13 +1,17 @@
 # Request rate limiting (`@veap/rate-limit`)
 
-`@veap/rate-limit` protects Server Actions and HTTP route handlers against abusive traffic through the `IRateLimiter` port (`RATE_LIMITER`). It includes a zero-dependency `MemoryRateLimiter`, a distributed `RedisRateLimiter`, and the `assertRateLimit()` guard helper.
+`@veap/rate-limit` protects Server Actions and HTTP route handlers against abusive traffic through the `IRateLimiter` port (`RATE_LIMITER`). Out of the box, `RateLimitServiceProvider` includes three drivers plus the `assertRateLimit()` guard helper:
+
+- **`MemoryRateLimiter`** (default) - zero-dependency in-process fixed-window counter for development and single-instance runtimes.
+- **`DatabaseRateLimiter`** - shared SQL fixed-window counter reusing your `@veap/database` connection (SQLite, PostgreSQL, or MySQL) via portable Compare-And-Swap updates with zero Redis dependency.
+- **`RedisRateLimiter`** - distributed high-throughput counter backed by Redis `INCR` and `PEXPIRE`.
 
 ## Registering `RateLimitServiceProvider`
 
 Configure `@veap/rate-limit` in your `lib/veap.ts` composition root using `.withRateLimit()`:
 
 ```ts
-// lib/veap.ts
+// lib/veap.ts (in-memory default)
 import { Application } from "@veap/kernel";
 import "@veap/rate-limit";
 
@@ -16,7 +20,33 @@ export const app = Application.configure()
   .create();
 ```
 
-For multi-instance or serverless deployments, pass a Redis-compatible client (`IRedisRateLimitClient`) so counters synchronize across replicas:
+### Shared SQL rate limiting without Redis (`DatabaseRateLimiter`)
+
+When your application already uses `@veap/database`, pass `{ database: true }` (or custom `tableName` and `prefix` options) to `.withRateLimit()`. `RateLimitServiceProvider` automatically resolves the `DATABASE` connection from the container and creates `veap_rate_limits` on boot:
+
+```ts
+// lib/veap.ts
+import { DatabaseServiceProvider } from "@veap/database";
+import { Application } from "@veap/kernel";
+import "@veap/rate-limit";
+
+export const app = Application.configure()
+  .use(DatabaseServiceProvider)
+  .withRateLimit({
+    limit: 60,
+    windowMs: 60_000,
+    database: true,
+  })
+  .create();
+```
+
+<!-- prettier-ignore -->
+> [!NOTE]
+> `@veap/database` is an optional peer dependency of `@veap/rate-limit`. Applications using `MemoryRateLimiter` or `RedisRateLimiter` do not install Knex or SQLite drivers.
+
+### Distributed Redis rate limiting (`RedisRateLimiter`)
+
+For high-volume multi-instance or serverless deployments backed by Redis, pass a Redis-compatible client (`IRedisRateLimitClient`):
 
 ```ts
 export const app = Application.configure()
@@ -60,4 +90,4 @@ export async function requestPasswordReset(
 ## Next steps
 
 - [Input validation and rate limiting](../../guides/validation-and-rate-limiting.md) - Combine payload validation (`@veap/kernel/validation`) with `@veap/rate-limit`.
-- [`@veap/rate-limit` API reference](../../reference/packages/rate-limit.md) - Inspect subpath exports, contracts, and provider options.
+- [`@veap/rate-limit` API reference](../../reference/packages/rate-limit.md) - Inspect subpath exports, contracts, migrations, and provider options.

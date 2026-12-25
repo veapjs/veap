@@ -103,46 +103,35 @@ export async function getExchangeRates(): Promise<Record<string, number>> {
 }
 ```
 
-### `ICacheProvider` contract and custom adapters
+### Distributed Redis cache and custom `ICacheProvider` adapters
 
-To replace the default in-memory cache with Redis or Upstash in a multi-instance deployment, implement `ICacheProvider` and register it under the `CACHE_PROVIDER` token in your composition root:
+`@veap/kernel/cache` ships a built-in `RedisCacheProvider` compatible with `ioredis`, `node-redis` wrappers, or any client exposing `get`, `set`, and `del`. Bind it to `CACHE_PROVIDER` in a `ServiceProvider` for multi-instance deployments:
 
 ```ts
-import {
-  CACHE_PROVIDER,
-  type ICacheProvider,
-  ServiceProvider,
-} from "@veap/kernel";
+import { ServiceProvider } from "@veap/kernel";
+import { CACHE_PROVIDER, RedisCacheProvider } from "@veap/kernel/cache";
+import Redis from "ioredis";
 
-export class RedisCacheProvider implements ICacheProvider {
-  async get<T>(key: string): Promise<T | null> {
-    // Fetch and JSON.parse from Redis
-    return null;
-  }
+export class DistributedCacheServiceProvider extends ServiceProvider {
+  private client?: Redis;
 
-  async set<T>(key: string, value: T, ttlSeconds?: number): Promise<void> {
-    // Serialize and SET (with EX ttlSeconds) in Redis
-  }
+  override register(): void {
+    this.client = new Redis(process.env.REDIS_URL ?? "redis://localhost:6379");
 
-  async delete(key: string): Promise<void> {
-    // DEL key in Redis
-  }
-
-  async clear(): Promise<void> {
-    // Flush namespace in Redis
-  }
-}
-
-export class CustomCacheServiceProvider extends ServiceProvider {
-  register(): void {
     this.container.register({
       token: CACHE_PROVIDER,
-      useClass: RedisCacheProvider,
+      useValue: new RedisCacheProvider(this.client, { prefix: "app:cache:" }),
       singleton: true,
     });
   }
+
+  override async shutdown(): Promise<void> {
+    await this.client?.quit();
+  }
 }
 ```
+
+You can also implement `ICacheProvider` (`get`, `set`, `delete`, `clear`) directly to integrate custom edge KV stores.
 
 ## Structured logging with `LOGGER`
 
