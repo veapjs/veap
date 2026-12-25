@@ -11,7 +11,7 @@ import { Liquid, type LiquidOptions } from "@/components/canvasui/liquid";
 import { cn } from "@/lib/utils";
 
 /**
- * Official Veap brand cyan (#0ac5b2) as sRGB in 0–1 range (Liquid converts to linear).
+ * Official Veap brand cyan (#0ac5b2) as sRGB in 0-1 range (Liquid converts to linear).
  */
 const BRAND_CYAN: [number, number, number] = [0.039, 0.773, 0.698];
 
