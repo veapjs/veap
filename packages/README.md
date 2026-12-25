@@ -44,7 +44,8 @@ packages never depend on higher-level layers:
   event dispatcher, logger, cache ports, HTTP abstractions, and the CLI engine.
   It has no internal dependencies.
 - **Layer 1 (Infrastructure Ports):** `@veap/database`, `@veap/mail`,
-  `@veap/storage`, and `@veap/intl` depend only on `@veap/kernel`.
+  `@veap/storage`, `@veap/intl`, `@veap/queue`, and `@veap/rate-limit` depend
+  only on `@veap/kernel`.
 - **Layer 2 (Persisted Services):** `@veap/settings` coordinates key-value
   configuration preferences using `@veap/kernel` and `@veap/database`.
 - **Layer 3 (Authentication and Security):** `@veap/auth` manages user

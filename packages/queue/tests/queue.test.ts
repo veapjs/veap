@@ -1,13 +1,12 @@
+import { Application } from "@veap/kernel";
 import { describe, expect, it } from "vitest";
 import {
+  type IJobQueue,
   type IRedisQueueClient,
+  JOB_QUEUE,
+  MemoryJobQueue,
   RedisJobQueue,
-} from "../src/queue/redis-queue.js";
-import { assertRateLimit } from "../src/rate-limit/memory-rate-limiter.js";
-import {
-  type IRedisRateLimitClient,
-  RedisRateLimiter,
-} from "../src/rate-limit/redis-rate-limiter.js";
+} from "../src/index.js";
 
 function createMockRedisQueueClient(): IRedisQueueClient {
   const lists = new Map<string, string[]>();
@@ -71,40 +70,51 @@ function createMockRedisQueueClient(): IRedisQueueClient {
   };
 }
 
-function createMockRedisRateLimitClient(): IRedisRateLimitClient {
-  const counts = new Map<string, { value: number; expiresAt: number }>();
+describe("MemoryJobQueue", () => {
+  it("enqueues and drains jobs in order", async () => {
+    const queue = new MemoryJobQueue();
+    const processed: string[] = [];
 
-  return {
-    async incr(key) {
-      const now = Date.now();
-      const current = counts.get(key);
-      if (!current || current.expiresAt <= now) {
-        counts.set(key, { value: 1, expiresAt: now + 60_000 });
-        return 1;
-      }
-      current.value += 1;
-      return current.value;
-    },
-    async pexpire(key, ms) {
-      const entry = counts.get(key);
-      if (!entry) return 0;
-      entry.expiresAt = Date.now() + ms;
-      return 1;
-    },
-    async pttl(key) {
-      const entry = counts.get(key);
-      if (!entry) return -2;
-      return Math.max(0, entry.expiresAt - Date.now());
-    },
-    async del(...keys) {
-      let deleted = 0;
-      for (const k of keys) {
-        if (counts.delete(k)) deleted += 1;
-      }
-      return deleted;
-    },
-  };
-}
+    queue.registerHandler<{ id: string }>("send-email", async (payload) => {
+      processed.push(payload.id);
+    });
+
+    await queue.enqueue("send-email", { id: "1" });
+    await queue.enqueue("send-email", { id: "2" });
+
+    const count = await queue.drain();
+    expect(count).toBe(2);
+    expect(processed).toEqual(["1", "2"]);
+  });
+
+  it("retries failed jobs up to maxRetries and moves exhausted jobs to dead letters", async () => {
+    const queue = new MemoryJobQueue();
+    let attempts = 0;
+
+    queue.registerHandler("flaky", async () => {
+      attempts += 1;
+      throw new Error("temporary failure");
+    });
+
+    await queue.enqueue("flaky", { n: 1 }, { maxRetries: 2, backoffMs: 0 });
+    const count = await queue.drain();
+
+    expect(count).toBe(3);
+    expect(attempts).toBe(3);
+    const dead = queue.getDeadLetters();
+    expect(dead.length).toBe(1);
+    expect(dead[0]?.error).toBe("temporary failure");
+  });
+
+  it("respects delayMs before making a job eligible", async () => {
+    const queue = new MemoryJobQueue();
+    queue.registerHandler("delayed", () => {});
+
+    await queue.enqueue("delayed", {}, { delayMs: 50 });
+    expect(await queue.processNext()).toBe(false);
+    expect(queue.pendingCount()).toBe(1);
+  });
+});
 
 describe("RedisJobQueue", () => {
   it("enqueues, retries, and records dead letters in Redis", async () => {
@@ -148,26 +158,26 @@ describe("RedisJobQueue", () => {
   });
 });
 
-describe("RedisRateLimiter", () => {
-  it("tracks fixed-window limits in Redis and resets cleanly", async () => {
-    const client = createMockRedisRateLimitClient();
-    const limiter = new RedisRateLimiter(client, {
-      prefix: "test:rl:",
-      defaultOptions: { limit: 2, windowMs: 10_000 },
-    });
+describe("QueueServiceProvider and ApplicationBuilder.withQueue()", () => {
+  it("registers MemoryJobQueue by default", async () => {
+    const app = Application.configure().isolated().withQueue().create();
+    await app.bootstrap();
 
-    const first = await assertRateLimit(limiter, "user:1");
-    expect(first.remaining).toBe(1);
+    const queue = await app.container.resolve<IJobQueue>(JOB_QUEUE);
+    expect(queue).toBeInstanceOf(MemoryJobQueue);
+    await app.shutdown();
+  });
 
-    const second = await assertRateLimit(limiter, "user:1");
-    expect(second.remaining).toBe(0);
+  it("registers RedisJobQueue when redis options are provided", async () => {
+    const client = createMockRedisQueueClient();
+    const app = Application.configure()
+      .isolated()
+      .withQueue({ redis: { client, prefix: "custom:q:" } })
+      .create();
+    await app.bootstrap();
 
-    await expect(assertRateLimit(limiter, "user:1")).rejects.toThrow(
-      "Too many requests",
-    );
-
-    await limiter.reset("user:1");
-    const afterReset = await assertRateLimit(limiter, "user:1");
-    expect(afterReset.allowed).toBe(true);
+    const queue = await app.container.resolve<IJobQueue>(JOB_QUEUE);
+    expect(queue).toBeInstanceOf(RedisJobQueue);
+    await app.shutdown();
   });
 });

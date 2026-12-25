@@ -2,7 +2,7 @@ import type {
   IRateLimiter,
   RateLimitOptions,
   RateLimitResult,
-} from "./contracts.js";
+} from "../contracts.js";
 
 /**
  * Minimal Redis-compatible client interface for {@link RedisRateLimiter}

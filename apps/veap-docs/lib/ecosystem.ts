@@ -8,8 +8,8 @@ export interface EcosystemTotals {
 }
 
 export const ecosystemTotals: EcosystemTotals = {
-  packages: 14,
-  services: 8,
+  packages: 16,
+  services: 10,
   ui: 1,
   tooling: 1,
   traits: 4,

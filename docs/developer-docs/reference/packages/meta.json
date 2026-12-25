@@ -9,6 +9,8 @@
     "mail",
     "settings",
     "storage",
+    "queue",
+    "rate-limit",
     "ui",
     "translatable",
     "taggable",

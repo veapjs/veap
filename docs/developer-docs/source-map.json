@@ -39,6 +39,18 @@
       "directory": "packages/storage"
     },
     {
+      "package": "@veap/queue",
+      "version": "0.1.0",
+      "repository": "https://github.com/veapjs/veap",
+      "directory": "packages/queue"
+    },
+    {
+      "package": "@veap/rate-limit",
+      "version": "0.1.0",
+      "repository": "https://github.com/veapjs/veap",
+      "directory": "packages/rate-limit"
+    },
+    {
       "package": "@veap/plugins",
       "version": "0.1.10",
       "repository": "https://github.com/veapjs/veap",

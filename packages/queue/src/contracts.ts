@@ -1,4 +1,4 @@
-import type { Token } from "../ioc/tokens.js";
+import type { Token } from "@veap/kernel";
 
 export interface JobOptions {
   /** Maximum retry attempts after initial failure (default: 0). */
@@ -45,4 +45,4 @@ export interface IJobQueue {
   clear(): void;
 }
 
-export const JOB_QUEUE: Token<IJobQueue> = Symbol.for("veap:kernel:job-queue");
+export const JOB_QUEUE: Token<IJobQueue> = Symbol.for("veap:queue:job-queue");

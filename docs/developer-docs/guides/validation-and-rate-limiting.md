@@ -1,6 +1,6 @@
 # Input validation and rate limiting
 
-Veap provides lightweight, framework-agnostic primitives in `@veap/kernel` to validate incoming payloads into standardized `Result<T>` responses and enforce request rate limits across Server Actions and API route handlers.
+Veap provides lightweight, framework-agnostic primitives in `@veap/kernel/validation` to validate incoming payloads into standardized `Result<T>` responses and `@veap/rate-limit` to enforce request rate limits across Server Actions and API route handlers.
 
 ## Validating input (`@veap/kernel/validation`)
 
@@ -66,27 +66,21 @@ const result = await validateInput(
 );
 ```
 
-## Rate limiting requests (`@veap/kernel/rate-limit`)
+## Rate limiting requests (`@veap/rate-limit`)
 
-`@veap/kernel/rate-limit` exports the `IRateLimiter` port (`RATE_LIMITER`), a built-in `MemoryRateLimiter` (fixed-window counter), and the `assertRateLimit()` guard helper.
+`@veap/rate-limit` exports the `IRateLimiter` port (`RATE_LIMITER`), `RateLimitServiceProvider` (`.withRateLimit()`), a built-in `MemoryRateLimiter` (fixed-window counter), `RedisRateLimiter`, and the `assertRateLimit()` guard helper.
 
 ### Registering the rate limiter in your application
 
-Bind `MemoryRateLimiter` (or a custom distributed adapter implementing `IRateLimiter`) inside a `ServiceProvider`:
+Mount `RateLimitServiceProvider` with `.withRateLimit()` in your `lib/veap.ts` composition root (or bind a custom adapter implementing `IRateLimiter` to `RATE_LIMITER`):
 
 ```ts
-import { ServiceProvider } from "@veap/kernel";
-import { MemoryRateLimiter, RATE_LIMITER } from "@veap/kernel/rate-limit";
+import { Application } from "@veap/kernel";
+import "@veap/rate-limit";
 
-export class SecurityServiceProvider extends ServiceProvider {
-  override register(): void {
-    this.container.register({
-      token: RATE_LIMITER,
-      useValue: new MemoryRateLimiter({ limit: 60, windowMs: 60_000 }),
-      singleton: true,
-    });
-  }
-}
+export const app = Application.configure()
+  .withRateLimit({ limit: 60, windowMs: 60_000 })
+  .create();
 ```
 
 ### Protecting endpoints and Server Actions
@@ -95,7 +89,7 @@ Call `assertRateLimit(limiter, key, options?)` to consume a token for a caller k
 
 ```ts
 import { app, handleActionError, ok, type Result } from "@veap/kernel";
-import { assertRateLimit, RATE_LIMITER } from "@veap/kernel/rate-limit";
+import { assertRateLimit, RATE_LIMITER } from "@veap/rate-limit";
 
 export async function requestPasswordReset(
   email: string,
@@ -117,4 +111,4 @@ export async function requestPasswordReset(
 
 <!-- prettier-ignore -->
 > [!NOTE]
-> `MemoryRateLimiter` stores counters in process memory. For multi-instance or serverless deployments, implement `IRateLimiter` backed by Redis or your edge store and bind it to `RATE_LIMITER`.
+> `MemoryRateLimiter` stores counters in process memory. For multi-instance or serverless deployments, pass `{ redis: { client } }` to `.withRateLimit()` (`RedisRateLimiter`) or bind a custom `IRateLimiter` to `RATE_LIMITER`.
