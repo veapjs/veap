@@ -1,5 +1,11 @@
 # create-veap
 
+## 0.4.11
+
+### Patch Changes
+
+- chore: update @veap/kernel dependency version in templates
+
 ## 0.4.10
 
 ### Patch Changes
