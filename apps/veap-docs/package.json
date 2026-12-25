@@ -11,7 +11,8 @@
     "predev": "node ../../docs/scripts/check-docs.mjs && rm -rf docs && mkdir -p docs && cp -R ../../docs/developer-docs docs/developer-docs ",
     "prebuild": "node ../../docs/scripts/check-docs.mjs && rm -rf docs && mkdir -p docs && cp -R ../../docs/developer-docs docs/developer-docs ",
     "docs:check": "node ../../docs/scripts/check-docs.mjs",
-    "deploy": "node ../../docs/scripts/check-docs.mjs && rm -rf docs && mkdir -p docs && cp -R ../../docs/developer-docs docs/developer-docs && vercel --prod"
+    "deploy": "node ../../docs/scripts/check-docs.mjs && rm -rf docs && mkdir -p docs && cp -R ../../docs/developer-docs docs/developer-docs && vercel --prod",
+    "deploy:fly": "cd ../.. && fly deploy . -c apps/veap-docs/fly.toml --dockerfile apps/veap-docs/Dockerfile"
   },
   "dependencies": {
     "@databuddy/sdk": "^2.4.20",

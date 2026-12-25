@@ -1,0 +1,33 @@
+# Dependencies & build artifacts
+**/node_modules
+**/.next
+**/dist
+**/build
+**/out
+**/.turbo
+**/coverage
+**/.vercel
+*.tsbuildinfo
+apps/veap-docs/next-env.d.ts
+apps/veap-docs/docs
+
+# Git & local files
+.git
+.github
+.DS_Store
+*.pem
+.env*
+!**/.env.example
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Unrelated monorepo workspaces (not needed by apps/veap-docs)
+apps/01-basic
+packages
+plugins
+templates
+docs/maintainer-notes

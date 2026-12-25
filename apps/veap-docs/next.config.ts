@@ -178,6 +178,7 @@ const DOCS_REDIRECTS: Array<{ source: string; destination: string }> = [
 ];
 
 const nextConfig: NextConfig = {
+  output: "standalone",
   async rewrites() {
     return [];
   },
