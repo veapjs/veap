@@ -68,7 +68,7 @@ const result = await validateInput(
 
 ## Rate limiting requests (`@veap/rate-limit`)
 
-`@veap/rate-limit` exports the `IRateLimiter` port (`RATE_LIMITER`), `RateLimitServiceProvider` (`.withRateLimit()`), a built-in `MemoryRateLimiter` (fixed-window counter), `RedisRateLimiter`, and the `assertRateLimit()` guard helper.
+`@veap/rate-limit` exports the `IRateLimiter` port (`RATE_LIMITER`), `RateLimitServiceProvider` (`.withRateLimit()`), `MemoryRateLimiter`, `DatabaseRateLimiter`, `RedisRateLimiter`, and the `assertRateLimit()` guard helper.
 
 ### Registering the rate limiter in your application
 
@@ -111,4 +111,4 @@ export async function requestPasswordReset(
 
 <!-- prettier-ignore -->
 > [!NOTE]
-> `MemoryRateLimiter` stores counters in process memory. For multi-instance or serverless deployments, pass `{ redis: { client } }` to `.withRateLimit()` (`RedisRateLimiter`) or bind a custom `IRateLimiter` to `RATE_LIMITER`.
+> `MemoryRateLimiter` stores counters in process memory. For multi-instance deployments, pass `{ database: true }` to `.withRateLimit()` (`DatabaseRateLimiter` reusing `@veap/database`), `{ redis: { client } }` (`RedisRateLimiter`), or bind a custom `IRateLimiter` to `RATE_LIMITER`.

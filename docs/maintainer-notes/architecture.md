@@ -136,8 +136,8 @@ The following table defines the permitted internal dependencies and architectura
 | `@veap/mail` | `@veap/kernel` | Communication: Mailer port, message formatter, SMTP/console transports. |
 | `@veap/storage` | `@veap/kernel` | File persistence: Storage port, disk adapter, stream handling. |
 | `@veap/intl` | `@veap/kernel` | Localization: Message catalogs, ICU formatting, locale negotiation. |
-| `@veap/queue` | `@veap/kernel` | Background jobs: Job queue port, retries, dead letters, memory and Redis drivers. |
-| `@veap/rate-limit` | `@veap/kernel` | Rate limiting: Fixed-window limiter port, guard helper, memory and Redis drivers. |
+| `@veap/queue` | `@veap/kernel` (optional peer: `@veap/database`) | Background jobs: Job queue port, retries, dead letters, memory, SQL database, and Redis drivers. |
+| `@veap/rate-limit` | `@veap/kernel` (optional peer: `@veap/database`) | Rate limiting: Fixed-window limiter port, guard helper, memory, SQL database, and Redis drivers. |
 | `@veap/settings` | `@veap/kernel`, `@veap/database` | Key/value store: Database-backed configuration cache. |
 | `@veap/auth` | `@veap/kernel`, `@veap/database` | Identity: Users, sessions, password hashing, RBAC, Server Action wrappers (notifications decoupled via `IAuthNotificationService`). |
 | `@veap/plugins` | `@veap/kernel`, `@veap/database`, `@veap/auth`, `@veap/intl` (optional peer: `@veap/ui`) | Extensibility: Plugin lifecycle, extension point slots, virtual router. |

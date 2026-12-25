@@ -229,8 +229,8 @@ function checkLayeredDependencyGraph() {
     mail: ["@veap/kernel"],
     storage: ["@veap/kernel"],
     intl: ["@veap/kernel"],
-    queue: ["@veap/kernel"],
-    "rate-limit": ["@veap/kernel"],
+    queue: ["@veap/kernel", "@veap/database"],
+    "rate-limit": ["@veap/kernel", "@veap/database"],
     settings: ["@veap/kernel", "@veap/database"],
     auth: ["@veap/kernel", "@veap/database"],
     plugins: [

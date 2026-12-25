@@ -1,76 +1,76 @@
 {
-  "generatedAt": "2026-10-18",
+  "generatedAt": "2026-12-25",
   "purpose": "Source provenance for this documentation snapshot. Packages are unified in the monorepo at https://github.com/veapjs/veap.",
   "repositories": [
     {
       "package": "@veap/kernel",
-      "version": "0.2.2",
+      "version": "0.5.0",
       "repository": "https://github.com/veapjs/veap",
       "directory": "packages/kernel"
     },
     {
       "package": "@veap/database",
-      "version": "0.1.9",
+      "version": "0.1.15",
       "repository": "https://github.com/veapjs/veap",
       "directory": "packages/database"
     },
     {
       "package": "@veap/mail",
-      "version": "0.1.9",
+      "version": "0.2.1",
       "repository": "https://github.com/veapjs/veap",
       "directory": "packages/mail"
     },
     {
       "package": "@veap/intl",
-      "version": "0.1.9",
+      "version": "0.1.15",
       "repository": "https://github.com/veapjs/veap",
       "directory": "packages/intl"
     },
     {
       "package": "@veap/settings",
-      "version": "0.1.9",
+      "version": "0.1.15",
       "repository": "https://github.com/veapjs/veap",
       "directory": "packages/settings"
     },
     {
       "package": "@veap/storage",
-      "version": "0.1.9",
+      "version": "0.2.2",
       "repository": "https://github.com/veapjs/veap",
       "directory": "packages/storage"
     },
     {
       "package": "@veap/queue",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "repository": "https://github.com/veapjs/veap",
       "directory": "packages/queue"
     },
     {
       "package": "@veap/rate-limit",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "repository": "https://github.com/veapjs/veap",
       "directory": "packages/rate-limit"
     },
     {
       "package": "@veap/plugins",
-      "version": "0.1.10",
+      "version": "0.1.19",
       "repository": "https://github.com/veapjs/veap",
       "directory": "packages/plugins"
     },
     {
       "package": "@veap/auth",
-      "version": "0.1.10",
+      "version": "0.1.17",
       "repository": "https://github.com/veapjs/veap",
       "directory": "packages/auth"
     },
     {
       "package": "@veap/ui",
-      "version": "0.1.4",
+      "version": "0.1.6",
       "repository": "https://github.com/veapjs/veap",
       "directory": "packages/ui"
     },
     {
       "package": "create-veap",
-      "version": "0.4.5",
+      "version": "0.4.10",
       "repository": "https://github.com/veapjs/veap",
       "directory": "packages/create-veap"
     },

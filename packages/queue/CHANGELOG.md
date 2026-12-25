@@ -1,5 +1,11 @@
 # @veap/queue
 
+## 0.3.0
+
+### Minor Changes
+
+- Add `DatabaseJobQueue` (`@veap/queue/providers/database`) and `@veap/queue/migrations` with optional `@veap/database` integration (`.withQueue({ database: true })`), atomic multi-worker job reservation, and stale lock recovery for SQLite, PostgreSQL, and MySQL.
+
 ## 0.2.0
 
 ### Minor Changes

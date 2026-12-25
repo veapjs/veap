@@ -1,6 +1,6 @@
 # @veap/queue
 
-Background job queue port (`IJobQueue`), in-memory driver (`MemoryJobQueue`), and distributed Redis adapter (`RedisJobQueue`) for the Veap framework.
+Background job queue port (`IJobQueue`), in-memory driver (`MemoryJobQueue`), SQL database driver (`DatabaseJobQueue`), and distributed Redis adapter (`RedisJobQueue`) for the Veap framework.
 
 ## Installation
 
@@ -10,7 +10,7 @@ bun add @veap/queue
 
 ## Usage
 
-Register `QueueServiceProvider` via `.withQueue()` in your application composition root:
+### In-memory driver (default)
 
 ```ts
 import { Application } from "@veap/kernel";
@@ -21,7 +21,22 @@ export const app = Application.configure()
   .create();
 ```
 
-Resolve `JOB_QUEUE` to register handlers, enqueue jobs, and process work:
+### SQL database driver (`@veap/database` / SQLite / PostgreSQL / MySQL)
+
+Use your existing SQL database without running Redis — `DatabaseJobQueue` automatically reuses the `DATABASE` connection from `@veap/database` and creates the queue tables on boot:
+
+```ts
+import { DatabaseServiceProvider } from "@veap/database";
+import { Application } from "@veap/kernel";
+import "@veap/queue";
+
+export const app = Application.configure()
+  .use(DatabaseServiceProvider)
+  .withQueue({ database: true })
+  .create();
+```
+
+### Enqueuing and processing jobs
 
 ```ts
 import { app } from "@veap/kernel";

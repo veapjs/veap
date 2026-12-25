@@ -10,150 +10,173 @@ const DOCS_REDIRECTS: Array<{ source: string; destination: string }> = [
   { source: "/docs/overview", destination: "/docs" },
   { source: "/docs/getting-started/introduction", destination: "/docs" },
 
-  { source: "/docs/kernel", destination: "/docs/reference/packages/kernel" },
+  { source: "/docs/kernel", destination: "/docs/packages/kernel" },
   {
     source: "/docs/kernel/application",
-    destination: "/docs/fundamentals/lifecycle",
+    destination: "/docs/fundamentals/ioc-and-providers",
   },
   {
     source: "/docs/kernel/ioc-container",
-    destination: "/docs/fundamentals/dependency-injection",
+    destination: "/docs/fundamentals/ioc-and-providers",
   },
   {
     source: "/docs/kernel/service-providers",
-    destination: "/docs/fundamentals/service-providers",
+    destination: "/docs/fundamentals/ioc-and-providers",
   },
-  { source: "/docs/kernel/events", destination: "/docs/fundamentals/events" },
+  {
+    source: "/docs/kernel/events",
+    destination: "/docs/fundamentals/events-and-cache",
+  },
   {
     source: "/docs/kernel/error-handling",
-    destination: "/docs/fundamentals/errors-and-results",
+    destination: "/docs/fundamentals/configuration-and-errors",
   },
   {
     source: "/docs/kernel/cache",
-    destination: "/docs/reference/packages/kernel",
+    destination: "/docs/fundamentals/events-and-cache",
   },
   {
     source: "/docs/kernel/http-security",
-    destination: "/docs/advanced/security",
+    destination: "/docs/guides/security",
+  },
+  {
+    source: "/docs/advanced/security",
+    destination: "/docs/guides/security",
   },
 
-  { source: "/docs/database", destination: "/docs/guides/database" },
+  { source: "/docs/database", destination: "/docs/packages/database" },
+  { source: "/docs/guides/database", destination: "/docs/packages/database" },
   {
     source: "/docs/database/models",
-    destination: "/docs/guides/database/models-and-queries",
+    destination: "/docs/packages/database/models-and-relations",
   },
   {
     source: "/docs/database/relations",
-    destination: "/docs/guides/database/relations",
+    destination: "/docs/packages/database/models-and-relations",
   },
   {
     source: "/docs/database/queries-and-scopes",
-    destination: "/docs/guides/database/models-and-queries",
+    destination: "/docs/packages/database/models-and-relations",
   },
   {
     source: "/docs/database/transactions",
-    destination: "/docs/guides/database/transactions",
+    destination: "/docs/packages/database/migrations-and-transactions",
   },
   {
     source: "/docs/database/migrations",
-    destination: "/docs/guides/database/migrations",
+    destination: "/docs/packages/database/migrations-and-transactions",
   },
 
-  { source: "/docs/auth", destination: "/docs/guides/authentication" },
+  { source: "/docs/auth", destination: "/docs/packages/auth" },
   {
     source: "/docs/auth/sessions",
-    destination: "/docs/guides/authentication/sessions",
+    destination: "/docs/packages/auth",
   },
   {
     source: "/docs/auth/users",
-    destination: "/docs/guides/authentication/setup",
+    destination: "/docs/packages/auth",
   },
   {
     source: "/docs/auth/rbac",
-    destination: "/docs/guides/authentication/rbac",
+    destination: "/docs/packages/auth/actions-and-rbac",
   },
   {
     source: "/docs/auth/email-and-reset",
-    destination: "/docs/guides/authentication/recovery",
+    destination: "/docs/packages/auth/verification-and-security",
   },
   {
     source: "/docs/auth/extensibility",
     destination: "/docs/reference/packages/auth",
   },
 
-  { source: "/docs/plugins", destination: "/docs/guides/plugins" },
+  { source: "/docs/plugins", destination: "/docs/packages/plugins" },
+  { source: "/docs/guides/plugins", destination: "/docs/packages/plugins" },
   {
     source: "/docs/plugins/creating-plugins",
-    destination: "/docs/guides/plugins/authoring",
+    destination: "/docs/guides/custom-plugins",
   },
   {
     source: "/docs/plugins/plugin-routing",
-    destination: "/docs/guides/plugins/routing",
+    destination: "/docs/packages/plugins/routing-and-ui",
   },
   {
     source: "/docs/plugins/extensions-and-widgets",
-    destination: "/docs/reference/plugins/widgets",
+    destination: "/docs/packages/plugins/routing-and-ui",
   },
   {
     source: "/docs/plugins/hooks",
-    destination: "/docs/guides/plugins/lifecycle",
+    destination: "/docs/packages/plugins",
   },
 
-  { source: "/docs/mail", destination: "/docs/guides/email" },
-  { source: "/docs/storage", destination: "/docs/guides/storage" },
-  { source: "/docs/settings", destination: "/docs/guides/settings" },
-  { source: "/docs/intl", destination: "/docs/guides/internationalization" },
+  { source: "/docs/mail", destination: "/docs/packages/mail" },
+  { source: "/docs/guides/email", destination: "/docs/packages/mail" },
+  { source: "/docs/storage", destination: "/docs/packages/storage" },
+  { source: "/docs/guides/storage", destination: "/docs/packages/storage" },
+  { source: "/docs/settings", destination: "/docs/packages/settings" },
+  { source: "/docs/guides/settings", destination: "/docs/packages/settings" },
+  { source: "/docs/intl", destination: "/docs/packages/intl" },
+  {
+    source: "/docs/guides/internationalization",
+    destination: "/docs/packages/intl",
+  },
+  { source: "/docs/queue", destination: "/docs/packages/queue" },
+  { source: "/docs/rate-limit", destination: "/docs/packages/rate-limit" },
   {
     source: "/docs/configuration/configuration",
-    destination: "/docs/guides/environment-and-configuration",
+    destination: "/docs/fundamentals/configuration-and-errors",
   },
   {
     source: "/docs/configuration/environment-variables",
-    destination: "/docs/guides/environment-and-configuration",
+    destination: "/docs/reference/environment-variables",
   },
-  { source: "/docs/cli", destination: "/docs/guides/cli" },
-  { source: "/docs/console", destination: "/docs/guides/cli" },
-  { source: "/docs/create-veap", destination: "/docs/guides/create-veap" },
+  { source: "/docs/cli", destination: "/docs/fundamentals/cli" },
+  { source: "/docs/console", destination: "/docs/fundamentals/cli" },
+  { source: "/docs/guides/cli", destination: "/docs/fundamentals/cli" },
+  { source: "/docs/create-veap", destination: "/docs/packages/create-veap" },
+  {
+    source: "/docs/guides/create-veap",
+    destination: "/docs/packages/create-veap",
+  },
 
-  { source: "/docs/guides", destination: "/docs/guides/database" },
+  { source: "/docs/guides", destination: "/docs/guides/testing" },
   {
     source: "/docs/guides/first-plugin",
-    destination: "/docs/guides/plugins/authoring",
+    destination: "/docs/tutorials/authoring-a-plugin",
   },
   {
     source: "/docs/guides/native-applications",
-    destination: "/docs/fundamentals/architecture",
+    destination: "/docs/fundamentals/ioc-and-providers",
   },
   {
     source: "/docs/guides/database-setup",
-    destination: "/docs/guides/database/configuration",
+    destination: "/docs/packages/database",
   },
   {
     source: "/docs/guides/crud",
-    destination: "/docs/guides/database/models-and-queries",
+    destination: "/docs/packages/database/models-and-relations",
   },
   {
     source: "/docs/guides/authentication",
-    destination: "/docs/guides/authentication/setup",
+    destination: "/docs/packages/auth",
   },
   {
     source: "/docs/guides/gate-plugins",
-    destination: "/docs/guides/plugins/dependencies",
+    destination: "/docs/guides/custom-plugins",
   },
   {
     source: "/docs/guides/custom-adapters",
-    destination: "/docs/guides/storage/custom-provider",
+    destination: "/docs/packages/storage/uploads-and-drivers",
   },
-  { source: "/docs/guides/testing", destination: "/docs/advanced/testing" },
   {
     source: "/docs/guides/cookbook",
-    destination: "/docs/tutorials/content-app",
+    destination: "/docs/tutorials/fullstack-blog-cms",
   },
 
-  { source: "/docs/advanced", destination: "/docs/advanced/testing" },
+  { source: "/docs/advanced", destination: "/docs/guides/testing" },
+  { source: "/docs/advanced/testing", destination: "/docs/guides/testing" },
   {
     source: "/docs/advanced/production",
-    destination: "/docs/advanced/runtime-compatibility",
+    destination: "/docs/guides/deployment-and-production",
   },
   {
     source: "/docs/advanced/veap-vs-nextjs",
@@ -165,15 +188,19 @@ const DOCS_REDIRECTS: Array<{ source: string; destination: string }> = [
   },
   {
     source: "/docs/advanced/custom-providers",
-    destination: "/docs/guides/storage/custom-provider",
+    destination: "/docs/packages/storage/uploads-and-drivers",
   },
   {
     source: "/docs/deployment/production",
-    destination: "/docs/advanced/runtime-compatibility",
+    destination: "/docs/guides/deployment-and-production",
   },
   {
     source: "/docs/troubleshooting",
-    destination: "/docs/advanced/troubleshooting",
+    destination: "/docs/guides/troubleshooting",
+  },
+  {
+    source: "/docs/advanced/troubleshooting",
+    destination: "/docs/guides/troubleshooting",
   },
 ];
 

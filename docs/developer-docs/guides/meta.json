@@ -6,6 +6,7 @@
     "deployment-and-production",
     "background-jobs-and-cache",
     "validation-and-rate-limiting",
+    "security",
     "troubleshooting"
   ]
 }
