@@ -1,5 +1,5 @@
 import { container } from "@veap/kernel";
-import { INTL_MESSAGE_LOADERS } from "../common/constants.js";
+import { INTL_MESSAGE_LOADERS, INTL_SERVICE } from "../common/constants.js";
 import type {
   AbstractIntlMessages,
   MessageLoaderFn,
@@ -8,6 +8,9 @@ import type {
 import { IntlService } from "./intl.service.js";
 
 async function getService(): Promise<IntlService> {
+  if (container.has(INTL_SERVICE)) {
+    return container.resolve<IntlService>(INTL_SERVICE);
+  }
   if (!container.has(INTL_MESSAGE_LOADERS)) {
     container.register({
       token: INTL_MESSAGE_LOADERS,
@@ -18,10 +21,17 @@ async function getService(): Promise<IntlService> {
     container.register({
       token: IntlService,
       useClass: IntlService,
+      inject: [INTL_MESSAGE_LOADERS],
       singleton: true,
     });
   }
-  return container.resolve(IntlService);
+  const service = await container.resolve(IntlService);
+  container.register({
+    token: INTL_SERVICE,
+    useValue: service,
+    singleton: true,
+  });
+  return service;
 }
 
 export async function registerMessages(

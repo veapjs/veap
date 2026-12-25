@@ -1,5 +1,5 @@
 import { isDatabaseInitialized } from "@veap/database";
-import { IntlService } from "@veap/intl/server";
+import { INTL_SERVICE, IntlService } from "@veap/intl/server";
 import { eventBus, ServiceProvider } from "@veap/kernel";
 import type { CommandEntry } from "@veap/kernel/cli";
 import type * as React from "react";
@@ -132,7 +132,8 @@ export class PluginsServiceProvider extends ServiceProvider {
 
     this.container.register({
       token: ROUTER_SERVICE,
-      useClass: RouterService,
+      useFactory: (c) => c.resolve(RouterService),
+      inject: [this.container.constructor as any],
       singleton: true,
     });
 
@@ -175,10 +176,15 @@ export class PluginsServiceProvider extends ServiceProvider {
     }
 
     // Register Intl loader for plugins if IntlService is available
-    if (this.container.has(IntlService)) {
+    const intlToken = this.container.has(INTL_SERVICE)
+      ? INTL_SERVICE
+      : this.container.has(IntlService)
+        ? IntlService
+        : null;
+    if (intlToken) {
       try {
         const intlService =
-          await this.container.resolve<IntlService>(IntlService);
+          await this.container.resolve<IntlService>(intlToken);
         intlService.registerLoader({
           id: "veap:plugins",
           priority: 100,

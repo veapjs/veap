@@ -1,6 +1,6 @@
 {
   "name": "@veap/plugins",
-  "version": "0.1.19",
+  "version": "0.2.0",
   "description": "Plugin lifecycle, extension points, and virtual router for Veap",
   "author": "Damian Miller",
   "bugs": "https://github.com/veapjs/veap/issues",
@@ -63,7 +63,7 @@
     "@dnd-kit/utilities": "^3.2.2",
     "@veap/auth": "0.1.17",
     "@veap/database": "0.1.15",
-    "@veap/intl": "0.1.15",
+    "@veap/intl": "0.1.16",
     "@veap/kernel": "0.5.0",
     "zod": "^4.6.5"
   },

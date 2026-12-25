@@ -6,6 +6,7 @@ import { PluginRegistry } from "../registry/index.js";
 interface ExtensionEntry {
   pluginId?: string;
   extension: PluginExtension;
+  persistent?: boolean;
 }
 
 /**
@@ -53,10 +54,12 @@ export class ExtensionService {
   }
 
   /**
-   * Removes all extensions registered by a specific plugin.
+   * Removes all non-persistent extensions registered by a specific plugin.
    */
   public clearPlugin(pluginId: string): void {
-    this.entries = this.entries.filter((entry) => entry.pluginId !== pluginId);
+    this.entries = this.entries.filter(
+      (entry) => entry.pluginId !== pluginId || entry.persistent,
+    );
   }
 
   /**
@@ -70,8 +73,13 @@ export class ExtensionService {
    * Registers a single extension definition.
    * If an extension with the same `id`, `target`, and `point` is already registered, it is replaced.
    */
-  public addExtension(extension: PluginExtension, pluginId?: string): this {
+  public addExtension(
+    extension: PluginExtension,
+    pluginId?: string,
+    options?: { persistent?: boolean },
+  ): this {
     const ownerId = this.resolvePluginId(pluginId);
+    const persistent = options?.persistent ?? false;
     const existingIndex = this.entries.findIndex(
       (entry) =>
         entry.extension.id === extension.id &&
@@ -80,9 +88,13 @@ export class ExtensionService {
     );
 
     if (existingIndex !== -1) {
-      this.entries[existingIndex] = { pluginId: ownerId, extension };
+      this.entries[existingIndex] = {
+        pluginId: ownerId,
+        extension,
+        persistent: persistent || this.entries[existingIndex].persistent,
+      };
     } else {
-      this.entries.push({ pluginId: ownerId, extension });
+      this.entries.push({ pluginId: ownerId, extension, persistent });
     }
 
     return this;
@@ -91,9 +103,13 @@ export class ExtensionService {
   /**
    * Registers multiple extension definitions.
    */
-  public addExtensions(extensions: PluginExtension[], pluginId?: string): this {
+  public addExtensions(
+    extensions: PluginExtension[],
+    pluginId?: string,
+    options?: { persistent?: boolean },
+  ): this {
     for (const extension of extensions) {
-      this.addExtension(extension, pluginId);
+      this.addExtension(extension, pluginId, options);
     }
     return this;
   }
@@ -104,11 +120,12 @@ export class ExtensionService {
   public register(
     extensionOrExtensions: PluginExtension | PluginExtension[],
     pluginId?: string,
+    options?: { persistent?: boolean },
   ): this {
     if (Array.isArray(extensionOrExtensions)) {
-      return this.addExtensions(extensionOrExtensions, pluginId);
+      return this.addExtensions(extensionOrExtensions, pluginId, options);
     }
-    return this.addExtension(extensionOrExtensions, pluginId);
+    return this.addExtension(extensionOrExtensions, pluginId, options);
   }
 
   /**

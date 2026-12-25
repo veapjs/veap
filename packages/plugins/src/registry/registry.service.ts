@@ -312,8 +312,22 @@ export class PluginRegistry {
           Array.from(this.plugins.values()),
         );
 
-        // 4. Initialize enabled plugins
+        // 4. Register static extensions for all plugins (including disabled ones)
+        //    and initialize enabled plugins
+        const extensionService = await this.resolveExtensionService();
         for (const plugin of sortedPlugins) {
+          if (
+            extensionService &&
+            plugin.extensions &&
+            plugin.extensions.length > 0
+          ) {
+            extensionService.addExtensions(
+              plugin.extensions,
+              plugin.manifest.id,
+              { persistent: true },
+            );
+          }
+
           const status = this.pluginStatus.get(plugin.manifest.id);
           if (status?.enabled) {
             if (plugin.migrations && plugin.migrations.length > 0) {

@@ -518,4 +518,95 @@ describe("PluginRegistry", () => {
       }),
     ).toHaveLength(0);
   });
+
+  it("registers static plugin.extensions for disabled plugins and preserves them across disable", async () => {
+    const ioc = new Container();
+    const customRegistry = new PluginRegistry(
+      repository,
+      runner,
+      mockLogger,
+      mockEventBus,
+      ioc,
+    );
+    const extensionService = new ExtensionService(customRegistry);
+
+    ioc.register({
+      token: ExtensionService,
+      useValue: extensionService,
+      singleton: true,
+    });
+    ioc.register({
+      token: EXTENSION_SERVICE,
+      useValue: extensionService,
+      singleton: true,
+    });
+
+    await repository.upsertStatus("disabled-setup-plugin", {
+      enabled: false,
+      installed: false,
+    });
+
+    const DummySetupDialog = () => "SetupDialog";
+    const initSpy = vi.fn();
+
+    class DisabledSetupPlugin implements IPlugin {
+      manifest = {
+        id: "disabled-setup-plugin",
+        name: "Disabled Setup Plugin",
+        version: "1.0.0",
+        enabled: false,
+        hasSetup: true,
+      };
+      extensions = [
+        {
+          id: "disabled-setup-dialog",
+          target: "panel",
+          point: "plugin-setup-dialogs",
+          component: DummySetupDialog as any,
+          priority: 10,
+        },
+      ];
+
+      async init(): Promise<void> {
+        initSpy();
+      }
+    }
+
+    customRegistry.register(new DisabledSetupPlugin());
+    await customRegistry.init();
+
+    // Disabled plugin's init() must NOT have been called
+    expect(initSpy).not.toHaveBeenCalled();
+
+    // Without includeDisabled, the static extension is hidden
+    expect(
+      await extensionService.getExtensions(
+        "panel",
+        "plugin-setup-dialogs",
+        false,
+      ),
+    ).toHaveLength(0);
+
+    // With includeDisabled=true, the static setup dialog IS returned
+    const setupDialogs = await extensionService.getExtensions(
+      "panel",
+      "plugin-setup-dialogs",
+      true,
+    );
+    expect(setupDialogs).toHaveLength(1);
+    expect(setupDialogs[0].id).toBe("disabled-setup-dialog");
+
+    // Enabling then disabling preserves the static extension while clearing runtime ones
+    await customRegistry.togglePlugin("disabled-setup-plugin", true);
+    expect(initSpy).toHaveBeenCalledTimes(1);
+
+    await customRegistry.togglePlugin("disabled-setup-plugin", false);
+    const afterDisable = await extensionService.getExtensions(
+      "panel",
+      "plugin-setup-dialogs",
+      true,
+    );
+    expect(afterDisable).toHaveLength(1);
+    expect(afterDisable[0].id).toBe("disabled-setup-dialog");
+  });
 });
